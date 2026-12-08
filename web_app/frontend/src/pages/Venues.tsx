@@ -56,7 +56,7 @@ const Venues: React.FC = () => {
             "background": "transparent",
             "color": "#64748b",
             "borderRadius": "8px"
-          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees" {...{"data-navigate-to": "attendees"}}>{"Attendees"}</a>
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants" {...{"data-navigate-to": "participants"}}>{"Participants"}</a>
         <a id="link_32" style={{
             "padding": "8px 16px",
             "fontSize": "0.9rem",

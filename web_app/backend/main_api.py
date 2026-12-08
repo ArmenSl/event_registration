@@ -10,10 +10,10 @@ from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from routers import venue as venue_router
 from routers import registration as registration_router
+from routers import participant as participant_router
 from routers import organiser as organiser_router
 from routers import organisation as organisation_router
 from routers import event as event_router
-from routers import attendee as attendee_router
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -30,14 +30,14 @@ app = FastAPI(
         {"name": "Venue", "description": "Operations for Venue entities"},
         {"name": "Venue Relationships", "description": "Manage Venue relationships"},
         {"name": "Registration", "description": "Operations for Registration entities"},
+        {"name": "Participant", "description": "Operations for Participant entities"},
+        {"name": "Participant Relationships", "description": "Manage Participant relationships"},
         {"name": "Organiser", "description": "Operations for Organiser entities"},
         {"name": "Organiser Relationships", "description": "Manage Organiser relationships"},
         {"name": "Organisation", "description": "Operations for Organisation entities"},
         {"name": "Organisation Relationships", "description": "Manage Organisation relationships"},
         {"name": "Event", "description": "Operations for Event entities"},
         {"name": "Event Relationships", "description": "Manage Event relationships"},
-        {"name": "Attendee", "description": "Operations for Attendee entities"},
-        {"name": "Attendee Relationships", "description": "Manage Attendee relationships"},
     ]
 )
 
@@ -151,10 +151,10 @@ async def http_exception_handler(request: Request, exc: HTTPException):
 
 app.include_router(venue_router.router)
 app.include_router(registration_router.router)
+app.include_router(participant_router.router)
 app.include_router(organiser_router.router)
 app.include_router(organisation_router.router)
 app.include_router(event_router.router)
-app.include_router(attendee_router.router)
 
 ############################################
 #
@@ -203,10 +203,10 @@ def get_statistics(database: Session = Depends(get_db)):
     stats = {}
     stats["venue_count"] = database.query(Venue).count()
     stats["registration_count"] = database.query(Registration).count()
+    stats["participant_count"] = database.query(Participant).count()
     stats["organiser_count"] = database.query(Organiser).count()
     stats["organisation_count"] = database.query(Organisation).count()
     stats["event_count"] = database.query(Event).count()
-    stats["attendee_count"] = database.query(Attendee).count()
     stats["total_entities"] = sum(stats.values())
     return stats
 

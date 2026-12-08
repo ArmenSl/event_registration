@@ -7,7 +7,7 @@
     "description": "",
     "owner": "BESSER User",
     "createdAt": "2026-12-08T17:18:01.792Z",
-    "currentDiagramType": "GUINoCodeDiagram",
+    "currentDiagramType": "ClassDiagram",
     "currentDiagramIndices": {
       "ClassDiagram": 0,
       "ObjectDiagram": 0,
@@ -28,7 +28,7 @@
           "id": "85442336-7dea-4f91-88fb-317935bc6f05",
           "title": "Class Diagram",
           "model": {
-            "id": "ifflnl2hth",
+            "id": "dbomtwhbmyd",
             "version": "4.0.0",
             "title": "EventRegistrationDomain",
             "type": "ClassDiagram",
@@ -192,7 +192,7 @@
                   "y": -119
                 },
                 "data": {
-                  "name": "Attendee",
+                  "name": "Participant",
                   "attributes": [
                     {
                       "id": "69ed5ade-5903-49a9-8979-1c6830a6b662",
@@ -486,7 +486,7 @@
             ],
             "assessments": {}
           },
-          "lastUpdate": "2026-12-08T18:16:09.603Z"
+          "lastUpdate": "2026-12-08T18:52:08.664Z"
         }
       ],
       "GUINoCodeDiagram": [
@@ -4874,25 +4874,83 @@
           "role": "assistant",
           "content": "The Spec-Driven Agent finished with 1 unresolved blocker; the result is incomplete: The app was generated, but 1 unresolved implementation or verification issue(s) remain. The generated app is not verified complete. New since the previous version, a regression: The test workflow 'relationship-link-unlink-paths' passed on the previous version and fails now.. You can start another run to finish the remaining changes.",
           "at": "2026-12-08T18:47:17.667Z"
+        },
+        {
+          "role": "user",
+          "content": "Change the model: rename the class Attendee to Participant everywhere, including the API and the screen.",
+          "at": "2026-12-08T18:52:02.300Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Renamed **Attendee** to **Participant**.",
+          "at": "2026-12-08T18:52:08.370Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 11842,
+            "outputTokens": 492,
+            "cachedTokens": 0,
+            "costUsd": 0.00143
+          }
+        },
+        {
+          "role": "user",
+          "content": "Update the generated app with these model changes.",
+          "at": "2026-12-08T18:53:57.831Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll update your existing app to make that change. It uses the free model by default \u2014 [set up your own API key](wme:add-key) for higher quality.\n\nDo you want to continue?",
+          "at": "2026-12-08T18:54:02.154Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 6069,
+            "outputTokens": 400,
+            "cachedTokens": 5483,
+            "costUsd": 0.000313
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T18:54:27.616Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applying your requested changes to your application\u2026",
+          "at": "2026-12-08T18:54:27.825Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Updated **21** files of your application. 1 check could not be confirmed. **74%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T19:14:44.717Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent finished updating your application. 1 check could not be confirmed.",
+          "at": "2026-12-08T19:14:44.741Z"
         }
       ],
-      "updatedAt": "2026-12-08T18:47:19.169Z"
+      "updatedAt": "2026-12-08T19:14:46.559Z"
     },
     "assistantUsage": {
       "23cc1084-2f8b-43c4-939f-d3f95cf49297": {
-        "turns": 4,
-        "inputTokens": 60303,
-        "outputTokens": 13511,
-        "cachedTokens": 22337,
-        "costUsd": 0.07329,
+        "turns": 6,
+        "inputTokens": 78214,
+        "outputTokens": 14403,
+        "cachedTokens": 27820,
+        "costUsd": 0.075033,
         "unpricedTurns": 0,
         "byModel": {
           "gpt-6-luna": {
-            "turns": 4,
-            "inputTokens": 40773,
-            "outputTokens": 2398,
-            "cachedTokens": 16449,
-            "costUsd": 0.003796,
+            "turns": 6,
+            "inputTokens": 58684,
+            "outputTokens": 3290,
+            "cachedTokens": 21932,
+            "costUsd": 0.005539,
             "unpricedTurns": 0,
             "provider": "openai"
           },
@@ -4915,7 +4973,7 @@
             "provider": "openai"
           }
         },
-        "updatedAt": "2026-12-08T18:17:03.222Z"
+        "updatedAt": "2026-12-08T18:54:02.134Z"
       }
     },
     "attribution": {
@@ -5097,9 +5155,9 @@
       }
     }
   },
-  "exportedAt": "2026-12-08T18:50:35.775Z",
+  "exportedAt": "2026-12-08T19:20:07.100Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",
-  "besserBuild": "cd1f4118a1076c2432b4928d3a458d30ef35fca2"
+  "besserBuild": "1333dcaa08bb49b6aeb8648ebd3b288b76ca6af9"
 }

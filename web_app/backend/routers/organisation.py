@@ -116,7 +116,7 @@ async def create_organisation(organisation_data: OrganisationCreate, database: S
     database.refresh(db_organisation)
 
     # Attendees carry their organisation as plain text (specification); there
-    # is no Organisation->Attendee foreign key to attach any more.
+    # is no Organisation->Participant foreign key to attach any more.
     response_data = {
         "organisation": db_organisation,
         "attendees_ids": []    }
@@ -238,13 +238,13 @@ async def delete_organisation(organisation_id: int, database: Session = Depends(
 
 @router.get("/organisation/{organisation_id}/attendees/", response_model=None, tags=["Organisation Relationships"])
 async def get_attendees_of_organisation(organisation_id: int, database: Session = Depends(get_db)):
-    """Get all Attendee entities related to this Organisation through attendees"""
+    """Get all Participant entities related to this Organisation through attendees"""
     db_organisation = database.query(Organisation).filter(Organisation.id == organisation_id).first()
     if db_organisation is None:
         raise HTTPException(status_code=404, detail="Organisation not found")
 
     # Attendees store their organisation as plain text; match by name.
-    attendees_list = database.query(Attendee).filter(Attendee.organisation == db_organisation.name).all()
+    attendees_list = database.query(Participant).filter(Participant.organisation == db_organisation.name).all()
 
     return {
         "organisation_id": organisation_id,

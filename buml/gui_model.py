@@ -36,7 +36,7 @@ TicketType: Enumeration = Enumeration(
 Organiser = Class(name="Organiser")
 Event = Class(name="Event")
 Venue = Class(name="Venue")
-Attendee = Class(name="Attendee")
+Participant = Class(name="Participant")
 Organisation = Class(name="Organisation")
 
 # Organiser class attributes and methods
@@ -62,12 +62,12 @@ Venue_contactPhone: Property = Property(name="contactPhone", type=StringType, is
 Venue_notes: Property = Property(name="notes", type=StringType, is_optional=True)
 Venue.attributes={Venue_address, Venue_capacity, Venue_contactPhone, Venue_name, Venue_notes}
 
-# Attendee class attributes and methods
-Attendee_name: Property = Property(name="name", type=StringType)
-Attendee_email: Property = Property(name="email", type=StringType)
-Attendee_organisationName: Property = Property(name="organisationName", type=StringType, is_optional=True)
-Attendee_createdAt: Property = Property(name="createdAt", type=DateTimeType)
-Attendee.attributes={Attendee_createdAt, Attendee_email, Attendee_name, Attendee_organisationName}
+# Participant class attributes and methods
+Participant_name: Property = Property(name="name", type=StringType)
+Participant_email: Property = Property(name="email", type=StringType)
+Participant_organisationName: Property = Property(name="organisationName", type=StringType, is_optional=True)
+Participant_createdAt: Property = Property(name="createdAt", type=DateTimeType)
+Participant.attributes={Participant_createdAt, Participant_email, Participant_name, Participant_organisationName}
 
 # Organisation class attributes and methods
 Organisation_name: Property = Property(name="name", type=StringType)
@@ -93,7 +93,7 @@ venue: BinaryAssociation = BinaryAssociation(
 organisation: BinaryAssociation = BinaryAssociation(
     name="organisation",
     ends={
-        Property(name="attendees", type=Attendee, multiplicity=Multiplicity(0, 9999)),
+        Property(name="attendees", type=Participant, multiplicity=Multiplicity(0, 9999)),
         Property(name="organisation", type=Organisation, multiplicity=Multiplicity(0, 1))
     }
 )
@@ -102,7 +102,7 @@ organisation: BinaryAssociation = BinaryAssociation(
 attendeeEvent: BinaryAssociation = BinaryAssociation(
     name="attendeeEvent",
     ends={
-        Property(name="attendees", type=Attendee, multiplicity=Multiplicity(0, 9999)),
+        Property(name="attendees", type=Participant, multiplicity=Multiplicity(0, 9999)),
         Property(name="attendeeEvent", type=Event, multiplicity=Multiplicity(0, 9999))
     }
 )
@@ -120,7 +120,7 @@ Registration = AssociationClass(
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Organiser, Event, Venue, Attendee, Organisation, Registration, CheckedInEnum, TicketType},
+    types={Organiser, Event, Venue, Participant, Organisation, Registration, CheckedInEnum, TicketType},
     associations={events, venue, organisation, attendeeEvent},
     generalizations=set(),
     metadata=None
@@ -1219,10 +1219,10 @@ section_6 = ViewContainer(
     display_order=0,
     css_classes=["app-head"]
 )
-table_attendee_attendees_col_0 = FieldColumn(label="Name", field=Attendee_name)
-table_attendee_attendees_col_1 = FieldColumn(label="Email", field=Attendee_email)
-table_attendee_attendees_col_2 = FieldColumn(label="Organisation name", field=Attendee_organisationName)
-table_attendee_attendees_col_3 = FieldColumn(label="Created at", field=Attendee_createdAt)
+table_attendee_attendees_col_0 = FieldColumn(label="Name", field=Participant_name)
+table_attendee_attendees_col_1 = FieldColumn(label="Email", field=Participant_email)
+table_attendee_attendees_col_2 = FieldColumn(label="Organisation name", field=Participant_organisationName)
+table_attendee_attendees_col_3 = FieldColumn(label="Created at", field=Participant_createdAt)
 table_attendee_attendees = Table(
     name="table_attendee_attendees",
     title="Attendee directory",
@@ -1240,7 +1240,7 @@ table_attendee_attendees = Table(
 )
 table_attendee_attendees_binding = None
 try:
-    table_attendee_attendees_binding = build_data_binding(domain_model, "Attendee", name="AttendeeDataBinding")
+    table_attendee_attendees_binding = build_data_binding(domain_model, "Participant", name="ParticipantDataBinding")
 except NameError:
     pass
 table_attendee_attendees.data_binding = table_attendee_attendees_binding

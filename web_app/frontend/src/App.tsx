@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { TableProvider } from "./contexts/TableContext";
 import Dashboard from "./pages/Dashboard";
 import Events from "./pages/Events";
-import Attendees from "./pages/Attendees";
+import Participants from "./pages/Participants";
 import Registrations from "./pages/Registrations";
 import Venues from "./pages/Venues";
 import Organisations from "./pages/Organisations";
@@ -17,7 +17,7 @@ function App() {
           <Routes>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/events" element={<Events />} />
-            <Route path="/attendees" element={<Attendees />} />
+            <Route path="/participants" element={<Participants />} />
             <Route path="/registrations" element={<Registrations />} />
             <Route path="/venues" element={<Venues />} />
             <Route path="/organisations" element={<Organisations />} />

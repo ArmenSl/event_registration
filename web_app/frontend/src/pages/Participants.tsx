@@ -2,10 +2,10 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { TableBlock } from "../components/runtime/TableBlock";
 
-const Attendees: React.FC = () => {
+const Participants: React.FC = () => {
   const navigate = useNavigate();
   return (
-    <div id="page-attendees" style={{
+    <div id="page-participants" style={{
                 "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
                 "minHeight": "100vh",
                 "background": "#f8fafc",
@@ -56,7 +56,7 @@ const Attendees: React.FC = () => {
             "background": "rgba(37, 99, 235, 0.1)",
             "color": "#2563eb",
             "borderRadius": "8px"
-          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees" {...{"data-navigate-to": "attendees"}}>{"Attendees"}</a>
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants" {...{"data-navigate-to": "participants"}}>{"Participants"}</a>
         <a id="link_18" style={{
             "padding": "8px 16px",
             "fontSize": "0.9rem",
@@ -71,7 +71,7 @@ const Attendees: React.FC = () => {
     </nav>
     <main id="container_main_3" className="assistant-main" style={{"padding": "24px 16px", "margin": "0 auto", "maxWidth": "1200px"}}>
       <section id="container_section_6" className="app-head">
-        <h1 id="h1_3">{"Attendees"}</h1>
+        <h1 id="h1_3">{"Participants"}</h1>
         <p id="p_3">{"Keep contact details and organisation names together. Select a row to make changes."}</p>
         <div id="container_div_14" className="app-links">
           <a id="a_9" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/registrations"); }} href="/registrations">{"View registrations"}</a>
@@ -81,7 +81,7 @@ const Attendees: React.FC = () => {
       <section id="container_section_7" className="app-shell">
         <div id="container_div_15" className="app-panel app-table">
           <div id="container_div_16" className="ds-table-wrap">
-            <TableBlock id="table-attendee-attendees" className="table-component" styles={{"width": "100%", "margin": "12px 0", "minHeight": "300px", "borderRadius": "12px"}} title="Attendee directory" options={{
+            <TableBlock id="table-participant-participants" className="table-component" styles={{"width": "100%", "margin": "12px 0", "minHeight": "300px", "borderRadius": "12px"}} title="Participant directory" options={{
                 "showHeader": true,
                 "stripedRows": false,
                 "showPagination": true,
@@ -181,7 +181,7 @@ const Attendees: React.FC = () => {
                     }
                   }
                 ]
-              }} dataBinding={{"entity": "Attendee", "endpoint": "/attendee/", "row_key_fields": ["id"]}} />
+              }} dataBinding={{"entity": "Participant", "endpoint": "/participant/", "row_key_fields": ["id"]}} />
           </div>
         </div>
       </section>
@@ -189,4 +189,4 @@ const Attendees: React.FC = () => {
   );
 };
 
-export default Attendees;
+export default Participants;

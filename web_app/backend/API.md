@@ -16,33 +16,12 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `CheckedInEnum`: "YES" | "NO"
 - `TicketType`: "STANDARD" | "STUDENT" | "SPEAKER" | "VIP"
 
-## Attendee
-
-- Primary key `id` (int); path parameter `attendee_id` (int).
-- Record (what reads return): `id` int, `createdAt` datetime, `email` str, `name` str, `organisationName` str | null, `organisation_id` int | null
-- `AttendeeCreate` (POST and PUT body; PUT replaces every field): `email` (str, required), `name` (str, required), `organisationName` (str, optional, nullable), `attendeeEvent` (int or Registration link[], optional, nullable), `organisation` (int, optional, nullable)
-- `?detailed=true` adds: `organisation` Organisation | null, `attendeeEvent_links` Registration[], `attendeeEvent` Event[]
-
-- `GET /attendee/`; query `detailed` bool = false -> `Attendee[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
-- `GET /attendee/count/` -> `{"count": int}`
-- `GET /attendee/paginated/`; query `skip` int = 0, `limit` int = 100, `detailed` bool = false -> `{"total": int, "skip": int, "limit": int, "data": Attendee[]}`; with `detailed=true` and relations each item of `data` is shaped like GET by id
-- `GET /attendee/search/`; query `email` str (substring match), `name` str (substring match), `organisationName` str (substring match) -> `Attendee[]` (a JSON array)
-- `GET /attendee/{attendee_id}/` -> `{"attendee": Attendee, "attendeeEvent_ids": int[]}` (the record is under `"attendee"`)
-- `POST /attendee/`; body `AttendeeCreate` -> `{"attendee": Attendee, "attendeeEvent_ids": int[]}` (the record is under `"attendee"`)
-- `POST /attendee/bulk/`; body `AttendeeCreate[]` (a JSON array) -> `{"created_count": int, "created_ids": int[], "message": str}`
-- `DELETE /attendee/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
-- `PUT /attendee/{attendee_id}/`; body `AttendeeCreate` -> `{"attendee": Attendee, "attendeeEvent_ids": int[]}` (the record is under `"attendee"`)
-- `DELETE /attendee/{attendee_id}/` -> `Attendee` record
-- `POST /attendee/{attendee_id}/attendeeEvent/{event_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `ticketType` ("STANDARD" | "STUDENT" | "SPEAKER" | "VIP", required) -> `{"message": str}`
-- `DELETE /attendee/{attendee_id}/attendeeEvent/{event_id}/` -> `{"message": str}`
-- `GET /attendee/{attendee_id}/attendeeEvent/` -> `{"attendee_id": id, "attendeeEvent_count": int, "attendeeEvent": Event[], "attendeeEvent_links": Registration[]}`
-
 ## Event
 
 - Primary key `id` (int); path parameter `event_id` (int).
 - Record (what reads return): `id` int, `capacity` int, `createdAt` datetime, `date` datetime, `title` str, `venueNote` str | null, `organiser_id` int, `venue_id` int
 - `EventCreate` (POST and PUT body; PUT replaces every field): `capacity` (int, required), `date` (datetime, required), `title` (str, required), `venueNote` (str, optional, nullable), `attendees` (int or Registration link[], optional, nullable), `organiser` (int, required), `venue` (int, required)
-- `?detailed=true` adds: `organiser` Organiser | null, `venue` Venue | null, `attendees_links` Registration[], `attendees` Attendee[]
+- `?detailed=true` adds: `organiser` Organiser | null, `venue` Venue | null, `attendees_links` Registration[], `attendees` Participant[]
 
 - `GET /event/`; query `detailed` bool = false -> `Event[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
 - `GET /event/count/` -> `{"count": int}`
@@ -54,16 +33,16 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `DELETE /event/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
 - `PUT /event/{event_id}/`; body `EventCreate` -> `{"event": Event, "attendees_ids": int[]}` (the record is under `"event"`)
 - `DELETE /event/{event_id}/` -> `Event` record
-- `POST /event/{event_id}/attendees/{attendee_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `ticketType` ("STANDARD" | "STUDENT" | "SPEAKER" | "VIP", required) -> `{"message": str}`
-- `DELETE /event/{event_id}/attendees/{attendee_id}/` -> `{"message": str}`
-- `GET /event/{event_id}/attendees/` -> `{"event_id": id, "attendees_count": int, "attendees": Attendee[], "attendees_links": Registration[]}`
+- `POST /event/{event_id}/attendees/{participant_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `ticketType` ("STANDARD" | "STUDENT" | "SPEAKER" | "VIP", required) -> `{"message": str}`
+- `DELETE /event/{event_id}/attendees/{participant_id}/` -> `{"message": str}`
+- `GET /event/{event_id}/attendees/` -> `{"event_id": id, "attendees_count": int, "attendees": Participant[], "attendees_links": Registration[]}`
 
 ## Organisation
 
 - Primary key `id` (int); path parameter `organisation_id` (int).
 - Record (what reads return): `id` int, `address` str | null, `contactEmail` str | null, `name` str
 - `OrganisationCreate` (POST and PUT body; PUT replaces every field): `address` (str, optional, nullable), `contactEmail` (str, optional, nullable), `name` (str, required), `attendees` (int[], optional, nullable)
-- `?detailed=true` adds: `attendees` Attendee[]
+- `?detailed=true` adds: `attendees` Participant[]
 
 - `GET /organisation/`; query `detailed` bool = false -> `Organisation[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
 - `GET /organisation/count/` -> `{"count": int}`
@@ -75,7 +54,7 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `DELETE /organisation/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
 - `PUT /organisation/{organisation_id}/`; body `OrganisationCreate` -> `{"organisation": Organisation, "attendees_ids": int[]}` (the record is under `"organisation"`)
 - `DELETE /organisation/{organisation_id}/` -> `Organisation` record
-- `GET /organisation/{organisation_id}/attendees/` -> `{"organisation_id": id, "attendees_count": int, "attendees": Attendee[]}`
+- `GET /organisation/{organisation_id}/attendees/` -> `{"organisation_id": id, "attendees_count": int, "attendees": Participant[]}`
 
 ## Organiser
 
@@ -95,6 +74,27 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `PUT /organiser/{organiser_id}/`; body `OrganiserCreate` -> `{"organiser": Organiser, "events_ids": int[]}` (the record is under `"organiser"`)
 - `DELETE /organiser/{organiser_id}/` -> `Organiser` record
 - `GET /organiser/{organiser_id}/events/` -> `{"organiser_id": id, "events_count": int, "events": Event[]}`
+
+## Participant
+
+- Primary key `id` (int); path parameter `participant_id` (int).
+- Record (what reads return): `id` int, `createdAt` datetime, `email` str, `name` str, `organisationName` str | null, `organisation_id` int | null
+- `ParticipantCreate` (POST and PUT body; PUT replaces every field): `email` (str, required), `name` (str, required), `organisationName` (str, optional, nullable), `attendeeEvent` (int or Registration link[], optional, nullable), `organisation` (int, optional, nullable)
+- `?detailed=true` adds: `organisation` Organisation | null, `attendeeEvent_links` Registration[], `attendeeEvent` Event[]
+
+- `GET /participant/`; query `detailed` bool = false -> `Participant[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
+- `GET /participant/count/` -> `{"count": int}`
+- `GET /participant/paginated/`; query `skip` int = 0, `limit` int = 100, `detailed` bool = false -> `{"total": int, "skip": int, "limit": int, "data": Participant[]}`; with `detailed=true` and relations each item of `data` is shaped like GET by id
+- `GET /participant/search/`; query `email` str (substring match), `name` str (substring match), `organisationName` str (substring match) -> `Participant[]` (a JSON array)
+- `GET /participant/{participant_id}/` -> `{"participant": Participant, "attendeeEvent_ids": int[]}` (the record is under `"participant"`)
+- `POST /participant/`; body `ParticipantCreate` -> `{"participant": Participant, "attendeeEvent_ids": int[]}` (the record is under `"participant"`)
+- `POST /participant/bulk/`; body `ParticipantCreate[]` (a JSON array) -> `{"created_count": int, "created_ids": int[], "message": str}`
+- `DELETE /participant/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
+- `PUT /participant/{participant_id}/`; body `ParticipantCreate` -> `{"participant": Participant, "attendeeEvent_ids": int[]}` (the record is under `"participant"`)
+- `DELETE /participant/{participant_id}/` -> `Participant` record
+- `POST /participant/{participant_id}/attendeeEvent/{event_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `ticketType` ("STANDARD" | "STUDENT" | "SPEAKER" | "VIP", required) -> `{"message": str}`
+- `DELETE /participant/{participant_id}/attendeeEvent/{event_id}/` -> `{"message": str}`
+- `GET /participant/{participant_id}/attendeeEvent/` -> `{"participant_id": id, "attendeeEvent_count": int, "attendeeEvent": Event[], "attendeeEvent_links": Registration[]}`
 
 ## Registration
 

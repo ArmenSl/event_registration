@@ -57,7 +57,7 @@ const Dashboard: React.FC = () => {
             "background": "transparent",
             "color": "#64748b",
             "borderRadius": "8px"
-          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees" {...{"data-navigate-to": "attendees"}}>{"Attendees"}</a>
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants" {...{"data-navigate-to": "participants"}}>{"Participants"}</a>
         <a id="link_4" style={{
             "padding": "8px 16px",
             "fontSize": "0.9rem",
@@ -73,11 +73,11 @@ const Dashboard: React.FC = () => {
     <main id="container_main" className="assistant-main" style={{"padding": "24px 16px", "margin": "0 auto", "maxWidth": "1200px"}}>
       <section id="container_section" className="app-head">
         <h1 id="h1">{"Event operations, in one place"}</h1>
-        <p id="p">{"Review your event portfolio and move between registrations, attendees and venue records."}</p>
+        <p id="p">{"Review your event portfolio and move between registrations, participants and venue records."}</p>
         <div id="container_div" className="app-links">
           <a id="a" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/events"); }} href="/events">{"Manage events"}</a>
           <a id="a_2" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/registrations"); }} href="/registrations">{"Review registrations"}</a>
-          <a id="a_3" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees">{"View attendees"}</a>
+          <a id="a_3" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants">{"View participants"}</a>
           <a id="a_4" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/venues"); }} href="/venues">{"Venues"}</a>
           <a id="a_5" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/organisations"); }} href="/organisations">{"Organisations"}</a>
           <a id="a_6" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/organiser"); }} href="/organiser">{"Organiser"}</a>

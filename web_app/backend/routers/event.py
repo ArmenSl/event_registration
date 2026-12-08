@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime as dt_datetime
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy import inspect as sa_inspect
 from sqlalchemy.exc import IntegrityError
@@ -45,7 +46,7 @@ def get_all_event(detailed: bool = False, database: Session = Depends(get_db)) -
                 link_dict.pop('_sa_instance_state', None)
                 item_dict['attendees_links'].append(link_dict)
             item_dict['attendees'] = []
-            for related_attendee_obj in database.query(Attendee).filter(Attendee.id.in_([getattr(link_row, 'attendees_id') for link_row in attendees_link_rows])).all():
+            for related_attendee_obj in database.query(Participant).filter(Participant.id.in_([getattr(link_row, 'attendees_id') for link_row in attendees_link_rows])).all():
                 related_attendee_dict = related_attendee_obj.__dict__.copy()
                 related_attendee_dict.pop('_sa_instance_state', None)
                 item_dict['attendees'].append(related_attendee_dict)
@@ -145,9 +146,9 @@ async def create_event(event_data: EventCreate, database: Session = Depends(get_
     if attendees_payload:
         for link in attendees_payload:
             attendees_target = link_target(link)
-            related_attendee = database.query(Attendee).filter(Attendee.id == attendees_target).first()
+            related_attendee = database.query(Participant).filter(Participant.id == attendees_target).first()
             if not related_attendee:
-                raise HTTPException(status_code=404, detail=f"Attendee with ID {attendees_target} not found")
+                raise HTTPException(status_code=404, detail=f"Participant with ID {attendees_target} not found")
             missing = [name for name in ['registrationDate', 'checkedIn', 'ticketType'] if link_attrs(link, ['registrationDate', 'checkedIn', 'ticketType']).get(name) is None]
             if missing:
                 raise HTTPException(status_code=422, detail="Registration requires " + ", ".join(missing))
@@ -272,9 +273,9 @@ async def update_event(event_id: int, event_data: EventCreate, database: Session
         incoming_attendees_links = {}
         for link in attendees_payload:
             attendees_target = link_target(link)
-            related_attendee = database.query(Attendee).filter(Attendee.id == attendees_target).first()
+            related_attendee = database.query(Participant).filter(Participant.id == attendees_target).first()
             if related_attendee is None:
-                raise HTTPException(status_code=404, detail=f"Attendee with ID {attendees_target} not found")
+                raise HTTPException(status_code=404, detail=f"Participant with ID {attendees_target} not found")
             incoming_attendees_links[attendees_target] = link
 
         for attendees_target, link_row in existing_attendees_links.items():
@@ -343,7 +344,7 @@ async def delete_event(event_id: int, database: Session = Depends(get_db)):
 
 @router.post("/event/{event_id}/attendees/{attendee_id}/", response_model=None, tags=["Event Relationships"])
 async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = Body(default=None), database: Session = Depends(get_db)):
-    """Add a Attendee to this Event's attendees relationship.
+    """Add a Participant to this Event's attendees relationship.
 
     The request body carries the Registration attributes (checkedIn, notes, registrationDate, ticketType).
     A `target` field in the body is ignored: the target is taken from the path.
@@ -352,9 +353,9 @@ async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = B
     if db_event is None:
         raise HTTPException(status_code=404, detail="Event not found")
 
-    related_attendee = database.query(Attendee).filter(Attendee.id == attendee_id).first()
+    related_attendee = database.query(Participant).filter(Participant.id == attendee_id).first()
     if related_attendee is None:
-        raise HTTPException(status_code=404, detail="Attendee not found")
+        raise HTTPException(status_code=404, detail="Participant not found")
 
     # Check if relationship already exists
     existing = database.query(Registration).filter(
@@ -364,13 +365,21 @@ async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = B
 
     if existing:
         raise HTTPException(status_code=400, detail="Relationship already exists")
-    missing = [name for name in ['registrationDate', 'checkedIn', 'ticketType'] if link_attrs(link, ['registrationDate', 'checkedIn', 'ticketType']).get(name) is None]
+    # An empty request body defaults the association-class attributes:
+    # checkedIn NO, registrationDate now, ticketType STANDARD (R11-R13).
+    if not link:
+        missing = []
+    else:
+        missing = [name for name in ['registrationDate', 'checkedIn', 'ticketType'] if link_attrs(link, ['registrationDate', 'checkedIn', 'ticketType']).get(name) is None]
     if missing:
         raise HTTPException(status_code=422, detail="Registration requires " + ", ".join(missing))
 
     # Create the association class row. checkedIn arrives as a YES/NO string;
     # coerce it to the enum like the Registration create endpoint does.
-    attrs = link_attrs(link, ('checkedIn', 'notes', 'registrationDate', 'ticketType', ))
+    attrs = dict(link_attrs(link, ('checkedIn', 'notes', 'registrationDate', 'ticketType', )))
+    attrs.setdefault('checkedIn', CheckedInEnum.NO)
+    attrs.setdefault('registrationDate', dt_datetime.now())
+    attrs.setdefault('ticketType', TicketType.STANDARD)
     if isinstance(attrs.get('checkedIn'), str):
         try:
             attrs['checkedIn'] = CheckedInEnum[attrs['checkedIn'].upper()]
@@ -393,12 +402,12 @@ async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = B
     ))
     database.commit()
 
-    return {"message": "Attendee added to attendees successfully"}
+    return {"message": "Participant added to attendees successfully"}
 
 
 @router.delete("/event/{event_id}/attendees/{attendee_id}/", response_model=None, tags=["Event Relationships"])
 async def remove_attendees_from_event(event_id: int, attendee_id: int, database: Session = Depends(get_db)):
-    """Remove a Attendee from this Event's attendees relationship"""
+    """Remove a Participant from this Event's attendees relationship"""
     db_event = database.query(Event).filter(Event.id == event_id).first()
     if db_event is None:
         raise HTTPException(status_code=404, detail="Event not found")
@@ -417,18 +426,18 @@ async def remove_attendees_from_event(event_id: int, attendee_id: int, database:
     database.delete(existing)
     database.commit()
 
-    return {"message": "Attendee removed from attendees successfully"}
+    return {"message": "Participant removed from attendees successfully"}
 
 
 @router.get("/event/{event_id}/attendees/", response_model=None, tags=["Event Relationships"])
 async def get_attendees_of_event(event_id: int, database: Session = Depends(get_db)):
-    """Get all Attendee entities related to this Event through attendees, with their Registration links"""
+    """Get all Participant entities related to this Event through attendees, with their Registration links"""
     db_event = database.query(Event).filter(Event.id == event_id).first()
     if db_event is None:
         raise HTTPException(status_code=404, detail="Event not found")
 
     attendees_link_rows = database.query(Registration).filter(Registration.attendeeEvent_id == event_id).all()
-    attendee_list = database.query(Attendee).filter(Attendee.id.in_(
+    attendee_list = database.query(Participant).filter(Participant.id.in_(
         [getattr(link_row, 'attendees_id') for link_row in attendees_link_rows])).all()
 
     return {

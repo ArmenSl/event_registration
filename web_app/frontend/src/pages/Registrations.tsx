@@ -56,7 +56,7 @@ const Registrations: React.FC = () => {
             "background": "transparent",
             "color": "#64748b",
             "borderRadius": "8px"
-          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees" {...{"data-navigate-to": "attendees"}}>{"Attendees"}</a>
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants" {...{"data-navigate-to": "participants"}}>{"Participants"}</a>
         <a id="link_25" style={{
             "padding": "8px 16px",
             "fontSize": "0.9rem",
@@ -74,7 +74,7 @@ const Registrations: React.FC = () => {
         <h1 id="h1_4">{"Registrations"}</h1>
         <p id="p_4">{"Review registration dates, ticket types and check-in status. Select a row to edit its status or notes."}</p>
         <div id="container_div_17" className="app-links">
-          <a id="a_11" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees">{"Attendee directory"}</a>
+          <a id="a_11" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants">{"Participant directory"}</a>
           <a id="a_12" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/events"); }} href="/events">{"Event directory"}</a>
         </div>
       </section>
@@ -120,12 +120,12 @@ const Registrations: React.FC = () => {
                     "required": true
                   },
                   {
-                    "label": "Attendee",
+                    "label": "Participant",
                     "column_type": "lookup",
                     "path": "attendees",
                     "field": "attendees",
                     "lookup_field": "name",
-                    "entity": "Attendee",
+                    "entity": "Participant",
                     "type": "str"
                   },
                   {
@@ -199,7 +199,7 @@ const Registrations: React.FC = () => {
                     "lookup_field": "email",
                     "target_field": "id",
                     "target_type": "int",
-                    "entity": "Attendee",
+                    "entity": "Participant",
                     "type": "str",
                     "required": true
                   },
@@ -217,7 +217,7 @@ const Registrations: React.FC = () => {
                 ]
               }} dataBinding={{"entity": "Registration", "endpoint": "/registration/", "row_key_fields": ["attendeeEvent_id", "attendees_id"]}} />
           </div>
-          <p id="p_5" className="app-note">{"Each registration links one attendee to one event. Choose both when creating a registration; to move a registration to another attendee or event, delete it and create a new one."}</p>
+          <p id="p_5" className="app-note">{"Each registration links one participant to one event. Choose both when creating a registration; to move a registration to another participant or event, delete it and create a new one."}</p>
         </div>
       </section>
     </main>    </div>

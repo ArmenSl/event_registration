@@ -56,7 +56,7 @@ const Organisations: React.FC = () => {
             "background": "transparent",
             "color": "#64748b",
             "borderRadius": "8px"
-          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees" {...{"data-navigate-to": "attendees"}}>{"Attendees"}</a>
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants" {...{"data-navigate-to": "participants"}}>{"Participants"}</a>
         <a id="link_39" style={{
             "padding": "8px 16px",
             "fontSize": "0.9rem",
@@ -72,9 +72,9 @@ const Organisations: React.FC = () => {
     <main id="container_main_6" className="assistant-main" style={{"padding": "24px 16px", "margin": "0 auto", "maxWidth": "1200px"}}>
       <section id="container_section_12" className="app-head">
         <h1 id="h1_6">{"Organisations"}</h1>
-        <p id="p_7">{"Keep organisation contact information close to the attendee directory."}</p>
+        <p id="p_7">{"Keep organisation contact information close to the participant directory."}</p>
         <div id="container_div_23" className="app-links">
-          <a id="a_14" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees">{"View attendees"}</a>
+          <a id="a_14" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants">{"View participants"}</a>
         </div>
       </section>
       <section id="container_section_13" className="app-shell">

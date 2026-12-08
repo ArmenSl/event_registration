@@ -112,59 +112,6 @@ export async function apiRequest<R>(method: string, path: string, options: { que
 
 const apiSegment = (value: string | number): string => encodeURIComponent(String(value));
 
-/** The Attendee routes (/attendee/). */
-export const attendeeApi = {
-  /** GET /attendee/ */
-  list: (): Promise<T.Attendee[]> => apiRequest<T.Attendee[]>("GET", "/attendee/"),
-  /** GET /attendee/?detailed=true: each record with its related records. */
-  listDetailed: (): Promise<T.AttendeeDetailed[]> =>
-    apiRequest<T.AttendeeDetailed[]>("GET", "/attendee/", { query: { detailed: true } }),
-  /** GET /attendee/count/ */
-  count: async (): Promise<number> => (await apiRequest<{ count: number }>("GET", "/attendee/count/")).count,
-  /** GET /attendee/paginated/: `limit` records from `skip` on (defaults 0 and 100). */
-  page: (query: { skip?: number; limit?: number } = {}): Promise<ApiPage<T.Attendee>> =>
-    apiRequest<ApiPage<T.Attendee>>("GET", "/attendee/paginated/", { query: { skip: query.skip, limit: query.limit } }),
-  /** GET /attendee/search/ */
-  search: (filters: T.AttendeeSearch): Promise<T.Attendee[]> =>
-    apiRequest<T.Attendee[]>("GET", "/attendee/search/", { query: filters }),
-  /** GET /attendee/{attendee_id}/ */
-  get: async (attendee_id: number): Promise<T.Attendee> =>
-    (await apiRequest<{ attendee: T.Attendee }>("GET", `/attendee/${apiSegment(attendee_id)}/`)).attendee,
-  /** POST /attendee/ */
-  create: async (body: T.AttendeeCreate): Promise<T.Attendee> =>
-    (await apiRequest<{ attendee: T.Attendee }>("POST", `/attendee/`, { body })).attendee,
-  /** POST /attendee/bulk/ */
-  bulkCreate: (items: T.AttendeeCreate[]): Promise<ApiBulkCreateResult<number>> =>
-    apiRequest<ApiBulkCreateResult<number>>("POST", "/attendee/bulk/", { body: items }),
-  /** PUT /attendee/{attendee_id}/: replaces every field. */
-  update: async (attendee_id: number, body: T.AttendeeCreate): Promise<T.Attendee> =>
-    (await apiRequest<{ attendee: T.Attendee }>("PUT", `/attendee/${apiSegment(attendee_id)}/`, { body })).attendee,
-  /** DELETE /attendee/{attendee_id}/: returns the deleted record. */
-  delete: (attendee_id: number): Promise<T.Attendee> =>
-    apiRequest<T.Attendee>("DELETE", `/attendee/${apiSegment(attendee_id)}/`),
-  /** DELETE /attendee/bulk/ */
-  bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
-    apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/attendee/bulk/", { body: ids }),
-  relations: {
-    attendeeEvent: {
-      /** GET /attendee/{attendee_id}/attendeeEvent/: the related Event records. */
-      list: async (attendee_id: number): Promise<T.Event[]> =>
-        (await apiRequest<{ attendeeEvent: T.Event[] }>("GET", `/attendee/${apiSegment(attendee_id)}/attendeeEvent/`)).attendeeEvent,
-      /** GET /attendee/{attendee_id}/attendeeEvent/: the Registration link rows. */
-      links: async (attendee_id: number): Promise<T.Registration[]> =>
-        (await apiRequest<{ attendeeEvent_links: T.Registration[] }>("GET", `/attendee/${apiSegment(attendee_id)}/attendeeEvent/`)).attendeeEvent_links,
-      /** POST /attendee/{attendee_id}/attendeeEvent/{event_id}/ */
-      add: async (attendee_id: number, event_id: number, attributes?: T.RegistrationLinkAttributes): Promise<void> => {
-        await apiRequest("POST", `/attendee/${apiSegment(attendee_id)}/attendeeEvent/${apiSegment(event_id)}/`, { body: attributes });
-      },
-      /** DELETE /attendee/{attendee_id}/attendeeEvent/{event_id}/ */
-      remove: async (attendee_id: number, event_id: number): Promise<void> => {
-        await apiRequest("DELETE", `/attendee/${apiSegment(attendee_id)}/attendeeEvent/${apiSegment(event_id)}/`);
-      },
-    },
-  },
-};
-
 /** The Event routes (/event/). */
 export const eventApi = {
   /** GET /event/ */
@@ -200,19 +147,19 @@ export const eventApi = {
     apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/event/bulk/", { body: ids }),
   relations: {
     attendees: {
-      /** GET /event/{event_id}/attendees/: the related Attendee records. */
-      list: async (event_id: number): Promise<T.Attendee[]> =>
-        (await apiRequest<{ attendees: T.Attendee[] }>("GET", `/event/${apiSegment(event_id)}/attendees/`)).attendees,
+      /** GET /event/{event_id}/attendees/: the related Participant records. */
+      list: async (event_id: number): Promise<T.Participant[]> =>
+        (await apiRequest<{ attendees: T.Participant[] }>("GET", `/event/${apiSegment(event_id)}/attendees/`)).attendees,
       /** GET /event/{event_id}/attendees/: the Registration link rows. */
       links: async (event_id: number): Promise<T.Registration[]> =>
         (await apiRequest<{ attendees_links: T.Registration[] }>("GET", `/event/${apiSegment(event_id)}/attendees/`)).attendees_links,
-      /** POST /event/{event_id}/attendees/{attendee_id}/ */
-      add: async (event_id: number, attendee_id: number, attributes?: T.RegistrationLinkAttributes): Promise<void> => {
-        await apiRequest("POST", `/event/${apiSegment(event_id)}/attendees/${apiSegment(attendee_id)}/`, { body: attributes });
+      /** POST /event/{event_id}/attendees/{participant_id}/ */
+      add: async (event_id: number, participant_id: number, attributes?: T.RegistrationLinkAttributes): Promise<void> => {
+        await apiRequest("POST", `/event/${apiSegment(event_id)}/attendees/${apiSegment(participant_id)}/`, { body: attributes });
       },
-      /** DELETE /event/{event_id}/attendees/{attendee_id}/ */
-      remove: async (event_id: number, attendee_id: number): Promise<void> => {
-        await apiRequest("DELETE", `/event/${apiSegment(event_id)}/attendees/${apiSegment(attendee_id)}/`);
+      /** DELETE /event/{event_id}/attendees/{participant_id}/ */
+      remove: async (event_id: number, participant_id: number): Promise<void> => {
+        await apiRequest("DELETE", `/event/${apiSegment(event_id)}/attendees/${apiSegment(participant_id)}/`);
       },
     },
   },
@@ -253,9 +200,9 @@ export const organisationApi = {
     apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/organisation/bulk/", { body: ids }),
   relations: {
     attendees: {
-      /** GET /organisation/{organisation_id}/attendees/: the related Attendee records. */
-      list: async (organisation_id: number): Promise<T.Attendee[]> =>
-        (await apiRequest<{ attendees: T.Attendee[] }>("GET", `/organisation/${apiSegment(organisation_id)}/attendees/`)).attendees,
+      /** GET /organisation/{organisation_id}/attendees/: the related Participant records. */
+      list: async (organisation_id: number): Promise<T.Participant[]> =>
+        (await apiRequest<{ attendees: T.Participant[] }>("GET", `/organisation/${apiSegment(organisation_id)}/attendees/`)).attendees,
     },
   },
 };
@@ -298,6 +245,59 @@ export const organiserApi = {
       /** GET /organiser/{organiser_id}/events/: the related Event records. */
       list: async (organiser_id: number): Promise<T.Event[]> =>
         (await apiRequest<{ events: T.Event[] }>("GET", `/organiser/${apiSegment(organiser_id)}/events/`)).events,
+    },
+  },
+};
+
+/** The Participant routes (/participant/). */
+export const participantApi = {
+  /** GET /participant/ */
+  list: (): Promise<T.Participant[]> => apiRequest<T.Participant[]>("GET", "/participant/"),
+  /** GET /participant/?detailed=true: each record with its related records. */
+  listDetailed: (): Promise<T.ParticipantDetailed[]> =>
+    apiRequest<T.ParticipantDetailed[]>("GET", "/participant/", { query: { detailed: true } }),
+  /** GET /participant/count/ */
+  count: async (): Promise<number> => (await apiRequest<{ count: number }>("GET", "/participant/count/")).count,
+  /** GET /participant/paginated/: `limit` records from `skip` on (defaults 0 and 100). */
+  page: (query: { skip?: number; limit?: number } = {}): Promise<ApiPage<T.Participant>> =>
+    apiRequest<ApiPage<T.Participant>>("GET", "/participant/paginated/", { query: { skip: query.skip, limit: query.limit } }),
+  /** GET /participant/search/ */
+  search: (filters: T.ParticipantSearch): Promise<T.Participant[]> =>
+    apiRequest<T.Participant[]>("GET", "/participant/search/", { query: filters }),
+  /** GET /participant/{participant_id}/ */
+  get: async (participant_id: number): Promise<T.Participant> =>
+    (await apiRequest<{ participant: T.Participant }>("GET", `/participant/${apiSegment(participant_id)}/`)).participant,
+  /** POST /participant/ */
+  create: async (body: T.ParticipantCreate): Promise<T.Participant> =>
+    (await apiRequest<{ participant: T.Participant }>("POST", `/participant/`, { body })).participant,
+  /** POST /participant/bulk/ */
+  bulkCreate: (items: T.ParticipantCreate[]): Promise<ApiBulkCreateResult<number>> =>
+    apiRequest<ApiBulkCreateResult<number>>("POST", "/participant/bulk/", { body: items }),
+  /** PUT /participant/{participant_id}/: replaces every field. */
+  update: async (participant_id: number, body: T.ParticipantCreate): Promise<T.Participant> =>
+    (await apiRequest<{ participant: T.Participant }>("PUT", `/participant/${apiSegment(participant_id)}/`, { body })).participant,
+  /** DELETE /participant/{participant_id}/: returns the deleted record. */
+  delete: (participant_id: number): Promise<T.Participant> =>
+    apiRequest<T.Participant>("DELETE", `/participant/${apiSegment(participant_id)}/`),
+  /** DELETE /participant/bulk/ */
+  bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
+    apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/participant/bulk/", { body: ids }),
+  relations: {
+    attendeeEvent: {
+      /** GET /participant/{participant_id}/attendeeEvent/: the related Event records. */
+      list: async (participant_id: number): Promise<T.Event[]> =>
+        (await apiRequest<{ attendeeEvent: T.Event[] }>("GET", `/participant/${apiSegment(participant_id)}/attendeeEvent/`)).attendeeEvent,
+      /** GET /participant/{participant_id}/attendeeEvent/: the Registration link rows. */
+      links: async (participant_id: number): Promise<T.Registration[]> =>
+        (await apiRequest<{ attendeeEvent_links: T.Registration[] }>("GET", `/participant/${apiSegment(participant_id)}/attendeeEvent/`)).attendeeEvent_links,
+      /** POST /participant/{participant_id}/attendeeEvent/{event_id}/ */
+      add: async (participant_id: number, event_id: number, attributes?: T.RegistrationLinkAttributes): Promise<void> => {
+        await apiRequest("POST", `/participant/${apiSegment(participant_id)}/attendeeEvent/${apiSegment(event_id)}/`, { body: attributes });
+      },
+      /** DELETE /participant/{participant_id}/attendeeEvent/{event_id}/ */
+      remove: async (participant_id: number, event_id: number): Promise<void> => {
+        await apiRequest("DELETE", `/participant/${apiSegment(participant_id)}/attendeeEvent/${apiSegment(event_id)}/`);
+      },
     },
   },
 };

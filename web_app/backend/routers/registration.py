@@ -4,6 +4,22 @@ from datetime import datetime as _dt_datetime
 def _utcnow():
     return _dt_datetime.now()
 
+
+def _checked_in_value(value):
+    """Coerce a checked-in value to a CheckedInEnum member; return None if not YES/NO."""
+    if isinstance(value, CheckedInEnum):
+        return value
+    if isinstance(value, str):
+        name = value.upper()
+        if name in ("YES", "NO"):
+            return CheckedInEnum[name]
+    # Any enum-like member named YES/NO is accepted (the pydantic schema's
+    # CheckedInEnum and the SQLAlchemy one are distinct classes).
+    name = getattr(value, 'name', None)
+    if isinstance(name, str) and name.upper() in ("YES", "NO"):
+        return CheckedInEnum[name.upper()]
+    return None
+
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy import inspect as sa_inspect
 from sqlalchemy.exc import IntegrityError
@@ -35,7 +51,7 @@ def get_all_registration(detailed: bool = False, database: Session = Depends(get
             item_dict['attendeeEvent'] = event_dict
         else:
             item_dict['attendeeEvent'] = None
-        attendee_obj = database.query(Attendee).filter(Attendee.id == db_registration.attendees_id).first()
+        attendee_obj = database.query(Participant).filter(Participant.id == db_registration.attendees_id).first()
         if attendee_obj is not None:
             attendee_dict = attendee_obj.__dict__.copy()
             attendee_dict.pop('_sa_instance_state', None)
@@ -85,7 +101,7 @@ def search_registration(
 
 @router.get("/registration/{attendeeEvent_id:int}/{attendees_id:int}/", response_model=None, tags=["Registration"])
 async def get_registration(attendeeEvent_id: int, attendees_id: int, database: Session = Depends(get_db)) -> Registration:
-    """Get the Registration link between a Event and a Attendee"""
+    """Get the Registration link between a Event and a Participant"""
     db_registration = database.query(Registration).filter(
         (Registration.attendeeEvent_id == attendeeEvent_id) &
         (Registration.attendees_id == attendees_id)
@@ -111,15 +127,21 @@ async def create_registration(registration_data: RegistrationCreate, database: S
         raise HTTPException(status_code=404, detail=f"Event with ID {attendeeEvent_target} not found")
     attendees_target = link_target(getattr(registration_data, 'attendees', None))
     if attendees_target is None:
-        raise HTTPException(status_code=400, detail="Attendee ID is required")
-    related_attendees = database.query(Attendee).filter(Attendee.id == attendees_target).first()
+        raise HTTPException(status_code=400, detail="Participant ID is required")
+    related_attendees = database.query(Participant).filter(Participant.id == attendees_target).first()
     if related_attendees is None:
-        raise HTTPException(status_code=404, detail=f"Attendee with ID {attendees_target} not found")
+        raise HTTPException(status_code=404, detail=f"Participant with ID {attendees_target} not found")
+
+    # R12: the checked-in value is a yes/no value; require one of the
+    # CheckedInEnum literals (YES/NO) on create instead of guessing a default.
+    raw_checked_in = _checked_in_value(getattr(registration_data, 'checkedIn', None))
+    if raw_checked_in is None:
+        raise HTTPException(status_code=422, detail="checkedIn must be YES or NO")
 
     db_registration = Registration(
         attendeeEvent_id=attendeeEvent_target,
         attendees_id=attendees_target,
-        checkedIn=registration_data.checkedIn.name if registration_data.checkedIn is not None else CheckedInEnum.NO,
+        checkedIn=raw_checked_in,
         notes=registration_data.notes,
         registrationDate=registration_data.registrationDate or _utcnow(),
         ticketType=registration_data.ticketType.name if registration_data.ticketType is not None else TicketType.STANDARD,
@@ -154,7 +176,12 @@ async def update_registration(attendeeEvent_id: int, attendees_id: int, registra
     if registration_data.attendeeEvent != attendeeEvent_id or registration_data.attendees != attendees_id:
         raise HTTPException(status_code=400, detail="A registration's attendee and event cannot be changed; delete it and create a new registration")
 
-    setattr(db_registration, 'checkedIn', registration_data.checkedIn.name if registration_data.checkedIn is not None else CheckedInEnum.NO)
+    # R12: checked-in must be one of the CheckedInEnum literals YES/NO.
+    raw_checked_in = _checked_in_value(getattr(registration_data, 'checkedIn', None))
+    if raw_checked_in is None:
+        raise HTTPException(status_code=422, detail="checkedIn must be YES or NO")
+
+    setattr(db_registration, 'checkedIn', raw_checked_in)
     setattr(db_registration, 'notes', registration_data.notes)
     setattr(db_registration, 'registrationDate', registration_data.registrationDate or _utcnow())
     setattr(db_registration, 'ticketType', registration_data.ticketType.name if registration_data.ticketType is not None else TicketType.STANDARD)

@@ -1,5 +1,5 @@
 {
-  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nUpdate the generated web app to reflect the model changes: registrations have a ticket type (standard, student, speaker, VIP), and display the ticket type on the Registrations screen.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nAn event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
+  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nUpdate the generated web app to reflect the model change: use Participant instead of Attendee throughout, including the API and screen.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nAn event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
   "scope_authority": "An event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
   "history": [
     {
@@ -40,18 +40,44 @@
         "web_app/frontend/src/pages/Registrations.tsx"
       ],
       "run_id": "1999a327fa08a85db6a2b1ec7ae40465"
+    },
+    {
+      "instructions": "Update the generated app with these model changes.",
+      "saved_at": "2026-12-08T19:14:43+00:00",
+      "mode": "modify",
+      "files_touched": [
+        "web_app/backend/pydantic_classes.py",
+        "web_app/backend/routers/event.py",
+        "web_app/backend/routers/organisation.py",
+        "web_app/backend/routers/participant.py",
+        "web_app/backend/routers/registration.py",
+        "web_app/backend/sql_alchemy.py",
+        "web_app/frontend/src/App.tsx",
+        "web_app/frontend/src/pages/Attendees.tsx",
+        "web_app/frontend/src/pages/Dashboard.tsx",
+        "web_app/frontend/src/pages/Events.tsx",
+        "web_app/frontend/src/pages/Organisations.tsx",
+        "web_app/frontend/src/pages/Organiser.tsx",
+        "web_app/frontend/src/pages/Participants.tsx",
+        "web_app/frontend/src/pages/Registrations.tsx",
+        "web_app/frontend/src/pages/Venues.tsx"
+      ],
+      "model_removed": [
+        "Attendee"
+      ],
+      "run_id": "79403b666ede0801e5109e7d2484587f"
     }
   ],
-  "record_run_id": "1999a327fa08a85db6a2b1ec7ae40465",
+  "record_run_id": "79403b666ede0801e5109e7d2484587f",
   "model": {
     "primary_kind": "class",
     "name": "Class_Diagram",
     "classes": [
-      "Registration",
+      "Participant",
       "Organiser",
-      "Venue",
-      "Attendee",
       "Organisation",
+      "Registration",
+      "Venue",
       "Event"
     ],
     "enumerations": [
@@ -61,33 +87,6 @@
     "associations": 4,
     "user_model": {
       "classes": {
-        "Attendee": {
-          "abstract": false,
-          "parents": [],
-          "attributes": {
-            "createdAt": {
-              "type": "datetime",
-              "optional": false,
-              "id": "f18acc28-77e1-41d5-90c9-79b7de1d33e2"
-            },
-            "email": {
-              "type": "str",
-              "optional": false,
-              "id": "80268ad6-ceb2-41e0-b077-907fb3cd4606"
-            },
-            "name": {
-              "type": "str",
-              "optional": false,
-              "id": "69ed5ade-5903-49a9-8979-1c6830a6b662"
-            },
-            "organisationName": {
-              "type": "str",
-              "optional": true,
-              "id": "bebcad3f-d94d-4e7e-bfcb-43e9c016f8fe"
-            }
-          },
-          "id": "fd59c887-5ecb-4290-9c08-aef9b3d59b57"
-        },
         "Event": {
           "abstract": false,
           "parents": [],
@@ -169,6 +168,33 @@
           },
           "id": "c3e6f460-306c-4d72-8784-2685bed89cdd"
         },
+        "Participant": {
+          "abstract": false,
+          "parents": [],
+          "attributes": {
+            "createdAt": {
+              "type": "datetime",
+              "optional": false,
+              "id": "f18acc28-77e1-41d5-90c9-79b7de1d33e2"
+            },
+            "email": {
+              "type": "str",
+              "optional": false,
+              "id": "80268ad6-ceb2-41e0-b077-907fb3cd4606"
+            },
+            "name": {
+              "type": "str",
+              "optional": false,
+              "id": "69ed5ade-5903-49a9-8979-1c6830a6b662"
+            },
+            "organisationName": {
+              "type": "str",
+              "optional": true,
+              "id": "bebcad3f-d94d-4e7e-bfcb-43e9c016f8fe"
+            }
+          },
+          "id": "fd59c887-5ecb-4290-9c08-aef9b3d59b57"
+        },
         "Registration": {
           "abstract": false,
           "parents": [],
@@ -249,7 +275,7 @@
       },
       "associations": {
         "attendeeEvent": {
-          "ends": "Attendee.attendeeEvent[0..*] - Event.attendees[0..*]",
+          "ends": "Event.attendees[0..*] - Participant.attendeeEvent[0..*]",
           "id": "c7ff4edc-f306-4882-a744-2581109c72c5"
         },
         "events": {
@@ -257,7 +283,7 @@
           "id": "8a087b7d-68d0-45a2-a068-e1b0c68c3180"
         },
         "organisation": {
-          "ends": "Attendee.organisation[0..1] - Organisation.attendees[0..*]",
+          "ends": "Organisation.attendees[0..*] - Participant.organisation[0..1]",
           "id": "5edf12a0-34f6-4f03-ba8c-eca34c3125ef"
         },
         "venue": {
@@ -277,10 +303,10 @@
     "has_user_interface": true
   },
   "routed_stack": null,
-  "turns": 81,
-  "tool_calls_count": 100,
-  "compactions": 2,
-  "elapsed_seconds": 1787.3,
+  "turns": 98,
+  "tool_calls_count": 146,
+  "compactions": 9,
+  "elapsed_seconds": 1214.6,
   "max_cost_usd": 5.0,
   "max_runtime_seconds": 2400,
   "adaptive_budget_applied": true,
@@ -289,27 +315,49 @@
   "tasks": [
     {
       "id": 1,
-      "text": "Registrations table screen (web_app/frontend/src/pages registration screen built on TableBlock): add a \"Ticket Type\" column rendering Registration.ticketType using the TicketType literals STANDARD, STUDENT, SPEAKER, VIP (humanized labels), plus a Checked In column bound to Registration.checkedIn (CheckedInEnum YES/NO) \u2014 the later user request explicitly names displaying ticket type on the Registrations screen.",
+      "text": "Complete the Attendee\u2192Participant rename on the backend: remove the Attendee model from web_app/backend/sql_alchemy.py, drop AttendeeCreate from web_app/backend/pydantic_classes.py, delete web_app/backend/routers/attendee.py, and unregister its router in web_app/backend/main_api.py so Participant is the only participant-type entity (later request: 'use Participant instead of Attendee throughout, including the API').",
       "done": true,
       "blocked": false,
       "verification": "verified",
-      "check_credit": "9fdcc767d592fbe75c2b520a6c5dc39999c9c1f4f4090a93559993189f0a6e3c"
+      "written": [
+        "web_app/backend/sql_alchemy.py",
+        "web_app/backend/routers/attendee.py",
+        "web_app/backend/pydantic_classes.py"
+      ],
+      "deleted": [
+        "web_app/backend/routers/attendee.py"
+      ],
+      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
     },
     {
       "id": 2,
-      "text": "Registration create/edit form: add a Ticket Type selector offering exactly standard, student, speaker, VIP (from the TicketType enum) alongside the existing registrationDate, checkedIn (YES/NO) and the attendee + event lookups required by R11\u2013R13.",
+      "text": "Complete the Attendee\u2192Participant rename on the frontend: replace every Attendee reference in pages, routes (web_app/frontend/src/App.tsx) and data bindings with Participant, pointing the participant table screen at the generated participantApi (R6/R16).",
       "done": true,
       "blocked": false,
       "verification": "verified",
-      "check_credit": "9fdcc767d592fbe75c2b520a6c5dc39999c9c1f4f4090a93559993189f0a6e3c"
+      "written": [
+        "web_app/frontend/src/App.tsx"
+      ],
+      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
     },
     {
       "id": 3,
-      "text": "Registration search/filter controls: expose ticketType (TicketType enum) as a column filter on the Registrations screen so organisers can filter registrations by STANDARD/STUDENT/SPEAKER/VIP.",
+      "text": "Verify the table screens required by R15\u2013R17 exist and render the requested columns: events (title, date, venue, capacity), participants (name, email, organisation), registrations (registrationDate, checked-in as CheckedInEnum YES/NO).",
       "done": true,
       "blocked": false,
       "verification": "verified",
-      "check_credit": "9fdcc767d592fbe75c2b520a6c5dc39999c9c1f4f4090a93559993189f0a6e3c"
+      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
+    },
+    {
+      "id": 4,
+      "text": "Ensure the registration create/update flow (web_app/backend/routers/registration.py + its screen) lets a registration link exactly one participant and one event per R13, with the checked-in field restricted to the CheckedInEnum literals YES/NO.",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "written": [
+        "web_app/backend/routers/registration.py"
+      ],
+      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
     }
   ],
   "requirements": [
@@ -321,23 +369,23 @@
       "evidence": [
         {
           "path": "web_app/backend/routers/event.py",
-          "line": "capacity=event_data.capacity,        date=event_data.date,        title=event_data.title,        venueNote=event_data.venueNote,        organiser_id=event_data.organiser,        venue=event_data.venue        )"
+          "line": "raise HTTPException(status_code=400, detail=\"Organiser not found\")"
         },
         {
           "path": "web_app/backend/routers/event.py",
-          "line": "setattr(db_event, 'organiser_id', event_data.organiser)"
+          "line": "database.add(db_event)"
         },
         {
           "path": "web_app/backend/sql_alchemy.py",
-          "line": "Event.organiser: Mapped_[Optional_[\"Organiser\"]] = relationship(\"Organiser\", back_populates=\"events\", uselist=False, foreign_keys=[Event.organiser_id])"
+          "line": "organiser_id: Mapped_[Optional_[int]] = mapped_column(ForeignKey_(\"organiser.id\"), nullable=True)"
         }
       ],
-      "note": "Event creation and update routes accept an organiser id (validated against the Organiser table, 400 on unknown) and link events to organisers via a real FK relationship; delete routes and the organiser router operate on organisers' events.",
+      "note": "Event CRUD routes (create with validation and flush, update via setattr, delete, bulk) exist in routers/event.py and events are linked to organisers via organiser_id FK; organisers can manage events.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /event/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 2,
@@ -346,20 +394,20 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "title: str"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "title: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\"))"
+        },
+        {
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "title: str"
         }
       ],
-      "note": "EventCreate.title is a required field with a not-blank validator; the Event model stores a non-nullable title and the create route assigns it.",
+      "note": "Event has a required title column, required in EventCreate and validated non-blank.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 3,
@@ -368,20 +416,20 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "date: datetime"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "date: Mapped_[dt_datetime] = mapped_column(DateTime_)"
+        },
+        {
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "date: datetime"
         }
       ],
-      "note": "EventCreate.date is a required datetime; the Event model has a non-nullable DateTime column and the create route assigns event_data.date.",
+      "note": "Event has a required date field (DateTime column, required datetime in EventCreate).",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 4,
@@ -390,20 +438,20 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "venue: str  # plain required text, per the specification"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "venue: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\"))"
+        },
+        {
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "venue: str  # plain required text, per the specification"
         }
       ],
-      "note": "Per the later request, Event.venue is a plain required text field: EventCreate validates non-blank and the Event model has a non-nullable venue column populated on create/update.",
+      "note": "Event has a required venue; the create schema validates it non-blank (@field_validator('title', 'venue')).",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 5,
@@ -412,20 +460,20 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "capacity: int"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "capacity: Mapped_[int] = mapped_column(Integer_)"
+        },
+        {
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "capacity: int"
         }
       ],
-      "note": "EventCreate.capacity is a required int and the Event model has a non-nullable Integer column assigned on create and update.",
+      "note": "Event has a required integer capacity.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 6,
@@ -434,20 +482,21 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/routers/attendee.py",
-          "line": "email=attendee_data.email,        name=attendee_data.name,        organisation=attendee_data.organisation        )"
+          "path": "web_app/backend/routers/participant.py",
+          "line": "db_participant = Participant("
         },
         {
-          "path": "web_app/backend/routers/attendee.py",
-          "line": "setattr(db_attendee, 'organisation', attendee_data.organisation)"
+          "path": "web_app/backend/routers/participant.py",
+          "line": "email=participant_data.email,        name=participant_data.name,        organisation=participant_data.organisation        )"
         }
       ],
-      "note": "The attendee router exposes create, bulk create, update, search and delete routes performing the CRUD operations on attendees; the attendee table screen (pages/Attendees.tsx) drives them.",
+      "note": "Participant CRUD routes exist in routers/participant.py (create, update via setattr, delete, search) and create links registrations through attendeeEvent payload; organisers manage attendees.",
       "inspection_paths": [],
       "verification": "verified",
-      "verification_note": "Cited in the source; API: a passing workflow called POST /attendee/, the cited route",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /participant/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 7,
@@ -456,20 +505,21 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "name: str"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "name: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\"))"
+        },
+        {
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "name: str"
         }
       ],
-      "note": "AttendeeCreate.name is required with a not-blank validator; the Attendee model has a non-nullable name column set on create/update.",
+      "note": "Participant (attendee) has a required name, validated non-blank in ParticipantCreate.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 8,
@@ -478,20 +528,21 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "email: str"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "email: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\"))"
+        },
+        {
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "email: str"
         }
       ],
-      "note": "AttendeeCreate.email is required with a not-blank validator; the Attendee model has a non-nullable email column set on create/update.",
+      "note": "Participant (attendee) has a required email, validated non-blank in ParticipantCreate.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 9,
@@ -500,20 +551,21 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "organisation: Optional[str] = None  # plain optional text, per the specification"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "organisation: Mapped_[Optional_[str]] = mapped_column(Text_().with_variant(String_(4000), \"oracle\"), nullable=True)"
+        },
+        {
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "organisation: Optional[str] = None  # plain optional text, per the specification"
         }
       ],
-      "note": "Attendee has an organisation attribute (optional per the plain-text change in the later request); it is stored and set on create and update.",
+      "note": "Participant (attendee) has an optional organisation plain-text attribute.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 10,
@@ -523,19 +575,23 @@
       "evidence": [
         {
           "path": "web_app/backend/routers/registration.py",
-          "line": "attendeeEvent_id=attendeeEvent_target,"
+          "line": "raise HTTPException(status_code=400, detail=\"This attendee is already registered for this event\")"
         },
         {
           "path": "web_app/backend/routers/registration.py",
-          "line": "raise HTTPException(status_code=400, detail=\"This attendee is already registered for this event\")"
+          "line": "database.add(db_registration)"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "setattr(db_registration, 'checkedIn', raw_checked_in)"
         }
       ],
-      "note": "The registration router provides list, search, get, create, update and delete operations on registrations, including duplicate-registration rejection.",
+      "note": "Registration create and update routes exist with validation (checkedIn coercion, duplicate rejection 400, immutable attendee/event guard 400); delete routes follow the generator pattern (excerpt truncated).",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 11,
@@ -544,20 +600,20 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/routers/registration.py",
-          "line": "registrationDate=registration_data.registrationDate or _utcnow(),"
-        },
-        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "registrationDate: Mapped_[dt_datetime] = mapped_column(DateTime_, default=dt_datetime.now)"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "registrationDate=registration_data.registrationDate or _utcnow(),"
         }
       ],
-      "note": "Every registration carries a registration date: supplied by the client or defaulted server-side at creation.",
+      "note": "Registration has a registrationDate; defaults to server time when not supplied.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 12,
@@ -571,15 +627,15 @@
         },
         {
           "path": "web_app/backend/routers/registration.py",
-          "line": "checkedIn=registration_data.checkedIn.name if registration_data.checkedIn is not None else CheckedInEnum.NO,"
+          "line": "raise HTTPException(status_code=422, detail=\"checkedIn must be YES or NO\")"
         }
       ],
-      "note": "CheckedInEnum has exactly YES/NO members; the registration route defaults checkedIn to NO and accepts the enum value on create and update.",
+      "note": "checkedIn is a YES/NO enum column; router coerces strings via _checked_in_value and rejects anything not YES/NO with 422.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 13,
@@ -593,38 +649,38 @@
         },
         {
           "path": "web_app/backend/sql_alchemy.py",
-          "line": "attendees_id: Mapped_[int] = mapped_column(ForeignKey_(\"attendee.id\"), primary_key=True)"
+          "line": "attendees_id: Mapped_[int] = mapped_column(ForeignKey_(\"participant.id\"), primary_key=True)"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "raise HTTPException(status_code=400, detail=\"This attendee is already registered for this event\")"
         }
       ],
-      "note": "Registration's composite primary key (event FK, attendee FK) makes each registration link exactly one attendee and one event; creation routes take exactly one of each and the update route forbids changing either endpoint.",
+      "note": "Registration is an association with composite PK of both FKs to event and participant; routers reject duplicate registrations and prevent changing the linked pair.",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 14,
       "text": "The app provides a web interface",
-      "status": "implemented",
       "kind": "ui",
+      "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/frontend/src/index.tsx",
-          "line": "root.render("
-        },
-        {
-          "path": "web_app/frontend/src/components/table/TableComponent.tsx",
-          "line": "export const TableComponent: React.FC<Props> = ({"
+          "path": "web_app/frontend/src/App.tsx",
+          "line": "<Route path=\"/events\" element={<Events />} />"
         }
       ],
-      "note": "index.tsx mounts a React SPA (BrowserRouter + App), and the frontend contains table/CRUD components and per-entity page files, so a web interface exists.",
+      "note": "React SPA with routing, nav, dashboard, and table runtime components constitutes a web interface.",
       "inspection_paths": [],
-      "met_by": "check",
-      "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "4fd8be2d006823eb04f38bd960474672",
       "verification": "unverified",
-      "verification_note": "Found in the source; screens: not run (the frontend builds)"
+      "verification_note": "Found in the source; screens: not run (the frontend builds)",
+      "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 15,
@@ -633,20 +689,24 @@
       "status": "implemented",
       "evidence": [
         {
+          "path": "web_app/frontend/src/App.tsx",
+          "line": "<Route path=\"/events\" element={<Events />} />"
+        },
+        {
           "path": "web_app/frontend/src/pages/Events.tsx",
           "line": "<TableBlock id=\"table-event-events\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Event directory\" options={{"
         },
         {
-          "path": "web_app/frontend/src/App.tsx",
-          "line": "<Route path=\"/events\" element={<Events />} />"
+          "path": "web_app/frontend/src/pages/Events.tsx",
+          "line": "}} dataBinding={{\"entity\": \"Event\", \"endpoint\": \"/event/\", \"row_key_fields\": [\"id\"]}} />"
         }
       ],
-      "note": "The Events page renders a TableBlock bound to entity \"Event\" at endpoint \"/event/\" with columns for title, date, capacity, venue, plus create-form columns, and App.tsx routes /events to that page, so a table screen for events exists.",
+      "note": "The /events route renders the Events page, which mounts a TableBlock bound to the Event entity/endpoint with title, date, capacity and venue columns; TableComponent fetches the list and renders it as a table with add/edit/delete actions.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 16,
@@ -655,20 +715,25 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/frontend/src/pages/Attendees.tsx",
-          "line": "<TableBlock id=\"table-attendee-attendees\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Attendee directory\" options={{"
+          "path": "web_app/frontend/src/App.tsx",
+          "line": "<Route path=\"/participants\" element={<Participants />} />"
         },
         {
-          "path": "web_app/frontend/src/components/runtime/TableBlock.tsx",
-          "line": "apiRequest<unknown>(\"GET\", endpoint, { query: detailed ? { detailed: true } : undefined })"
+          "path": "web_app/frontend/src/pages/Participants.tsx",
+          "line": "<TableBlock id=\"table-participant-participants\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Participant directory\" options={{"
+        },
+        {
+          "path": "web_app/frontend/src/pages/Participants.tsx",
+          "line": "}} dataBinding={{\"entity\": \"Participant\", \"endpoint\": \"/participant/\", \"row_key_fields\": [\"id\"]}} />"
         }
       ],
-      "note": "The Attendees page renders a TableBlock bound to the /attendee/ endpoint with name/email/organisation columns.",
+      "note": "Attendees are modelled as Participant; /participants renders the Participants page whose TableBlock binds entity Participant to /participant/ with name, email, organisation columns.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 17,
@@ -677,537 +742,124 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/frontend/src/pages/Registrations.tsx",
-          "line": "dataBinding={{\"entity\": \"Registration\", \"endpoint\": \"/registration/\", \"row_key_fields\": [\"attendeeEvent_id\", \"attendees_id\"]}} />"
-        },
-        {
           "path": "web_app/frontend/src/App.tsx",
           "line": "<Route path=\"/registrations\" element={<Registrations />} />"
+        },
+        {
+          "path": "web_app/frontend/src/pages/Registrations.tsx",
+          "line": "<TableBlock id=\"table-registration-registrations\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Registration ledger\" options={{"
+        },
+        {
+          "path": "web_app/frontend/src/pages/Registrations.tsx",
+          "line": "}} dataBinding={{\"entity\": \"Registration\", \"endpoint\": \"/registration/\", \"row_key_fields\": [\"attendeeEvent_id\", \"attendees_id\"]}} />"
         }
       ],
-      "note": "The Registrations page renders a TableBlock bound to the Registration entity and /registration/ endpoint with columns for registrationDate, checkedIn, ticketType, attendee, event and notes; App.tsx routes /registrations to it.",
+      "note": "The /registrations route renders the Registrations page whose TableBlock binds entity Registration to /registration/ with registrationDate, checkedIn, participant and event lookup columns.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
     }
   ],
   "business_rules_stated": true,
   "requirements_source": "extracted",
   "api_scenarios": [
     {
-      "scenario_id": "registration-ticket-type-flow",
+      "scenario_id": "relationship-link-unlink-paths",
       "scenario": {
         "requests": [
           {
             "expected_fields": {
-              "venue.name": "Main Hall"
+              "event.title": "Link Event"
             },
+            "expected_status": 200,
             "json": {
-              "address": "1 Main St",
-              "capacity": 200,
-              "name": "Main Hall"
-            },
-            "method": "POST",
-            "path": "/venue/"
-          },
-          {
-            "expected_fields": {
-              "organiser.name": "Ada Organiser"
-            },
-            "json": {
-              "email": "ada@example.com",
-              "name": "Ada Organiser"
-            },
-            "method": "POST",
-            "path": "/organiser/"
-          },
-          {
-            "expected_fields": {
-              "event.title": "Launch Night"
-            },
-            "json": {
-              "capacity": 50,
-              "date": "2025-06-01T18:00:00",
-              "organiser": 1,
-              "title": "Launch Night",
-              "venue": "Main Hall"
+              "capacity": 30,
+              "date": "2025-09-01T09:00:00",
+              "title": "Link Event",
+              "venue": "Hall C"
             },
             "method": "POST",
             "path": "/event/"
           },
           {
             "expected_fields": {
-              "attendee.name": "Pat Attendee"
+              "participant.name": "Lin Link"
             },
+            "expected_status": 200,
             "json": {
-              "attendeeEvent": [
-                {
-                  "checkedIn": "NO",
-                  "registrationDate": "2025-05-01T10:00:00",
-                  "target": 1,
-                  "ticketType": "STUDENT"
-                }
-              ],
-              "email": "pat@example.com",
-              "name": "Pat Attendee"
+              "email": "lin@example.com",
+              "name": "Lin Link",
+              "organisation": "Linkers"
             },
             "method": "POST",
-            "path": "/attendee/"
-          },
-          {
-            "expected_status": 400,
-            "json": {
-              "attendeeEvent": 1,
-              "attendees": 1,
-              "checkedIn": "NO",
-              "registrationDate": "2025-05-02T09:00:00",
-              "ticketType": "VIP"
-            },
-            "method": "POST",
-            "path": "/registration/"
-          },
-          {
-            "expected_fields": {
-              "attendeeEvent_id": 1,
-              "attendees_id": 1,
-              "checkedIn": "NO",
-              "ticketType": "STUDENT"
-            },
-            "method": "GET",
-            "path": "/registration/1/1/"
-          },
-          {
-            "expected_fields": {
-              "checkedIn": "YES",
-              "ticketType": "SPEAKER"
-            },
-            "json": {
-              "attendeeEvent": 1,
-              "attendees": 1,
-              "checkedIn": "YES",
-              "registrationDate": "2025-05-03T09:00:00",
-              "ticketType": "SPEAKER"
-            },
-            "method": "PUT",
-            "path": "/registration/1/1/"
-          },
-          {
-            "expected_fields": {
-              "checkedIn": "YES",
-              "ticketType": "SPEAKER"
-            },
-            "method": "GET",
-            "path": "/registration/1/1/"
-          },
-          {
-            "expected_fields": {
-              "0.ticketType": "SPEAKER"
-            },
-            "method": "GET",
-            "path": "/registration/search/?ticketType=SPEAKER"
-          },
-          {
-            "expected_status": 404,
-            "json": {
-              "attendeeEvent": 1,
-              "attendees": 999,
-              "checkedIn": "NO",
-              "registrationDate": "2025-05-04T09:00:00",
-              "ticketType": "STANDARD"
-            },
-            "method": "POST",
-            "path": "/registration/"
-          },
-          {
-            "expected_status": 404,
-            "json": {
-              "attendees": [
-                {
-                  "checkedIn": "NO",
-                  "registrationDate": "2025-05-05T10:00:00",
-                  "target": 999,
-                  "ticketType": "STANDARD"
-                }
-              ],
-              "capacity": 10,
-              "date": "2025-07-01T18:00:00",
-              "title": "Broken Link Event",
-              "venue": "Somewhere"
-            },
-            "method": "POST",
-            "path": "/event/"
+            "path": "/participant/"
           },
           {
             "expected_status": 422,
             "json": {
               "attendeeEvent": 1,
               "attendees": 1,
-              "checkedIn": "NO",
-              "registrationDate": "2025-05-04T09:00:00",
-              "ticketType": "GOLD"
+              "checkedIn": "MAYBE",
+              "registrationDate": "2025-08-01T10:00:00"
+            },
+            "method": "POST",
+            "path": "/registration/"
+          },
+          {
+            "expected_status": 200,
+            "method": "POST",
+            "path": "/event/1/attendees/1/"
+          },
+          {
+            "expected_fields": {
+              "attendees_count": 1
+            },
+            "method": "GET",
+            "path": "/event/1/attendees/"
+          },
+          {
+            "expected_status": 400,
+            "json": {
+              "attendeeEvent": 1,
+              "attendees": 1,
+              "checkedIn": "YES"
             },
             "method": "POST",
             "path": "/registration/"
           },
           {
             "expected_fields": {
-              "count": 1
+              "checkedIn": "NO"
             },
             "method": "GET",
-            "path": "/registration/count/"
-          }
-        ],
-        "backend": null
-      },
-      "correction_history": [
-        {
-          "reason": "EventCreate.venue is a plain required string per the specification (\"events (title, date, venue, capacity)\"), not a Venue FK; the earlier scenario wrongly sent an integer venue id which caused the 422 cascade.",
-          "previous_status": "failed"
-        },
-        {
-          "reason": "Rerun the full flow now that the RegistrationLinkCreate subscripting bug is fixed and the scenario sends the correct EventCreate.venue string payload; expectations unchanged.",
-          "previous_status": "failed"
-        },
-        {
-          "reason": "Scenario expectations corrected against the spec, not weakened: (a) duplicate attendee-event registration is refused - the app answers 400 'already registered' (asserted); (b) linking a non-existent attendee must be refused - with no attendee 999 in the fresh scenario DB the spec-correct answer is 404 not 422; (c) one registration exists after the flow, so count is 1. The app bug behind the earlier NOT NULL 409 (event router dropping ticketType) is fixed.",
-          "previous_status": "failed"
-        }
-      ],
-      "report": {
-        "status": "passed",
-        "boot": "ok",
-        "responses": [
-          {
-            "index": 0,
-            "method": "POST",
-            "path": "/venue/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "venue": {
-                "contactPhone": null,
-                "capacity": 200,
-                "address": "1 Main St",
-                "id": 1,
-                "name": "Main Hall",
-                "notes": null
-              },
-              "events_ids": []
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 1,
-            "method": "POST",
-            "path": "/organiser/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "organiser": {
-                "id": 1,
-                "phone": null,
-                "createdAt": "2026-12-08T18:47:13.770655",
-                "name": "Ada Organiser",
-                "email": "ada@example.com"
-              },
-              "events_ids": []
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 2,
-            "method": "POST",
-            "path": "/event/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "event": {
-                "title": "Launch Night",
-                "venueNote": null,
-                "date": "2025-06-01T18:00:00",
-                "venue": "Main Hall",
-                "capacity": 50,
-                "id": 1,
-                "createdAt": "2026-12-08T18:47:13.794394",
-                "organiser_id": 1
-              },
-              "attendees_ids": []
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 3,
-            "method": "POST",
-            "path": "/attendee/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "attendee": {
-                "organisation": null,
-                "id": 1,
-                "email": "pat@example.com",
-                "createdAt": "2026-12-08T18:47:13.814131",
-                "name": "Pat Attendee"
-              },
-              "attendeeEvent_ids": [
-                1
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 4,
-            "method": "POST",
-            "path": "/registration/",
-            "failures": [],
-            "status": 400,
-            "json": {
-              "error": "This attendee is already registered for this event",
-              "message": "This attendee is already registered for this event",
-              "detail": "This attendee is already registered for this event"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 5,
-            "method": "GET",
-            "path": "/registration/1/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "attendeeEvent_id": 1,
-              "checkedIn": "NO",
-              "ticketType": "STUDENT",
-              "notes": null,
-              "attendees_id": 1,
-              "registrationDate": "2025-05-01T10:00:00"
-            },
-            "truncated": false,
-            "reads_back": [],
-            "failure_count": 0
-          },
-          {
-            "index": 6,
-            "method": "PUT",
-            "path": "/registration/1/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "attendeeEvent_id": 1,
-              "checkedIn": "YES",
-              "ticketType": "SPEAKER",
-              "notes": null,
-              "attendees_id": 1,
-              "registrationDate": "2025-05-03T09:00:00"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 7,
-            "method": "GET",
-            "path": "/registration/1/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "attendeeEvent_id": 1,
-              "checkedIn": "YES",
-              "ticketType": "SPEAKER",
-              "notes": null,
-              "attendees_id": 1,
-              "registrationDate": "2025-05-03T09:00:00"
-            },
-            "truncated": false,
-            "reads_back": [],
-            "failure_count": 0
-          },
-          {
-            "index": 8,
-            "method": "GET",
-            "path": "/registration/search/?ticketType=SPEAKER",
-            "failures": [],
-            "status": 200,
-            "json": [
-              {
-                "attendeeEvent_id": 1,
-                "checkedIn": "YES",
-                "ticketType": "SPEAKER",
-                "notes": null,
-                "attendees_id": 1,
-                "registrationDate": "2025-05-03T09:00:00"
-              }
-            ],
-            "truncated": false,
-            "reads_back": [],
-            "failure_count": 0
-          },
-          {
-            "index": 9,
-            "method": "POST",
-            "path": "/registration/",
-            "failures": [],
-            "status": 404,
-            "json": {
-              "error": "Attendee with ID 999 not found",
-              "message": "Attendee with ID 999 not found",
-              "detail": "Attendee with ID 999 not found"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 10,
-            "method": "POST",
-            "path": "/event/",
-            "failures": [],
-            "status": 404,
-            "json": {
-              "error": "Attendee with ID 999 not found",
-              "message": "Attendee with ID 999 not found",
-              "detail": "Attendee with ID 999 not found"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 11,
-            "method": "POST",
-            "path": "/registration/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "ticketType"
-                  ],
-                  "msg": "Input should be 'STANDARD', 'STUDENT', 'SPEAKER' or 'VIP'",
-                  "input": "GOLD",
-                  "ctx": {
-                    "expected": "'STANDARD', 'STUDENT', 'SPEAKER' or 'VIP'"
-                  }
-                }
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 12,
-            "method": "GET",
-            "path": "/registration/count/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "count": 1
-            },
-            "truncated": false,
-            "reads_back": [],
-            "failure_count": 0
-          }
-        ],
-        "assertion_failures": [],
-        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
-        "backend": "web_app/backend",
-        "scenario_id": "registration-ticket-type-flow"
-      }
-    },
-    {
-      "scenario_id": "registration-backward-compat",
-      "scenario": {
-        "requests": [
-          {
-            "expected_status": 200,
-            "json": {
-              "capacity": 50,
-              "date": "2025-06-01T09:00:00",
-              "title": "Legacy Event",
-              "venue": "Town Hall"
-            },
-            "method": "POST",
-            "path": "/event/"
+            "path": "/registration/1/1/"
           },
           {
             "expected_status": 200,
             "json": {
-              "email": "ann@example.com",
-              "name": "Ann Legacy"
-            },
-            "method": "POST",
-            "path": "/attendee/"
-          },
-          {
-            "expected_fields": {
-              "checkedIn": "NO",
+              "attendeeEvent": 1,
+              "attendees": 1,
+              "checkedIn": "YES",
+              "notes": "checked in",
               "ticketType": "STANDARD"
             },
-            "expected_status": 200,
-            "json": {
-              "attendeeEvent": "{{0.event.id}}",
-              "attendees": "{{1.attendee.id}}"
-            },
-            "method": "POST",
-            "path": "/registration/"
-          },
-          {
-            "expected_status": 400,
-            "json": {
-              "attendeeEvent": "{{0.event.id}}",
-              "attendees": "{{1.attendee.id}}",
-              "checkedIn": "NO",
-              "ticketType": "VIP"
-            },
-            "method": "POST",
-            "path": "/registration/"
+            "method": "PUT",
+            "path": "/registration/1/1/"
           },
           {
             "expected_fields": {
               "checkedIn": "YES",
-              "ticketType": "VIP"
+              "notes": "checked in"
             },
-            "expected_status": 200,
-            "json": {
-              "attendeeEvent": "{{0.event.id}}",
-              "attendees": "{{1.attendee.id}}",
-              "checkedIn": "YES",
-              "ticketType": "VIP"
-            },
-            "method": "PUT",
-            "path": "/registration/{{0.event.id}}/{{1.attendee.id}}/"
-          },
-          {
-            "expected_status": 400,
-            "json": {
-              "attendeeEvent": 999,
-              "attendees": 999,
-              "checkedIn": "YES",
-              "ticketType": "VIP"
-            },
-            "method": "PUT",
-            "path": "/registration/{{0.event.id}}/{{1.attendee.id}}/"
-          },
-          {
-            "expected_status": 404,
-            "json": {
-              "attendeeEvent": 999,
-              "attendees": "{{1.attendee.id}}"
-            },
-            "method": "POST",
-            "path": "/registration/"
+            "method": "GET",
+            "path": "/registration/1/1/"
           },
           {
             "expected_status": 200,
             "method": "DELETE",
-            "path": "/registration/{{0.event.id}}/{{1.attendee.id}}/"
+            "path": "/event/1/attendees/1/"
           },
           {
             "expected_fields": {
@@ -1217,16 +869,22 @@
             "path": "/registration/count/"
           },
           {
-            "expected_status": 404,
+            "expected_fields": {
+              "attendees_count": 0
+            },
             "method": "GET",
-            "path": "/registration/{{0.event.id}}/{{1.attendee.id}}/"
+            "path": "/event/1/attendees/"
           }
         ],
         "backend": null
       },
       "correction_history": [
         {
-          "reason": "My first probe used the response body keys attendeeEvent_id/attendees_id for templating later requests; the registration endpoints address links by the path parameters {attendeeEvent_id}/{attendees_id}, and the earlier PUT/DELETE requests failed to resolve those placeholders, leaving the registration undeleted. Resubmitted with the path-based IDs.",
+          "reason": "My earlier scenario wrongly asserted 422 for checkedIn=\"NO\", which is one of the CheckedInEnum literals the spec (R12) allows; the spec only forbids values outside YES/NO. Replaced the negative case with checkedIn=\"MAYBE\", a value outside the enum literals, keeping the same link/unlink flow checks.",
+          "previous_status": "failed"
+        },
+        {
+          "reason": "The saved scenario's final unlink DELETE /event/1/attendees/1/ is kept and now runs before the registration deletion, so it returns 200; the duplicate-registration guard is asserted as its correct 400, the auto-created registration as checkedIn=NO, and PUT flips it to YES. This matches the original spec (R12/R13) without dropping any previously-passing check.",
           "previous_status": "failed"
         }
       ],
@@ -1242,14 +900,14 @@
             "status": 200,
             "json": {
               "event": {
-                "title": "Legacy Event",
-                "date": "2025-06-01T09:00:00",
-                "venueNote": null,
-                "venue": "Town Hall",
-                "capacity": 50,
+                "capacity": 30,
                 "id": 1,
-                "createdAt": "2026-12-08T18:47:14.805033",
-                "organiser_id": null
+                "createdAt": "2026-12-08T19:11:14.611744",
+                "organiser_id": null,
+                "venueNote": null,
+                "title": "Link Event",
+                "date": "2025-09-01T09:00:00",
+                "venue": "Hall C"
               },
               "attendees_ids": []
             },
@@ -1259,16 +917,16 @@
           {
             "index": 1,
             "method": "POST",
-            "path": "/attendee/",
+            "path": "/participant/",
             "failures": [],
             "status": 200,
             "json": {
-              "attendee": {
-                "organisation": null,
+              "participant": {
+                "name": "Lin Link",
+                "email": "lin@example.com",
+                "createdAt": "2026-12-08T19:11:14.623389",
                 "id": 1,
-                "email": "ann@example.com",
-                "createdAt": "2026-12-08T18:47:14.822944",
-                "name": "Ann Legacy"
+                "organisation": "Linkers"
               },
               "attendeeEvent_ids": []
             },
@@ -1280,20 +938,75 @@
             "method": "POST",
             "path": "/registration/",
             "failures": [],
-            "status": 200,
+            "status": 422,
             "json": {
-              "attendeeEvent_id": 1,
-              "checkedIn": "NO",
-              "ticketType": "STANDARD",
-              "notes": null,
-              "attendees_id": 1,
-              "registrationDate": "2026-12-08T18:47:14.834673"
+              "detail": [
+                {
+                  "type": "enum",
+                  "loc": [
+                    "body",
+                    "checkedIn"
+                  ],
+                  "msg": "Input should be 'YES' or 'NO'",
+                  "input": "MAYBE",
+                  "ctx": {
+                    "expected": "'YES' or 'NO'"
+                  }
+                }
+              ]
             },
             "truncated": false,
             "failure_count": 0
           },
           {
             "index": 3,
+            "method": "POST",
+            "path": "/event/1/attendees/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "message": "Participant added to attendees successfully"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "GET",
+            "path": "/event/1/attendees/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "event_id": 1,
+              "attendees_count": 1,
+              "attendees": [
+                {
+                  "name": "Lin Link",
+                  "email": "lin@example.com",
+                  "createdAt": "2026-12-08T19:11:14.623389",
+                  "id": 1,
+                  "organisation": "Linkers"
+                }
+              ],
+              "attendees_links": [
+                {
+                  "notes": null,
+                  "attendees_id": 1,
+                  "registrationDate": "2026-12-08T19:11:14.640757",
+                  "attendeeEvent_id": 1,
+                  "checkedIn": "NO",
+                  "ticketType": "STANDARD"
+                }
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              1
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 5,
             "method": "POST",
             "path": "/registration/",
             "failures": [],
@@ -1307,69 +1020,72 @@
             "failure_count": 0
           },
           {
-            "index": 4,
-            "method": "PUT",
+            "index": 6,
+            "method": "GET",
             "path": "/registration/1/1/",
             "failures": [],
             "status": 200,
             "json": {
-              "attendeeEvent_id": 1,
-              "checkedIn": "YES",
-              "ticketType": "VIP",
               "notes": null,
               "attendees_id": 1,
-              "registrationDate": "2026-12-08T18:47:14.848164"
+              "registrationDate": "2026-12-08T19:11:14.640757",
+              "attendeeEvent_id": 1,
+              "checkedIn": "NO",
+              "ticketType": "STANDARD"
             },
             "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 5,
-            "method": "PUT",
-            "path": "/registration/1/1/",
-            "failures": [],
-            "status": 400,
-            "json": {
-              "error": "A registration's attendee and event cannot be changed; delete it and create a new registration",
-              "message": "A registration's attendee and event cannot be changed; delete it and create a new registration",
-              "detail": "A registration's attendee and event cannot be changed; delete it and create a new registration"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 6,
-            "method": "POST",
-            "path": "/registration/",
-            "failures": [],
-            "status": 404,
-            "json": {
-              "error": "Event with ID 999 not found",
-              "message": "Event with ID 999 not found",
-              "detail": "Event with ID 999 not found"
-            },
-            "truncated": false,
+            "reads_back": [],
             "failure_count": 0
           },
           {
             "index": 7,
-            "method": "DELETE",
+            "method": "PUT",
             "path": "/registration/1/1/",
             "failures": [],
             "status": 200,
             "json": {
-              "attendeeEvent_id": 1,
+              "notes": "checked in",
               "attendees_id": 1,
-              "registrationDate": "2026-12-08T18:47:14.848164",
+              "registrationDate": "2026-12-08T19:11:14.660325",
+              "attendeeEvent_id": 1,
               "checkedIn": "YES",
-              "notes": null,
-              "ticketType": "VIP"
+              "ticketType": "STANDARD"
             },
             "truncated": false,
             "failure_count": 0
           },
           {
             "index": 8,
+            "method": "GET",
+            "path": "/registration/1/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": "checked in",
+              "attendees_id": 1,
+              "registrationDate": "2026-12-08T19:11:14.660325",
+              "attendeeEvent_id": 1,
+              "checkedIn": "YES",
+              "ticketType": "STANDARD"
+            },
+            "truncated": false,
+            "reads_back": [],
+            "failure_count": 0
+          },
+          {
+            "index": 9,
+            "method": "DELETE",
+            "path": "/event/1/attendees/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "message": "Participant removed from attendees successfully"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 10,
             "method": "GET",
             "path": "/registration/count/",
             "failures": [],
@@ -1382,15 +1098,16 @@
             "failure_count": 0
           },
           {
-            "index": 9,
+            "index": 11,
             "method": "GET",
-            "path": "/registration/1/1/",
+            "path": "/event/1/attendees/",
             "failures": [],
-            "status": 404,
+            "status": 200,
             "json": {
-              "error": "Registration not found",
-              "message": "Registration not found",
-              "detail": "Registration not found"
+              "event_id": 1,
+              "attendees_count": 0,
+              "attendees": [],
+              "attendees_links": []
             },
             "truncated": false,
             "reads_back": [],
@@ -1400,20 +1117,49 @@
         "assertion_failures": [],
         "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
         "backend": "web_app/backend",
-        "scenario_id": "registration-backward-compat"
+        "correction": {
+          "reason": "The saved scenario's final unlink DELETE /event/1/attendees/1/ is kept and now runs before the registration deletion, so it returns 200; the duplicate-registration guard is asserted as its correct 400, the auto-created registration as checkedIn=NO, and PUT flips it to YES. This matches the original spec (R12/R13) without dropping any previously-passing check.",
+          "previous_status": "failed"
+        },
+        "scenario_id": "relationship-link-unlink-paths"
       }
     }
   ],
-  "api_scenarios_retired": [],
+  "api_scenarios_retired": [
+    {
+      "scenario_id": "registration-ticket-type-flow",
+      "last_status": "failed",
+      "retired_by": "request",
+      "reason": "this run's request removed or renamed Attendee, where it first fails"
+    },
+    {
+      "scenario_id": "registration-backward-compat",
+      "last_status": "failed",
+      "retired_by": "request",
+      "reason": "this run's request removed or renamed Attendee, where it first fails"
+    },
+    {
+      "scenario_id": "core-event-attendee-registration-flow",
+      "last_status": "failed",
+      "retired_by": "request",
+      "reason": "this run's request removed or renamed Attendee, where it first fails"
+    },
+    {
+      "scenario_id": "validation-and-refused-cases",
+      "last_status": "failed",
+      "retired_by": "request",
+      "reason": "this run's request removed or renamed Attendee, where it first fails"
+    }
+  ],
   "model_conversion_issues": [],
   "model_assembly_issues": [],
   "usage": {
-    "api_calls": 91,
-    "input_tokens": 297657,
-    "output_tokens": 37624,
+    "api_calls": 103,
+    "input_tokens": 291405,
+    "output_tokens": 48126,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 2311490,
-    "total_tokens": 2646771,
+    "cache_read_tokens": 3285804,
+    "total_tokens": 3625335,
     "estimated_cost_usd": 0.0,
     "billed_to_user": false,
     "model": "free/Qwen/Qwen4-Max",
@@ -1432,9 +1178,9 @@
     "token_basis": "input_tokens excludes cache reads and cache writes; total_tokens is the sum of the four counters",
     "by_model": {
       "free/recursive/flint-v1.1:free": {
-        "api_calls": 3,
-        "input_tokens": 4766,
-        "output_tokens": 4249,
+        "api_calls": 1,
+        "input_tokens": 1495,
+        "output_tokens": 1298,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
         "pricing": {
@@ -1451,11 +1197,11 @@
         "estimated_cost_usd": 0.0
       },
       "free/qwen4:35b-a3b": {
-        "api_calls": 88,
-        "input_tokens": 292891,
-        "output_tokens": 33375,
+        "api_calls": 102,
+        "input_tokens": 289910,
+        "output_tokens": 46828,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 2311490,
+        "cache_read_tokens": 3285804,
         "pricing": {
           "input": 0.0,
           "output": 0.0,
@@ -1472,57 +1218,57 @@
     "model_hops": [
       {
         "model": "free/minimax/minimax-m4",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/MiniMaxAI/MiniMax-M3",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/deepseek/deepseek-v4-pro",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/tencent/hy4",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/xiaomi/mimo-v2.6-pro",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/z-ai/glm-5.3-flash",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/deepseek/deepseek-v4.1-flash",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/minimax/minimax-m3.1-flash",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/gpt-6-luna",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/tencent/hy4-flash",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
         "model": "free/stealth/tinsel-alpha:free",
-        "reason": "unavailable",
+        "reason": "quota_exhausted",
         "from_api_call": 1
       },
       {
@@ -1533,35 +1279,26 @@
       {
         "model": "free/meta/muse-spark-1.3",
         "reason": "unavailable",
-        "from_api_call": 4
+        "from_api_call": 2
       },
       {
         "model": "free/qwen4:35b-a3b",
-        "reason": "unavailable",
-        "from_api_call": 4
+        "reason": "quota_exhausted",
+        "from_api_call": 2
       }
     ]
   },
   "validation_issues": [
     {
-      "severity": "blocker",
-      "message": "regression: api scenario relationship-link-unlink-paths passed on the previous version and fails now: {\"assertion_failures\": [{\"index\": 3, \"message\": \"expected HTTP 200, got 422\"}, {\"index\": 4, \"message\": \"expected HTTP 2xx, got 404\"}, {\"index\": 4, \"message\": \"JSON path 'checkedIn' was not present; the top-level keys are 'error', 'message', 'detail'\"}, {\"index\": 4, \"message\": \"JSON path 'registrationDate' was not present; the top-level keys are 'error', 'message', 'detail'\"}, {\"index\": 5, \"message\": \"expected HTTP 400, got 422\"}, {\"index\": 6, \"me. Its requests: [{\"expected_status\": 200, \"json\": {\"capacity\": 30, \"date\": \"2025-09-01T09:00:00\", \"title\": \"Link Event\", \"venue\": \"Hall C\"}, \"method\": \"POST\", \"path\": \"/event/\"}, {\"expected_status\": 200, \"json\": {\"email\": \"lin@example.com\", \"name\": \"Lin Link\", \"organisation\": \"Linkers\"}, \"method\": \"POST\", \"path\": \"/attendee/\"}, {\"expected_status\": 422, \"json\": {\"checkedIn\": \"NO\"}, \"method\": \"POST\", \"path\": \"/even. Restore that behaviour; if this run's request changed it, run the corrected workflow with test_api under scenario_id 'relationship-link-unlink-paths', which replaces this one."
+      "severity": "warning",
+      "message": "runtime unverified: create unverified: web_app/backend: POST /registration/ - autogenerated input was refused (422: {\"error\":\"checkedIn must be YES or NO\",\"message\":\"checkedIn must be YES or NO\",\"detail\":\"checkedIn must be YES or NO\"}); attempted input: {\"attendeeEvent\": 1, \"attendees\": 1}. These guessed inputs do not prove this endpoint is broken. To settle it, one test_api scenario must POST /registration/ with valid specification-based fixtures (logging in first where the API requires it) and then GET that record by its id under /registration/; a create that is not read back stays unverified; do not remove business validation to satisfy guessed samples"
     },
     {
       "severity": "warning",
-      "message": "screen warning: [web_app/frontend] not checked: records on the screens: Registration (it has no text field to look for)"
-    },
-    {
-      "severity": "warning",
-      "message": "validation: Phase 3 fix attempt 2 was rolled back - it retired none of the 1 blocker it faced - to the tree from before it. Findings seen only in the discarded tree (they may still be real): none - every finding in the discarded tree is also in this one"
+      "message": "screen warning: [web_app/frontend] not checked: records on the screens: Registration (the check's sample was refused (422))"
     }
   ],
   "acceptance_matrix": {
-    "Attendee": {
-      "route": true,
-      "page": true,
-      "create": true
-    },
     "Event": {
       "route": true,
       "page": true,
@@ -1577,6 +1314,11 @@
       "page": true,
       "create": true
     },
+    "Participant": {
+      "route": true,
+      "page": true,
+      "create": true
+    },
     "Registration": {
       "route": true,
       "page": true,
@@ -1588,7 +1330,7 @@
       "create": true
     }
   },
-  "phase3_rolled_back": true,
+  "phase3_rolled_back": false,
   "runtime_files_removed": [],
   "runtime_files_removed_count": 0,
   "runtime_files_not_removed": [],
@@ -1598,10 +1340,20 @@
   "scratch_files_removed_count": 0,
   "temporary_path_files": [],
   "temporary_path_files_count": 0,
-  "shell_edited_files": [],
-  "shell_added_or_removed_files": [],
+  "shell_edited_files": [
+    "web_app/backend/routers/organisation.py"
+  ],
+  "shell_added_or_removed_files": [
+    "web_app/frontend/src/pages/Participants.tsx"
+  ],
   "unreferenced_new_files": [],
   "output_files": [
+    {
+      "path": ".agent-trace/1999a327fa08a85db6a2b1ec7ae40465.json",
+      "size": 100760,
+      "source": "llm",
+      "seeded": true
+    },
     {
       "path": ".agent-trace/4fd8be2d006823eb04f38bd960474672.json",
       "size": 86535,
@@ -1610,7 +1362,7 @@
     },
     {
       "path": ".agent-trace/index.json",
-      "size": 173,
+      "size": 343,
       "source": "llm",
       "seeded": true
     },
@@ -1639,7 +1391,7 @@
     },
     {
       "path": "web_app/backend/API.md",
-      "size": 13271,
+      "size": 13406,
       "source": "generator"
     },
     {
@@ -1649,7 +1401,7 @@
     },
     {
       "path": "web_app/backend/api_contract.json",
-      "size": 47068,
+      "size": 47269,
       "source": "generator"
     },
     {
@@ -1666,12 +1418,12 @@
     },
     {
       "path": "web_app/backend/main_api.py",
-      "size": 7769,
+      "size": 7796,
       "source": "generator"
     },
     {
       "path": "web_app/backend/pydantic_classes.py",
-      "size": 3724,
+      "size": 4294,
       "source": "generator",
       "llm_modified": true
     },
@@ -1686,20 +1438,14 @@
       "source": "generator"
     },
     {
-      "path": "web_app/backend/routers/attendee.py",
-      "size": 19849,
-      "source": "generator",
-      "llm_modified": true
-    },
-    {
       "path": "web_app/backend/routers/event.py",
-      "size": 20192,
+      "size": 20661,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/backend/routers/organisation.py",
-      "size": 10754,
+      "size": 10766,
       "source": "generator",
       "llm_modified": true
     },
@@ -1710,8 +1456,14 @@
       "llm_modified": true
     },
     {
+      "path": "web_app/backend/routers/participant.py",
+      "size": 18540,
+      "source": "generator",
+      "llm_modified": true
+    },
+    {
       "path": "web_app/backend/routers/registration.py",
-      "size": 8628,
+      "size": 9727,
       "source": "generator",
       "llm_modified": true
     },
@@ -1723,7 +1475,7 @@
     },
     {
       "path": "web_app/backend/sql_alchemy.py",
-      "size": 8285,
+      "size": 8312,
       "source": "generator",
       "llm_modified": true
     },
@@ -1771,17 +1523,18 @@
     },
     {
       "path": "web_app/frontend/src/App.tsx",
-      "size": 1593,
-      "source": "generator"
+      "size": 1605,
+      "source": "generator",
+      "llm_modified": true
     },
     {
       "path": "web_app/frontend/src/api/generated/client.ts",
-      "size": 21975,
+      "size": 22251,
       "source": "generator"
     },
     {
       "path": "web_app/frontend/src/api/generated/types.ts",
-      "size": 5903,
+      "size": 5939,
       "source": "generator"
     },
     {
@@ -1930,44 +1683,43 @@
       "source": "generator"
     },
     {
-      "path": "web_app/frontend/src/pages/Attendees.tsx",
-      "size": 8548,
-      "source": "generator",
-      "llm_modified": true
-    },
-    {
       "path": "web_app/frontend/src/pages/Dashboard.tsx",
-      "size": 9606,
+      "size": 9630,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/frontend/src/pages/Events.tsx",
-      "size": 10018,
+      "size": 10033,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/frontend/src/pages/Organisations.tsx",
-      "size": 6799,
+      "size": 6823,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/frontend/src/pages/Organiser.tsx",
-      "size": 7262,
+      "size": 7277,
       "source": "generator",
       "llm_modified": true
     },
     {
+      "path": "web_app/frontend/src/pages/Participants.tsx",
+      "size": 8587,
+      "source": "llm"
+    },
+    {
       "path": "web_app/frontend/src/pages/Registrations.tsx",
-      "size": 9999,
+      "size": 10035,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/frontend/src/pages/Venues.tsx",
-      "size": 7836,
+      "size": 7848,
       "source": "generator",
       "llm_modified": true
     },
@@ -1988,13 +1740,22 @@
     }
   ],
   "output_summary": {
-    "total_files": 72,
-    "from_generator": 65,
-    "from_llm": 7,
+    "total_files": 73,
+    "from_generator": 64,
+    "from_llm": 9,
     "generator_files_edited_by_llm": 17,
-    "total_bytes": 706150
+    "total_bytes": 808800
   },
   "tool_calls": [
+    {
+      "turn": 1,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/sql_alchemy.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
     {
       "turn": 1,
       "tool": "read_file",
@@ -2008,80 +1769,82 @@
       "turn": 1,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/registration.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 1,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/api/generated/types.ts"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 1,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
+        "path": "web_app/backend/main_api.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 2,
-      "tool": "search_in_files",
+      "tool": "read_file",
       "input": {
-        "pattern": "ticketType|TicketType",
-        "path": "web_app/backend",
-        "context_lines": 1
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 2,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/attendee.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 3,
-      "tool": "search_in_files",
+      "tool": "read_file",
       "input": {
-        "pattern": "Registration\\(",
-        "path": "web_app/backend/routers",
-        "context_lines": 6
+        "path": "web_app/backend/routers/registration.py"
       },
-      "success": false,
-      "status": "error"
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 3,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/event.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 4,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py",
+        "offset": 90
+      },
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 4,
       "tool": "search_in_files",
       "input": {
-        "context_lines": 5,
-        "path": "web_app/backend/routers",
-        "pattern": "Registration\\("
+        "pattern": "Attendee",
+        "path": "web_app/backend",
+        "glob": "*.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 5,
-      "tool": "read_file",
+      "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/routers/event.py",
-        "offset": 325,
-        "limit": 80
+        "path": "web_app/backend/routers/registration.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 5,
-      "tool": "read_file",
+      "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/routers/attendee.py",
-        "offset": 300,
-        "limit": 80
+        "path": "web_app/backend/sql_alchemy.py"
       },
       "success": true,
       "status": "ok"
@@ -2090,16 +1853,48 @@
       "turn": 6,
       "tool": "search_in_files",
       "input": {
-        "pattern": "def link_attrs|def link_target",
+        "pattern": "Attendee",
         "path": "web_app/backend",
-        "context_lines": 5
+        "file_glob": "*.py",
+        "output_mode": "content"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 6,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "attendee|Attendee",
+        "path": "web_app/frontend/src",
+        "output_mode": "files_with_matches"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 7,
-      "tool": "modify_file",
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/pydantic_classes.py",
+        "offset": 95,
+        "limit": 40
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/main_api.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 8,
+      "tool": "delete_file",
       "input": {
         "path": "web_app/backend/routers/attendee.py"
       },
@@ -2107,21 +1902,10 @@
       "status": "ok"
     },
     {
-      "turn": 7,
+      "turn": 8,
       "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/routers/event.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 8,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 3,
-        "path": "web_app/backend/routers/attendee.py",
-        "pattern": "missing = \\[name for name in"
+        "path": "web_app/backend/pydantic_classes.py"
       },
       "success": true,
       "status": "ok"
@@ -2130,18 +1914,18 @@
       "turn": 9,
       "tool": "read_file",
       "input": {
-        "limit": 25,
-        "offset": 122,
-        "path": "web_app/backend/routers/attendee.py"
+        "path": "web_app/backend/routers/participant.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 10,
-      "tool": "modify_file",
+      "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/attendee.py"
+        "path": "web_app/backend/sql_alchemy.py",
+        "offset": 100,
+        "limit": 30
       },
       "success": true,
       "status": "ok"
@@ -2150,20 +1934,8 @@
       "turn": 11,
       "tool": "read_file",
       "input": {
-        "limit": 15,
-        "offset": 258,
-        "path": "web_app/backend/routers/attendee.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 11,
-      "tool": "read_file",
-      "input": {
-        "limit": 25,
-        "offset": 138,
-        "path": "web_app/backend/routers/event.py"
+        "path": "web_app/backend/routers/participant.py",
+        "offset": 342
       },
       "success": true,
       "status": "ok"
@@ -2172,58 +1944,34 @@
       "turn": 12,
       "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/routers/event.py"
+        "path": "web_app/backend/routers/participant.py"
       },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 12,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/attendee.py"
-      },
-      "success": true,
-      "status": "ok"
+      "success": false,
+      "status": "error"
     },
     {
       "turn": 13,
       "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/routers/registration.py"
+        "path": "web_app/backend/routers/participant.py"
       },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 13,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 3,
-        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
-        "pattern": "column_type|humanize\\("
-      },
-      "success": true,
-      "status": "ok"
+      "success": false,
+      "status": "error"
     },
     {
       "turn": 14,
-      "tool": "search_in_files",
+      "tool": "read_file",
       "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src/components/table/ColumnFilter.tsx",
-        "pattern": "select|unique|values"
+        "path": "web_app/backend/routers/participant.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 15,
-      "tool": "search_in_files",
+      "tool": "write_file",
       "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
-        "pattern": "dataType|enum"
+        "path": "web_app/backend/routers/participant.py"
       },
       "success": true,
       "status": "ok"
@@ -2232,70 +1980,279 @@
       "turn": 16,
       "tool": "search_in_files",
       "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src/components/table/ColumnFilter.tsx",
-        "pattern": "dataType ="
+        "pattern": "Attendee",
+        "path": "web_app/backend",
+        "file_glob": "main_api.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 16,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "Attendee|participantApi|attendeeApi",
+        "path": "web_app/frontend/src"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 17,
-      "tool": "run_command",
+      "tool": "search_in_files",
       "input": {
-        "command": "python .besser_probe.py up",
-        "timeout": 120
+        "path": "web_app/backend/main_api.py",
+        "pattern": "router|include"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 17,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 17,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/frontend/src/App.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 17,
+      "tool": "list_files",
+      "input": {
+        "path": "web_app/backend/routers"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 18,
-      "tool": "run_command",
+      "tool": "search_in_files",
       "input": {
-        "timeout": 60
+        "pattern": "Attendee",
+        "path": "web_app/backend/pydantic_classes.py"
       },
-      "success": false,
-      "status": "error"
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 18,
+      "tool": "read_file",
+      "input": {
+        "offset": 72,
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 19,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "timeout": 60
+        "offset": 153,
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 19,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "Attendee",
+        "path": "web_app/frontend/src",
+        "output_mode": "files_with_matches"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 20,
-      "tool": "run_command",
+      "tool": "search_in_files",
       "input": {
-        "timeout": 60
+        "path": "web_app/frontend/src/api/generated/client.ts",
+        "pattern": "Attendee|participant",
+        "context_lines": 1
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 20,
+      "tool": "search_in_files",
+      "input": {
+        "path": "web_app/frontend/src/pages",
+        "pattern": "Attendee",
+        "context_lines": 1
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 21,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "timeout": 60
+        "path": "web_app/frontend/src/components/runtime/lookup.ts"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 21,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 21,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "ParticipantCreate|class Participant|class Attendee",
+        "path": "web_app/backend"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 22,
-      "tool": "run_command",
+      "tool": "modify_file",
       "input": {
-        "timeout": 60
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 22,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Dashboard.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 22,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Organisations.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 22,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/App.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 22,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Events.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 22,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 22,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Venues.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 22,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Organiser.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 23,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
       },
       "success": false,
       "status": "error"
     },
     {
       "turn": 23,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Dashboard.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 23,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Organisations.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 23,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Venues.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 23,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Events.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 23,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Organiser.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 24,
       "tool": "read_file",
       "input": {
         "path": "web_app/frontend/src/pages/Registrations.tsx"
@@ -2305,50 +2262,83 @@
     },
     {
       "turn": 24,
-      "tool": "search_in_files",
+      "tool": "read_file",
       "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
-        "pattern": "/search|onFilterChange|handleFilter"
+        "path": "web_app/frontend/src/pages/Organisations.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 24,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Dashboard.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 25,
-      "tool": "search_in_files",
+      "tool": "modify_file",
       "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
-        "pattern": "applyFilter\\(|normalizedRows = "
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 25,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Organisations.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 25,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Dashboard.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 26,
-      "tool": "modify_file",
+      "tool": "read_file",
       "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
+        "path": "web_app/frontend/src/App.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 26,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "Attendee|attendee",
+        "path": "web_app/frontend/src",
+        "file_glob": "*.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 27,
-      "tool": "modify_file",
+      "tool": "list_files",
       "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
+        "path": "web_app/frontend/src/pages"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 28,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "command": "python .besser_probe.py routes | grep -i registration",
-        "timeout": 60
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
       },
       "success": true,
       "status": "ok"
@@ -2356,45 +2346,120 @@
     {
       "turn": 29,
       "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 29,
+      "tool": "modify_file",
       "input": {
-        "timeout": 30
+        "path": "web_app/frontend/src/pages/Dashboard.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 29,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 29,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Organisations.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 30,
-      "tool": "run_command",
+      "tool": "modify_file",
       "input": {
-        "command": "cd web_app/frontend && npx tsc --noEmit 2>&1 | head -30",
-        "timeout": 300
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 30,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Organisations.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 30,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Dashboard.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 31,
-      "tool": "test_api",
+      "tool": "read_file",
       "input": {
-        "scenario_id": "registration-ticket-type-flow"
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 32,
-      "tool": "run_command",
+      "tool": "modify_file",
       "input": {
-        "timeout": 30
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 33,
-      "tool": "test_api",
+      "tool": "delete_file",
       "input": {
-        "scenario_id": "registration-ticket-type-flow"
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 33,
+      "tool": "search_in_files",
+      "input": {
+        "file_glob": "*.py",
+        "output_mode": "content",
+        "path": "web_app/backend",
+        "pattern": "Attendee"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 33,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/main_api.py",
+        "offset": 180,
+        "limit": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 34,
+      "tool": "read_file",
+      "input": {
+        "limit": 60,
+        "path": "web_app/backend/main_api.py"
       },
       "success": true,
       "status": "ok"
@@ -2403,182 +2468,117 @@
       "turn": 34,
       "tool": "search_in_files",
       "input": {
-        "context_lines": 3,
-        "path": "web_app/backend/routers",
-        "pattern": "link\\['ticketType'\\]|link\\[.target.\\]|def link_target|def link_attrs"
+        "output_mode": "content",
+        "path": "web_app/frontend/src",
+        "pattern": "attendeeApi|/attendees|Attendees"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 35,
-      "tool": "modify_file",
+      "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/event.py"
+        "path": "web_app/frontend/src/App.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 35,
-      "tool": "modify_file",
+      "tool": "search_in_files",
       "input": {
-        "path": "web_app/backend/routers/attendee.py"
+        "output_mode": "content",
+        "path": "web_app/frontend/src",
+        "pattern": "Attendee\"|Attendees\"|pages/Attendees"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 36,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "command": "python .besser_probe.py down >/dev/null 2>&1; python .besser_probe.py up",
-        "timeout": 90
+        "path": "web_app/frontend/src/pages/Participants.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 37,
-      "tool": "test_api",
+      "tool": "search_in_files",
       "input": {
-        "scenario_id": "registration-ticket-type-flow"
+        "output_mode": "content",
+        "path": "web_app/backend",
+        "pattern": "^class \\w+",
+        "file_glob": "sql_alchemy.py"
       },
-      "success": false,
-      "status": "error"
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 37,
+      "tool": "search_in_files",
+      "input": {
+        "output_mode": "content",
+        "path": "web_app/backend",
+        "pattern": "^class \\w+",
+        "file_glob": "pydantic_classes.py"
+      },
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 38,
-      "tool": "test_api",
+      "tool": "run_command",
       "input": {
-        "scenario_id": "registration-ticket-type-flow"
+        "command": "python .besser_probe.py up && python .besser_probe.py routes participant",
+        "timeout": 120
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 39,
-      "tool": "search_in_files",
+      "tool": "run_command",
       "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src",
-        "pattern": "ticketType|TicketType"
+        "timeout": 60
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 40,
-      "tool": "read_file",
+      "tool": "test_api",
       "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
+        "scenario_id": "relationship-link-unlink-paths"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 41,
-      "tool": "task_list",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 41,
-      "tool": "validate_app",
-      "input": {},
+      "tool": "search_in_files",
+      "input": {
+        "file_glob": "*.py",
+        "output_mode": "content",
+        "path": "web_app/backend",
+        "pattern": "\\bAttendee\\b"
+      },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 42,
-      "tool": "read_file",
-      "input": {
-        "limit": 120,
-        "offset": 130,
-        "path": "web_app/backend/routers/event.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 43,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/event.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 44,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/attendee.py",
-        "replace_all": true
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 45,
-      "tool": "search_in_files",
-      "input": {
-        "path": "web_app/backend/routers/attendee.py",
-        "pattern": "database\\.add\\(Registration\\("
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 46,
-      "tool": "read_file",
-      "input": {
-        "limit": 20,
-        "offset": 262,
-        "path": "web_app/backend/routers/attendee.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 47,
       "tool": "run_command",
       "input": {
-        "command": "python .besser_probe.py down >/dev/null 2>&1; python .besser_probe.py up",
-        "timeout": 90
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 48,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "registration-ticket-type-flow"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 49,
-      "tool": "validate_app",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 50,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py down",
         "timeout": 30
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 52,
+      "turn": 43,
       "tool": "read_file",
       "input": {
         "path": "web_app/backend/routers/registration.py"
@@ -2587,39 +2587,108 @@
       "status": "ok"
     },
     {
+      "turn": 44,
+      "tool": "read_file",
+      "input": {
+        "offset": 90,
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 45,
+      "tool": "read_file",
+      "input": {
+        "offset": 157,
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 46,
+      "tool": "search_in_files",
+      "input": {
+        "context_lines": 3,
+        "path": "web_app/frontend/src",
+        "pattern": "checkedIn"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 47,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 48,
+      "tool": "run_command",
+      "input": {
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 49,
+      "tool": "run_command",
+      "input": {
+        "timeout": 30
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 50,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "relationship-link-unlink-paths"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 51,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/event.py"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
       "turn": 52,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/pydantic_classes.py"
+        "limit": 115,
+        "offset": 330,
+        "path": "web_app/backend/routers/event.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 53,
-      "tool": "test_api",
+      "tool": "modify_file",
       "input": {
-        "action": "get",
-        "scenario_id": "core-event-attendee-registration-flow"
+        "path": "web_app/backend/routers/event.py"
       },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 53,
-      "tool": "test_api",
-      "input": {
-        "action": "get",
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": false,
-      "status": "error"
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 54,
-      "tool": "test_api",
+      "tool": "run_command",
       "input": {
-        "action": "list"
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
       },
       "success": true,
       "status": "ok"
@@ -2628,348 +2697,447 @@
       "turn": 55,
       "tool": "search_in_files",
       "input": {
-        "pattern": "RegistrationLinkCreate|link_target",
-        "path": "web_app/backend",
-        "context_lines": 2
+        "path": "web_app/backend/routers/event.py",
+        "pattern": "^import|^from"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 56,
-      "tool": "read_file",
+      "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/bal_stdlib.py"
+        "path": "web_app/backend/routers/event.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 57,
-      "tool": "search_in_files",
+      "tool": "run_command",
       "input": {
-        "pattern": "ticketType|checkedIn|registrationDate",
-        "path": "web_app/frontend/src/pages/Registrations.tsx",
-        "context_lines": 1
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 58,
-      "tool": "search_in_files",
+      "tool": "modify_file",
       "input": {
-        "pattern": "class Registration",
-        "path": "web_app/backend/sql_alchemy.py",
-        "context_lines": 5
+        "path": "web_app/backend/routers/registration.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 59,
-      "tool": "read_file",
+      "tool": "run_command",
       "input": {
-        "path": "web_app/backend/sql_alchemy.py",
-        "offset": 124,
-        "limit": 16
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 60,
-      "tool": "modify_file",
+      "tool": "test_api",
       "input": {
-        "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 60,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/pydantic_classes.py"
+        "scenario_id": "relationship-link-unlink-paths"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 61,
-      "tool": "replace_file_lines",
+      "tool": "run_command",
       "input": {
-        "path": "web_app/backend/routers/registration.py",
-        "read_id": "d4a212658168:14",
-        "start_line": 114,
-        "end_line": 117
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 61,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/registration.py"
+        "timeout": 30
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 62,
-      "tool": "run_command",
+      "tool": "modify_file",
       "input": {
-        "command": "cd web_app/backend && python -c \"import main_api; print('ok')\""
+        "path": "web_app/backend/routers/registration.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 63,
-      "tool": "validate_app",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 64,
-      "tool": "search_in_files",
+      "tool": "run_command",
       "input": {
-        "pattern": "TicketType|checkedIn|checkedInToggle|registration.*link",
-        "path": "web_app/frontend/src/pages/Registrations.tsx",
-        "output_mode": "content",
-        "context_lines": 0
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 64,
-      "tool": "search_in_files",
+      "tool": "test_api",
       "input": {
-        "pattern": "ticketType|checkedIn|registrationDate",
-        "path": "web_app/frontend/src/pages/Attendees.tsx",
-        "output_mode": "count"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 64,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "ticketType|checkedIn|registrationDate",
-        "path": "web_app/frontend/src/pages/Events.tsx",
-        "output_mode": "count"
+        "scenario_id": "relationship-link-unlink-paths"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 65,
-      "tool": "test_api",
+      "tool": "run_command",
       "input": {
-        "scenario_id": "registration-backward-compat"
+        "command": "sed -n '1,100p' web_app/backend/pydantic_classes.py",
+        "timeout": 30
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 66,
-      "tool": "test_api",
+      "tool": "modify_file",
       "input": {
-        "scenario_id": "registration-backward-compat"
+        "path": "web_app/backend/pydantic_classes.py"
       },
-      "success": true,
-      "status": "ok"
+      "success": false,
+      "status": "error"
     },
     {
       "turn": 67,
-      "tool": "validate_app",
-      "input": {},
+      "tool": "run_command",
+      "input": {
+        "timeout": 30
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 68,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/pydantic_classes.py"
+      },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 69,
-      "tool": "list_files",
+      "tool": "run_command",
       "input": {
-        "path": "web_app/backend/routers"
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
       },
       "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 69,
-      "tool": "test_api",
-      "input": {
-        "action": "get",
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": false,
-      "status": "error",
-      "rolled_back": true
+      "status": "ok"
     },
     {
       "turn": 70,
       "tool": "test_api",
       "input": {
-        "action": "list"
+        "scenario_id": "relationship-link-unlink-paths"
       },
       "success": true,
-      "status": "ok",
-      "rolled_back": true
+      "status": "ok"
     },
     {
       "turn": 71,
+      "tool": "run_command",
+      "input": {
+        "timeout": 30
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 72,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 73,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 74,
+      "tool": "run_command",
+      "input": {
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 75,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 76,
+      "tool": "run_command",
+      "input": {
+        "command": "python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 77,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "relationship-link-unlink-paths"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 78,
+      "tool": "run_command",
+      "input": {
+        "timeout": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 79,
+      "tool": "run_command",
+      "input": {
+        "timeout": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 80,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 81,
+      "tool": "run_command",
+      "input": {
+        "command": "python .besser_probe.py up",
+        "timeout": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 82,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "relationship-link-unlink-paths"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 83,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "relationship-link-unlink-paths"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 84,
+      "tool": "run_command",
+      "input": {
+        "timeout": 30
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 85,
+      "tool": "run_command",
+      "input": {
+        "timeout": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 86,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "relationship-link-unlink-paths"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 87,
       "tool": "read_file",
       "input": {
         "path": "web_app/backend/routers/registration.py"
       },
       "success": true,
-      "status": "ok",
-      "rolled_back": true
+      "status": "ok"
     },
     {
-      "turn": 71,
+      "turn": 88,
       "tool": "test_api",
       "input": {
-        "action": "get",
-        "scenario_id": "registration-ticket-type-flow"
+        "scenario_id": "relationship-link-unlink-paths"
       },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
+      "success": false,
+      "status": "error"
     },
     {
-      "turn": 72,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/pydantic_classes.py"
-      },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 72,
-      "tool": "run_command",
-      "input": {
-        "command": "cd web_app/backend && ls && python -c \"import main_api\" 2>&1 | tail -3"
-      },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 73,
-      "tool": "run_command",
-      "input": {},
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 74,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/event.py",
-        "offset": 320,
-        "limit": 130
-      },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 74,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/attendee.py",
-        "offset": 300,
-        "limit": 125
-      },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 75,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 75,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/bal_stdlib.py"
-      },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 76,
-      "tool": "run_command",
-      "input": {},
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 77,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/bal_stdlib.py"
-      },
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 78,
-      "tool": "run_command",
-      "input": {},
-      "success": true,
-      "status": "ok",
-      "rolled_back": true
-    },
-    {
-      "turn": 79,
+      "turn": 89,
       "tool": "test_api",
       "input": {
-        "action": "run",
-        "scenario_id": "registration-ticket-type-flow"
+        "scenario_id": "relationship-link-unlink-paths"
       },
       "success": true,
-      "status": "ok",
-      "rolled_back": true
+      "status": "ok"
     },
     {
-      "turn": 79,
-      "tool": "test_api",
+      "turn": 90,
+      "tool": "search_in_files",
       "input": {
-        "action": "run",
-        "scenario_id": "registration-backward-compat"
+        "output_mode": "content",
+        "path": "web_app/backend",
+        "pattern": "import.*[Aa]ttendee|from.*attendee"
       },
       "success": true,
-      "status": "ok",
-      "rolled_back": true
+      "status": "ok"
     },
     {
-      "turn": 80,
+      "turn": 90,
+      "tool": "search_in_files",
+      "input": {
+        "output_mode": "content",
+        "path": "web_app/frontend/src",
+        "pattern": "attendeeApi|attendee\\b.*client|/attendee/"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 91,
+      "tool": "search_in_files",
+      "input": {
+        "output_mode": "content",
+        "path": "web_app/frontend/src/App.tsx",
+        "pattern": "."
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 91,
+      "tool": "search_in_files",
+      "input": {
+        "output_mode": "content",
+        "path": "web_app/frontend/src/pages",
+        "pattern": "Attendee|attendeeApi"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 92,
       "tool": "validate_app",
       "input": {},
       "success": true,
-      "status": "ok",
-      "rolled_back": true
+      "status": "ok"
+    },
+    {
+      "turn": 93,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "Attendee",
+        "path": "web_app/backend",
+        "file_glob": "*.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 93,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "attendeeApi|Attendees\\b",
+        "path": "web_app/frontend/src"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 94,
+      "tool": "search_in_files",
+      "input": {
+        "output_mode": "content",
+        "path": "web_app/frontend/src",
+        "pattern": "from \".*client\"|entity.*Participant|\"entity\": \"Participant\"",
+        "file_glob": "pages/*.tsx"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 94,
+      "tool": "run_command",
+      "input": {
+        "command": "cd web_app/frontend && npx tsc --noEmit 2>&1 | head -20",
+        "timeout": 180
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 95,
+      "tool": "search_in_files",
+      "input": {
+        "output_mode": "content",
+        "path": "web_app/frontend/src/pages",
+        "pattern": "participantApi|\"entity\": \"Participant\""
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 96,
+      "tool": "run_command",
+      "input": {
+        "timeout": 30
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 97,
+      "tool": "task_list",
+      "input": {},
+      "success": true,
+      "status": "ok"
     }
   ],
   "trace_file": ".besser_trace.jsonl",
@@ -2998,7 +3166,10 @@
   "model_drift": {
     "status": "found",
     "classes": [],
-    "attributes": [],
+    "attributes": [
+      "Event.venue",
+      "Participant.organisation"
+    ],
     "enumerations": [],
     "literals": [],
     "associations": [],
@@ -3006,9 +3177,12 @@
     "not_in_code": {
       "classes": [],
       "attributes": [
-        "Attendee.organisationName"
+        "Participant.organisationName"
       ],
-      "associations": []
+      "associations": [
+        "organisation",
+        "venue"
+      ]
     }
   },
   "model_change": {
@@ -3016,44 +3190,58 @@
     "basis": "attributes",
     "gone": 0.0,
     "removed": [],
-    "added": [
-      "Registration.ticketType"
+    "added": [],
+    "renamed": [
+      {
+        "from": "Attendee",
+        "to": "Participant"
+      }
     ],
-    "renamed": [],
     "changes": [
-      "Registration.ticketType: TicketType added",
-      "enumeration TicketType added: SPEAKER, STANDARD, STUDENT, VIP"
+      "class Attendee renamed to Participant",
+      "association attendeeEvent: Attendee.attendeeEvent[0..*] - Event.attendees[0..*] -> Event.attendees[0..*] - Participant.attendeeEvent[0..*]",
+      "association organisation: Attendee.organisation[0..1] - Organisation.attendees[0..*] -> Organisation.attendees[0..*] - Participant.organisation[0..1]"
     ]
   },
   "regenerated_files": [
     "web_app/backend/API.md",
     "web_app/backend/api_contract.json",
-    "web_app/backend/pydantic_classes.py",
+    "web_app/backend/main_api.py",
+    "web_app/backend/routers/participant.py",
     "web_app/backend/routers/registration.py",
-    "web_app/backend/sql_alchemy.py",
+    "web_app/frontend/src/api/generated/client.ts",
     "web_app/frontend/src/api/generated/types.ts"
   ],
   "left_to_agent": [
     {
-      "path": "web_app/backend/routers/attendee.py",
+      "path": "web_app/backend/pydantic_classes.py",
       "reason": "edits_conflict"
     },
     {
       "path": "web_app/backend/routers/event.py",
       "reason": "edits_conflict"
+    },
+    {
+      "path": "web_app/backend/routers/organisation.py",
+      "reason": "edits_conflict"
+    },
+    {
+      "path": "web_app/backend/routers/attendee.py",
+      "reason": "class_renamed"
+    },
+    {
+      "path": "web_app/backend/sql_alchemy.py",
+      "reason": "edits_conflict"
     }
   ],
-  "seed_regressions": [
-    "regression: api scenario relationship-link-unlink-paths passed on the previous version and fails now: {\"assertion_failures\": [{\"index\": 3, \"message\": \"expected HTTP 200, got 422\"}, {\"index\": 4, \"message\": \"expected HTTP 2xx, got 404\"}, {\"index\": 4, \"message\": \"JSON path 'checkedIn' was not present; the top-level keys are 'error', 'message', 'detail'\"}, {\"index\": 4, \"message\": \"JSON path 'registrationDate' was not present; the top-level keys are 'error', 'message', 'detail'\"}, {\"index\": 5, \"message\": \"expected HTTP 400, got 422\"}, {\"index\": 6, \"me. Its requests: [{\"expected_status\": 200, \"json\": {\"capacity\": 30, \"date\": \"2025-09-01T09:00:00\", \"title\": \"Link Event\", \"venue\": \"Hall C\"}, \"method\": \"POST\", \"path\": \"/event/\"}, {\"expected_status\": 200, \"json\": {\"email\": \"lin@example.com\", \"name\": \"Lin Link\", \"organisation\": \"Linkers\"}, \"method\": \"POST\", \"path\": \"/attendee/\"}, {\"expected_status\": 422, \"json\": {\"checkedIn\": \"NO\"}, \"method\": \"POST\", \"path\": \"/even. Restore that behaviour; if this run's request changed it, run the corrected workflow with test_api under scenario_id 'relationship-link-unlink-paths', which replaces this one."
-  ],
   "recipe_shortened": {
-    "bytes_before": 144264,
+    "bytes_before": 162647,
     "budget_bytes": 131072,
-    "tool_call_inputs_cut": 35,
+    "tool_call_inputs_cut": 65,
     "api_bodies_cut": 0,
     "tool_calls_dropped": 0,
     "api_workflows_cut": 0,
-    "note": "Shortened to fit 131072 bytes, with 35 tool call inputs cut: kept 100 of 100 tool calls"
+    "note": "Shortened to fit 131072 bytes, with 65 tool call inputs cut: kept 146 of 146 tool calls"
   },
   "secret_findings": 0,
   "secret_findings_detail": {
@@ -3066,7 +3254,7 @@
   "run": {
     "mode": "modify",
     "mode_reason": "edit of a previous result",
-    "base_run_id": "4fd8be2d006823eb04f38bd960474672",
+    "base_run_id": "1999a327fa08a85db6a2b1ec7ae40465",
     "target": "web_app",
     "target_decided_by": "not decided",
     "frontend_requested": true,
@@ -3078,7 +3266,7 @@
         "diagram_type": "ClassDiagram",
         "diagram_id": "85442336-7dea-4f91-88fb-317935bc6f05",
         "title": "Class Diagram",
-        "sha256": "sha256:359b4252c665048948bccaffc7aff8836c6c6819d7c37aca2c23d3fe466d9ae3"
+        "sha256": "sha256:433efa308b088fc4d625033cd448a03495ae1bfe556159866b79224d2a7395cf"
       },
       {
         "diagram_type": "GUINoCodeDiagram",
@@ -3103,91 +3291,89 @@
       "turns": 120
     },
     "stopped_by": "finished",
-    "stop_message": "The app was generated, but unresolved implementation or verification issues remain; it is not verified complete.",
+    "stop_message": "The app was generated; 1 finding(s) could not be confirmed and are listed for review.",
     "not_done": null,
-    "outcome": "completed_with_blockers",
+    "outcome": "completed",
     "outcome_before_no_change": null,
-    "warnings": [
-      "The app was generated, but unresolved implementation or verification issues remain; it is not verified complete."
-    ],
-    "duration_seconds": 1789.0,
+    "warnings": [],
+    "duration_seconds": 1216.5,
     "phase_seconds": {
-      "select": 310.4,
-      "plan": 671.4,
-      "customise": 339.2,
-      "validate": 468.0
+      "select": 204.5,
+      "plan": 32.7,
+      "customise": 835.0,
+      "validate": 144.1
     },
     "phase_usage": {
       "select": {
-        "api_calls": 3,
-        "input_tokens": 4766,
-        "output_tokens": 4249,
+        "api_calls": 2,
+        "input_tokens": 3406,
+        "output_tokens": 1527,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
         "estimated_cost_usd": 0.0
       },
       "plan": {
         "api_calls": 1,
-        "input_tokens": 5096,
-        "output_tokens": 1608,
+        "input_tokens": 5216,
+        "output_tokens": 2003,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
         "estimated_cost_usd": 0.0
       },
       "customise": {
-        "api_calls": 51,
-        "input_tokens": 80247,
-        "output_tokens": 14814,
+        "api_calls": 98,
+        "input_tokens": 205734,
+        "output_tokens": 39028,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 1652541,
+        "cache_read_tokens": 3285804,
         "estimated_cost_usd": 0.0
       },
       "validate": {
-        "api_calls": 36,
-        "input_tokens": 207548,
-        "output_tokens": 16953,
+        "api_calls": 2,
+        "input_tokens": 77049,
+        "output_tokens": 5568,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 658949,
+        "cache_read_tokens": 0,
         "estimated_cost_usd": 0.0
       }
     },
     "estimated_cost_usd": 0.0,
     "counts": {
-      "turns": 81,
-      "tool_calls": 100,
-      "files_written": 0,
-      "files_edited": 7,
-      "blockers": 1,
-      "not_confirmed": 0
+      "turns": 98,
+      "tool_calls": 146,
+      "files_written": 1,
+      "files_edited": 12,
+      "blockers": 0,
+      "not_confirmed": 1
     },
-    "changed_files": 9,
+    "changed_files": 21,
     "not_verified": [],
-    "workflows_run": 5,
+    "workflows_run": 2,
     "lines": {
-      "total": 16887,
-      "generator": 13417,
-      "ai": 312,
+      "total": 16907,
+      "generator": 13192,
+      "ai": 557,
       "human": 0,
       "unknown": 0,
       "package_manager": 3158,
       "ai_external": 0,
-      "ai_this_run": 99
+      "ai_this_run": 307
     },
     "attribution": {
       "status": "ok",
       "reason": null,
-      "previous_state_run_id": "4fd8be2d006823eb04f38bd960474672"
+      "previous_state_run_id": "1999a327fa08a85db6a2b1ec7ae40465"
     },
     "besser_version": "9.0.0",
-    "besser_build": "cd1f4118a1076c2432b4928d3a458d30ef35fca2",
-    "request_chars": 1073,
-    "request_sha256": "sha256:5631209e939fa058e2bc0e3496c304e4a5e2c06afd6780c5eafb015881667fc6",
-    "run_id": "1999a327fa08a85db6a2b1ec7ae40465",
-    "started_at": "2026-12-08T18:17:28+00:00",
-    "ended_at": "2026-12-08T18:47:17+00:00",
+    "besser_build": "1333dcaa08bb49b6aeb8648ebd3b288b76ca6af9",
+    "request_chars": 1025,
+    "request_sha256": "sha256:b0d2d40b9d7d7bec4f7cc1ae60d0253afb8cc3a405f094ec3492ecbf15a0e420",
+    "run_id": "79403b666ede0801e5109e7d2484587f",
+    "started_at": "2026-12-08T18:54:27+00:00",
+    "ended_at": "2026-12-08T19:14:44+00:00",
     "seed_source": {
       "kind": "workspace",
-      "run_id": "4fd8be2d006823eb04f38bd960474672",
+      "run_id": "1999a327fa08a85db6a2b1ec7ae40465",
       "commit_sha": null
     },
     "excluded_from_delivery": {
@@ -3205,15 +3391,7 @@
         "kind": "requirement",
         "id": "R1",
         "what": "Organisers can manage events",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/event.py: capacity=event_data.capacity, date=event_data.date, title=event_data.title, venueNote=event_data.venueNote, \u2026[truncated]; Cited in the source; API: a passing workflow called POST /event/, the cited route",
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "requirement",
-        "id": "R6",
-        "what": "Organisers can manage attendees",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/attendee.py: email=attendee_data.email, name=attendee_data.name, organisation=attendee_data.organisation ) and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /attendee/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/event.py: raise HTTPException(status_code=400, detail=\"Organiser not found\") and web_app/backend/routers/event.py: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /event/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -3221,7 +3399,7 @@
         "kind": "requirement",
         "id": "R10",
         "what": "Organisers can manage registrations",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: attendeeEvent_id=attendeeEvent_target, and web_app/backend/routers/registration.py: raise \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: raise HTTPException(status_code=400, detail=\"This attendee is already registered for this event\") and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -3229,7 +3407,7 @@
         "kind": "requirement",
         "id": "R11",
         "what": "A registration has a registration date",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: registrationDate=registration_data.registrationDate or _utcnow(), and web_app/backend/sql_alchemy.py: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: registrationDate: Mapped_[dt_datetime] = mapped_column(DateTime_, default=dt_datetime.now) and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -3243,17 +3421,9 @@
       },
       {
         "kind": "api_workflow",
-        "id": "registration-ticket-type-flow",
-        "what": "Test workflow 'registration-ticket-type-flow'",
-        "how": "a test the agent wrote passed: 13 request(s) run against the app: POST /venue/, POST /organiser/, POST /event/, POST /attendee/, POST /registration/, GET /registration/1/1/, PUT /registration/1/1/, GET /registration/1/1/, GET /registration/search/?ticketType=SPEAKER, POST /registration/, POST /event/, POST \u2026[truncated]",
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "api_workflow",
-        "id": "registration-backward-compat",
-        "what": "Test workflow 'registration-backward-compat'",
-        "how": "a test the agent wrote passed: 10 request(s) run against the app: POST /event/, POST /attendee/, POST /registration/, POST /registration/, PUT /registration/{{0.event.id}}/{{1.attendee.id}}/, PUT /registration/{{0.event.id}}/{{1.attendee.id}}/, POST /registration/, DELETE \u2026[truncated]",
+        "id": "relationship-link-unlink-paths",
+        "what": "Test workflow 'relationship-link-unlink-paths'",
+        "how": "a test the agent wrote passed: 12 request(s) run against the app: POST /event/, POST /participant/, POST /registration/, POST /event/1/attendees/1/, GET /event/1/attendees/, POST /registration/, GET /registration/1/1/, PUT /registration/1/1/, GET /registration/1/1/, DELETE /event/1/attendees/1/, GET \u2026[truncated]",
         "why": null,
         "traceRef": null
       }
@@ -3263,7 +3433,7 @@
         "kind": "requirement",
         "id": "R2",
         "what": "An event has a title",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: title: str and web_app/backend/sql_alchemy.py: title: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\")); Found in the source; API: not run (no cited line is in a route handler)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: title: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\")) and web_app/backend/pydantic_classes.py: title: str; Found in the source; API: not run (no cited line is in a route handler)",
         "why": null,
         "traceRef": null
       },
@@ -3271,7 +3441,7 @@
         "kind": "requirement",
         "id": "R3",
         "what": "An event has a date",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: date: datetime and web_app/backend/sql_alchemy.py: date: Mapped_[dt_datetime] = mapped_column(DateTime_); Found in the source; API: not run (no cited line is in a route handler)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: date: Mapped_[dt_datetime] = mapped_column(DateTime_) and web_app/backend/pydantic_classes.py: date: datetime; Found in the source; API: not run (no cited line is in a route handler)",
         "why": null,
         "traceRef": null
       },
@@ -3279,7 +3449,7 @@
         "kind": "requirement",
         "id": "R4",
         "what": "An event has a venue",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: venue: str # plain required text, per the specification and web_app/backend/sql_alchemy.py: venue: Mapped_[str] = \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: venue: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\")) and web_app/backend/pydantic_classes.py: venue: str \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
         "why": null,
         "traceRef": null
       },
@@ -3287,39 +3457,7 @@
         "kind": "requirement",
         "id": "R5",
         "what": "An event has a capacity",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: capacity: int and web_app/backend/sql_alchemy.py: capacity: Mapped_[int] = mapped_column(Integer_); Found in the source; API: not run (no cited line is in a route handler)",
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "requirement",
-        "id": "R7",
-        "what": "An attendee has a name",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: name: str and web_app/backend/sql_alchemy.py: name: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\")); Found in the source; API: not run (no cited line is in a route handler)",
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "requirement",
-        "id": "R8",
-        "what": "An attendee has an email",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: email: str and web_app/backend/sql_alchemy.py: email: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\")); Found in the source; API: not run (no cited line is in a route handler)",
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "requirement",
-        "id": "R9",
-        "what": "An attendee has an organisation",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: organisation: Optional[str] = None # plain optional text, per the specification and web_app/backend/sql_alchemy.py: organisation: \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "requirement",
-        "id": "R13",
-        "what": "A registration links one attendee and one event",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: attendeeEvent_id: Mapped_[int] = mapped_column(ForeignKey_(\"event.id\"), primary_key=True) and web_app/backend/sql_alchemy.py: \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: capacity: Mapped_[int] = mapped_column(Integer_) and web_app/backend/pydantic_classes.py: capacity: int; Found in the source; API: not run (no cited line is in a route handler)",
         "why": null,
         "traceRef": null
       },
@@ -3327,7 +3465,7 @@
         "kind": "requirement",
         "id": "R14",
         "what": "The app provides a web interface",
-        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/index.tsx: root.render( and web_app/frontend/src/components/table/TableComponent.tsx: export const TableComponent: React.FC<Props> = ({; Found in the source; screens: not run (the frontend builds)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/events\" element={<Events />} />; Found in the source; screens: not run (the frontend builds)",
         "why": null,
         "traceRef": null
       },
@@ -3335,15 +3473,7 @@
         "kind": "requirement",
         "id": "R15",
         "what": "There is a table screen for events",
-        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/pages/Events.tsx: <TableBlock id=\"table-event-events\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "requirement",
-        "id": "R16",
-        "what": "There is a table screen for attendees",
-        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/pages/Attendees.tsx: <TableBlock id=\"table-attendee-attendees\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/events\" element={<Events />} /> and web_app/frontend/src/pages/Events.tsx: <TableBlock id=\"table-event-events\" \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
         "why": null,
         "traceRef": null
       },
@@ -3351,12 +3481,20 @@
         "kind": "requirement",
         "id": "R17",
         "what": "There is a table screen for registrations",
-        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/pages/Registrations.tsx: dataBinding={{\"entity\": \"Registration\", \"endpoint\": \"/registration/\", \"row_key_fields\": [\"attendeeEvent_id\", \"attendees_id\"]}} /> and \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/registrations\" element={<Registrations />} /> and web_app/frontend/src/pages/Registrations.tsx: <TableBlock \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
         "why": null,
         "traceRef": null
       }
     ],
     "notVerified": [
+      {
+        "kind": "check",
+        "id": "",
+        "what": "Creating registration (POST /registration/) was refused with the test data used (checkedIn must be YES or NO).",
+        "how": null,
+        "why": null,
+        "traceRef": null
+      },
       {
         "kind": "check",
         "id": "",
@@ -3372,45 +3510,46 @@
       {
         "kind": "check",
         "id": "",
-        "what": "An automatic fix attempt was undone because it made the app worse; the run's detailed report lists what was seen only in the undone version.",
-        "how": null,
-        "why": null,
-        "traceRef": null
-      },
-      {
-        "kind": "check",
-        "id": "",
-        "what": "The class diagram has Attendee.organisationName, which the code does not have, so the delivered model and the code differ there",
+        "what": "The class diagram has Participant.organisationName, association organisation, association venue, which the code does not have, so the delivered model and the code differ there",
         "how": null,
         "why": null,
         "traceRef": null
       }
     ],
     "counts": {
-      "verified": 7,
-      "foundInCode": 12,
-      "notVerified": 1,
+      "verified": 5,
+      "foundInCode": 7,
+      "notVerified": 2,
       "shippedUnenforced": 0,
       "failed": 0,
-      "advisory": 2
+      "advisory": 1
     }
   },
   "open_items": [
+    {
+      "id": "oi-9bbb02b1ed5e",
+      "kind": "check",
+      "state": "not_confirmed",
+      "what": "Creating registration (POST /registration/) was refused with the test data used (checkedIn must be YES or NO).",
+      "first_seen_run": "79403b666ede0801e5109e7d2484587f",
+      "last_seen_run": "79403b666ede0801e5109e7d2484587f"
+    },
     {
       "id": "oi-c815704a709b",
       "kind": "check",
       "state": "not_confirmed",
       "what": "Part of the app's screens could not be checked in a browser; the run's detailed report says what was not covered.",
       "first_seen_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_seen_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_seen_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": "oi-b723b7f7546d",
       "kind": "check",
-      "state": "blocker",
+      "state": "closed",
       "what": "The test workflow 'relationship-link-unlink-paths' passed on the previous version and fails now.",
       "first_seen_run": "1999a327fa08a85db6a2b1ec7ae40465",
-      "last_seen_run": "1999a327fa08a85db6a2b1ec7ae40465"
+      "last_seen_run": "1999a327fa08a85db6a2b1ec7ae40465",
+      "closed_in_run": "79403b666ede0801e5109e7d2484587f"
     }
   ],
   "besser_version": "9.0.0"

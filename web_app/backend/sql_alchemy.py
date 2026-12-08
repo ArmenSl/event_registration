@@ -111,8 +111,8 @@ class Event(Base):
     venue: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
     organiser_id: Mapped_[Optional_[int]] = mapped_column(ForeignKey_("organiser.id"), nullable=True)
 
-class Attendee(Base):
-    __tablename__ = "attendee"
+class Participant(Base):
+    __tablename__ = "participant"
     id: Mapped_[int] = mapped_column(primary_key=True)
     name: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
     email: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
@@ -125,7 +125,7 @@ class Attendee(Base):
 class Registration(Base):
     __tablename__ = "registration"
     attendeeEvent_id: Mapped_[int] = mapped_column(ForeignKey_("event.id"), primary_key=True)
-    attendees_id: Mapped_[int] = mapped_column(ForeignKey_("attendee.id"), primary_key=True)
+    attendees_id: Mapped_[int] = mapped_column(ForeignKey_("participant.id"), primary_key=True)
     registrationDate: Mapped_[dt_datetime] = mapped_column(DateTime_, default=dt_datetime.now)
     checkedIn: Mapped_[CheckedInEnum] = mapped_column(Enum(CheckedInEnum), default=CheckedInEnum.NO)
     notes: Mapped_[Optional_[str]] = mapped_column(Text_().with_variant(String_(4000), "oracle"), nullable=True)
@@ -139,10 +139,10 @@ Event.organiser: Mapped_[Optional_["Organiser"]] = relationship("Organiser", bac
 #--- Relationships for association class Registration
 Registration.attendeeEvent: Mapped_["Event"] = relationship("Event", back_populates="registrations")
 Event.registrations: Mapped_[List_["Registration"]] = relationship("Registration", back_populates="attendeeEvent", cascade="all, delete-orphan")
-Registration.attendees: Mapped_["Attendee"] = relationship("Attendee", back_populates="registrations")
-Attendee.registrations: Mapped_[List_["Registration"]] = relationship("Registration", back_populates="attendees", cascade="all, delete-orphan")
-Attendee.attendeeEvent: Mapped_[List_["Event"]] = relationship("Event", secondary=Registration.__table__, viewonly=True)
-Event.attendees: Mapped_[List_["Attendee"]] = relationship("Attendee", secondary=Registration.__table__, viewonly=True)
+Registration.attendees: Mapped_["Participant"] = relationship("Participant", back_populates="registrations")
+Participant.registrations: Mapped_[List_["Registration"]] = relationship("Registration", back_populates="attendees", cascade="all, delete-orphan")
+Participant.attendeeEvent: Mapped_[List_["Event"]] = relationship("Event", secondary=Registration.__table__, viewonly=True)
+Event.attendees: Mapped_[List_["Participant"]] = relationship("Participant", secondary=Registration.__table__, viewonly=True)
 
 # Database connection (override the default with the DATABASE_URL environment variable)
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./data/Class_Diagram.db")  # SQLite connection

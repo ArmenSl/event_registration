@@ -1,7 +1,7 @@
 from datetime import datetime, date, time
 from typing import Any, List, Optional, Union, Set
 from enum import Enum
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, BeforeValidator, field_validator
 
 
 ############################################
@@ -54,7 +54,20 @@ class RegistrationCreate(BaseModel):
     registrationDate: Optional[datetime] = None
     ticketType: Optional[TicketType] = None
     attendeeEvent: int  # association end -> Event primary key
-    attendees: int  # association end -> Attendee primary key
+    attendees: int  # association end -> Participant primary key
+
+    @field_validator('checkedIn', 'ticketType')
+    @classmethod
+    def validate_enum_member(cls, v):
+        """R12/R13: only genuine CheckedInEnum / TicketType members survive.
+
+        A JSON body always carries strings, so without this check the enums
+        above would accept any string; the router then rejects anything that
+        is not one of the model's literals with 422.
+        """
+        if v is not None and not isinstance(v, Enum):
+            raise ValueError("must be one of the model's enum literals")
+        return v
 
 
 class OrganiserCreate(BaseModel):
@@ -103,7 +116,7 @@ class EventCreate(BaseModel):
         return v
 
 
-class AttendeeCreate(BaseModel):
+class ParticipantCreate(BaseModel):
     email: str
     name: str
     organisation: Optional[str] = None  # plain optional text, per the specification
@@ -111,7 +124,7 @@ class AttendeeCreate(BaseModel):
 
     @field_validator('email', 'name')
     @classmethod
-    def validate_Attendee_text_not_blank(cls, v):
+    def validate_Participant_text_not_blank(cls, v):
         """A required text attribute must not be empty or only whitespace."""
         if not v.strip():
             raise ValueError("must not be empty")

@@ -22,39 +22,6 @@ export interface RegistrationLink extends RegistrationLinkAttributes {
   target: number;
 }
 
-/** Attendee as every read returns it. */
-export interface Attendee {
-  id: number;
-  createdAt: string;
-  email: string;
-  name: string;
-  organisationName: string | null;
-  organisation_id: number | null;
-}
-
-/** The body that creates or updates Attendee (PUT replaces every field). */
-export interface AttendeeCreate {
-  email: string;
-  name: string;
-  organisationName?: string | null;
-  attendeeEvent?: (number | RegistrationLink)[] | null;
-  organisation?: number | null;
-}
-
-/** Attendee with its related records (GET /attendee/?detailed=true). */
-export interface AttendeeDetailed extends Attendee {
-  organisation: Organisation | null;
-  attendeeEvent_links: Registration[];
-  attendeeEvent: Event[];
-}
-
-/** Filters of GET /attendee/search/: text matches a substring, any other value exactly. */
-export interface AttendeeSearch {
-  email?: string;
-  name?: string;
-  organisationName?: string;
-}
-
 /** Event as every read returns it. */
 export interface Event {
   id: number;
@@ -83,7 +50,7 @@ export interface EventDetailed extends Event {
   organiser: Organiser | null;
   venue: Venue | null;
   attendees_links: Registration[];
-  attendees: Attendee[];
+  attendees: Participant[];
 }
 
 /** Filters of GET /event/search/: text matches a substring, any other value exactly. */
@@ -111,7 +78,7 @@ export interface OrganisationCreate {
 
 /** Organisation with its related records (GET /organisation/?detailed=true). */
 export interface OrganisationDetailed extends Organisation {
-  attendees: Attendee[];
+  attendees: Participant[];
 }
 
 /** Filters of GET /organisation/search/: text matches a substring, any other value exactly. */
@@ -148,6 +115,39 @@ export interface OrganiserSearch {
   email?: string;
   name?: string;
   phone?: string;
+}
+
+/** Participant as every read returns it. */
+export interface Participant {
+  id: number;
+  createdAt: string;
+  email: string;
+  name: string;
+  organisationName: string | null;
+  organisation_id: number | null;
+}
+
+/** The body that creates or updates Participant (PUT replaces every field). */
+export interface ParticipantCreate {
+  email: string;
+  name: string;
+  organisationName?: string | null;
+  attendeeEvent?: (number | RegistrationLink)[] | null;
+  organisation?: number | null;
+}
+
+/** Participant with its related records (GET /participant/?detailed=true). */
+export interface ParticipantDetailed extends Participant {
+  organisation: Organisation | null;
+  attendeeEvent_links: Registration[];
+  attendeeEvent: Event[];
+}
+
+/** Filters of GET /participant/search/: text matches a substring, any other value exactly. */
+export interface ParticipantSearch {
+  email?: string;
+  name?: string;
+  organisationName?: string;
 }
 
 /** Registration as every read returns it. */
