@@ -1,0 +1,2223 @@
+{
+  "contract_version": 1,
+  "model": "Class_Diagram",
+  "base_url": {
+    "env": "VITE_API_URL",
+    "default": "http://localhost:8000"
+  },
+  "trailing_slash": true,
+  "errors": [
+    {
+      "status": "4xx/5xx raised by a route",
+      "body": {
+        "error": "str",
+        "message": "str | object",
+        "detail": "str | object"
+      }
+    },
+    {
+      "status": "422 request validation",
+      "body": {
+        "detail": "[{loc: (str | int)[], msg: str, type: str}]"
+      }
+    },
+    {
+      "status": "500 unhandled exception",
+      "body": "text: Internal Server Error"
+    }
+  ],
+  "enums": {
+    "CheckedInEnum": [
+      "YES",
+      "NO"
+    ]
+  },
+  "links": {
+    "Registration": {
+      "target": [
+        "int"
+      ],
+      "attributes": [
+        {
+          "name": "registrationDate",
+          "type": "datetime",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "checkedIn",
+          "type": "CheckedInEnum",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        }
+      ]
+    }
+  },
+  "entities": [
+    {
+      "name": "Attendee",
+      "path": "/attendee/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "attendee_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "organisationName",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "organisation_id",
+          "type": "int",
+          "many": false,
+          "nullable": true
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "organisationName",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "attendeeEvent",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false,
+          "link": "Registration"
+        },
+        {
+          "name": "organisation",
+          "type": "int",
+          "many": false,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "organisation",
+          "type": "Organisation",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "attendeeEvent_links",
+          "type": "Registration",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "attendeeEvent",
+          "type": "Event",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "attendeeEvent_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Event",
+      "path": "/event/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "event_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "capacity",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "date",
+          "type": "datetime",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "venueNote",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "organiser_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "venue_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "capacity",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "date",
+          "type": "datetime",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "venueNote",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "attendees",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false,
+          "link": "Registration"
+        },
+        {
+          "name": "organiser",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "venue",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [
+        {
+          "name": "organiser",
+          "type": "Organiser",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "venue",
+          "type": "Venue",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "attendees_links",
+          "type": "Registration",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "attendees",
+          "type": "Attendee",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "attendees_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Organisation",
+      "path": "/organisation/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "organisation_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "address",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "contactEmail",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "address",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "contactEmail",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "attendees",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "attendees",
+          "type": "Attendee",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "attendees_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Organiser",
+      "path": "/organiser/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "organiser_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "events",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "events",
+          "type": "Event",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "events_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Registration",
+      "path": "/registration/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "attendeeEvent_id",
+          "type": "int"
+        },
+        {
+          "name": "attendees_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": true,
+      "read": [
+        {
+          "name": "attendeeEvent_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "attendees_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "checkedIn",
+          "type": "CheckedInEnum",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "notes",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "registrationDate",
+          "type": "datetime",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "checkedIn",
+          "type": "CheckedInEnum",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "registrationDate",
+          "type": "datetime",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "attendeeEvent",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "attendees",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [],
+      "record_ids": []
+    },
+    {
+      "name": "Venue",
+      "path": "/venue/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "venue_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "address",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "capacity",
+          "type": "int",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "contactPhone",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "notes",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        }
+      ],
+      "write": [
+        {
+          "name": "address",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "capacity",
+          "type": "int",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "contactPhone",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "notes",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "events",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "events",
+          "type": "Event",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "events_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/attendee/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Attendee",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/attendee/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/attendee/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Attendee"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/attendee/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "organisationName",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Attendee"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/attendee/{attendee_id}/",
+      "path_params": [
+        {
+          "name": "attendee_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Attendee",
+        "key": "attendee"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/attendee/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Attendee"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Attendee",
+        "key": "attendee"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/attendee/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Attendee"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/attendee/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/attendee/{attendee_id}/",
+      "path_params": [
+        {
+          "name": "attendee_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Attendee"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Attendee",
+        "key": "attendee"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/attendee/{attendee_id}/",
+      "path_params": [
+        {
+          "name": "attendee_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Attendee"
+      }
+    },
+    {
+      "entity": "Attendee",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/attendee/{attendee_id}/attendeeEvent/{event_id}/",
+      "path_params": [
+        {
+          "name": "attendee_id",
+          "type": "int"
+        },
+        {
+          "name": "event_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "link_attributes",
+        "entity": "Registration"
+      },
+      "response": {
+        "kind": "message"
+      },
+      "end": "attendeeEvent",
+      "target": "Event",
+      "link": "Registration"
+    },
+    {
+      "entity": "Attendee",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/attendee/{attendee_id}/attendeeEvent/{event_id}/",
+      "path_params": [
+        {
+          "name": "attendee_id",
+          "type": "int"
+        },
+        {
+          "name": "event_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "attendeeEvent",
+      "target": "Event",
+      "link": "Registration"
+    },
+    {
+      "entity": "Attendee",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/attendee/{attendee_id}/attendeeEvent/",
+      "path_params": [
+        {
+          "name": "attendee_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Event",
+        "key": "attendeeEvent",
+        "owner_key": "attendee_id",
+        "links_key": "attendeeEvent_links",
+        "link_entity": "Registration"
+      },
+      "end": "attendeeEvent",
+      "target": "Event",
+      "link": "Registration"
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/event/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Event",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/event/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/event/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Event"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/event/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "capacity",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "title",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "venueNote",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Event"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/event/{event_id}/",
+      "path_params": [
+        {
+          "name": "event_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Event",
+        "key": "event"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/event/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Event"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Event",
+        "key": "event"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/event/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Event"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/event/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/event/{event_id}/",
+      "path_params": [
+        {
+          "name": "event_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Event"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Event",
+        "key": "event"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/event/{event_id}/",
+      "path_params": [
+        {
+          "name": "event_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Event"
+      }
+    },
+    {
+      "entity": "Event",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/event/{event_id}/attendees/{attendee_id}/",
+      "path_params": [
+        {
+          "name": "event_id",
+          "type": "int"
+        },
+        {
+          "name": "attendee_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "link_attributes",
+        "entity": "Registration"
+      },
+      "response": {
+        "kind": "message"
+      },
+      "end": "attendees",
+      "target": "Attendee",
+      "link": "Registration"
+    },
+    {
+      "entity": "Event",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/event/{event_id}/attendees/{attendee_id}/",
+      "path_params": [
+        {
+          "name": "event_id",
+          "type": "int"
+        },
+        {
+          "name": "attendee_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "attendees",
+      "target": "Attendee",
+      "link": "Registration"
+    },
+    {
+      "entity": "Event",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/event/{event_id}/attendees/",
+      "path_params": [
+        {
+          "name": "event_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Attendee",
+        "key": "attendees",
+        "owner_key": "event_id",
+        "links_key": "attendees_links",
+        "link_entity": "Registration"
+      },
+      "end": "attendees",
+      "target": "Attendee",
+      "link": "Registration"
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/organisation/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Organisation",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/organisation/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/organisation/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Organisation"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/organisation/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "address",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "contactEmail",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Organisation"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/organisation/{organisation_id}/",
+      "path_params": [
+        {
+          "name": "organisation_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Organisation",
+        "key": "organisation"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/organisation/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Organisation"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Organisation",
+        "key": "organisation"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/organisation/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Organisation"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/organisation/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/organisation/{organisation_id}/",
+      "path_params": [
+        {
+          "name": "organisation_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Organisation"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Organisation",
+        "key": "organisation"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/organisation/{organisation_id}/",
+      "path_params": [
+        {
+          "name": "organisation_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Organisation"
+      }
+    },
+    {
+      "entity": "Organisation",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/organisation/{organisation_id}/attendees/",
+      "path_params": [
+        {
+          "name": "organisation_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Attendee",
+        "key": "attendees",
+        "owner_key": "organisation_id"
+      },
+      "end": "attendees",
+      "target": "Attendee"
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/organiser/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Organiser",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/organiser/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/organiser/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Organiser"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/organiser/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Organiser"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/organiser/{organiser_id}/",
+      "path_params": [
+        {
+          "name": "organiser_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Organiser",
+        "key": "organiser"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/organiser/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Organiser"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Organiser",
+        "key": "organiser"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/organiser/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Organiser"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/organiser/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/organiser/{organiser_id}/",
+      "path_params": [
+        {
+          "name": "organiser_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Organiser"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Organiser",
+        "key": "organiser"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/organiser/{organiser_id}/",
+      "path_params": [
+        {
+          "name": "organiser_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Organiser"
+      }
+    },
+    {
+      "entity": "Organiser",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/organiser/{organiser_id}/events/",
+      "path_params": [
+        {
+          "name": "organiser_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Event",
+        "key": "events",
+        "owner_key": "organiser_id"
+      },
+      "end": "events",
+      "target": "Event"
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/registration/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Registration",
+        "detailed": null
+      }
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/registration/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/registration/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Registration"
+      }
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/registration/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "notes",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Registration"
+      }
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/registration/{attendeeEvent_id}/{attendees_id}/",
+      "path_params": [
+        {
+          "name": "attendeeEvent_id",
+          "type": "int"
+        },
+        {
+          "name": "attendees_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Registration"
+      }
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/registration/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Registration"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Registration"
+      }
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/registration/{attendeeEvent_id}/{attendees_id}/",
+      "path_params": [
+        {
+          "name": "attendeeEvent_id",
+          "type": "int"
+        },
+        {
+          "name": "attendees_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Registration"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Registration"
+      }
+    },
+    {
+      "entity": "Registration",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/registration/{attendeeEvent_id}/{attendees_id}/",
+      "path_params": [
+        {
+          "name": "attendeeEvent_id",
+          "type": "int"
+        },
+        {
+          "name": "attendees_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Registration"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/venue/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Venue",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/venue/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/venue/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Venue"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/venue/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "address",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "capacity",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "contactPhone",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "notes",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Venue"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/venue/{venue_id}/",
+      "path_params": [
+        {
+          "name": "venue_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Venue",
+        "key": "venue"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/venue/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Venue"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Venue",
+        "key": "venue"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/venue/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Venue"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/venue/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/venue/{venue_id}/",
+      "path_params": [
+        {
+          "name": "venue_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Venue"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Venue",
+        "key": "venue"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/venue/{venue_id}/",
+      "path_params": [
+        {
+          "name": "venue_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Venue"
+      }
+    },
+    {
+      "entity": "Venue",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/venue/{venue_id}/events/",
+      "path_params": [
+        {
+          "name": "venue_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Event",
+        "key": "events",
+        "owner_key": "venue_id"
+      },
+      "end": "events",
+      "target": "Event"
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "root",
+      "method": "GET",
+      "path": "/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "info"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "health",
+      "method": "GET",
+      "path": "/health",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "health"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "statistics",
+      "method": "GET",
+      "path": "/statistics",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "statistics"
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@
     "description": "",
     "owner": "BESSER User",
     "createdAt": "2026-12-08T17:18:01.792Z",
-    "currentDiagramType": "ClassDiagram",
+    "currentDiagramType": "GUINoCodeDiagram",
     "currentDiagramIndices": {
       "ClassDiagram": 0,
       "ObjectDiagram": 0,
@@ -22,7 +22,3777 @@
       "NNDiagram": 0,
       "BPMN": 0
     },
-    "diagrams": {},
+    "diagrams": {
+      "ClassDiagram": [
+        {
+          "id": "85442336-7dea-4f91-88fb-317935bc6f05",
+          "title": "Class Diagram",
+          "model": {
+            "id": "nxzoxags76",
+            "version": "4.0.0",
+            "title": "EventRegistrationDomain",
+            "type": "ClassDiagram",
+            "nodes": [
+              {
+                "id": "c3e6f460-306c-4d72-8784-2685bed89cdd",
+                "width": 220,
+                "height": 165,
+                "type": "class",
+                "position": {
+                  "x": -552,
+                  "y": 98
+                },
+                "data": {
+                  "name": "Organiser",
+                  "attributes": [
+                    {
+                      "id": "9b5a5054-a58b-41ad-b3f0-084a180b39d1",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "9dc75ee9-b877-4014-be1e-88ba533af944",
+                      "name": "email",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "37bae814-a00d-4215-bc52-7967eacc0eb8",
+                      "name": "phone",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    },
+                    {
+                      "id": "8dccd349-d530-4ac3-a961-e78bff16829a",
+                      "name": "createdAt",
+                      "attributeType": "datetime",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 165
+                }
+              },
+              {
+                "id": "835d346e-95c9-4667-9642-5d16ab9234ef",
+                "width": 220,
+                "height": 190,
+                "type": "class",
+                "position": {
+                  "x": -307,
+                  "y": -182
+                },
+                "data": {
+                  "name": "Event",
+                  "attributes": [
+                    {
+                      "id": "459701fa-82fb-4b58-96ef-a8ea3095514a",
+                      "name": "title",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "2510b898-db15-425a-ac6c-8a18d2308deb",
+                      "name": "date",
+                      "attributeType": "datetime",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "e3701b91-7c6f-4acf-95c1-05eaffade3ae",
+                      "name": "capacity",
+                      "attributeType": "int",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "d9847458-4d72-4b90-9b6c-f81aa99f48d3",
+                      "name": "venueNote",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    },
+                    {
+                      "id": "ba2e81fa-6382-4b2c-9984-eebe07c67585",
+                      "name": "createdAt",
+                      "attributeType": "datetime",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 190
+                }
+              },
+              {
+                "id": "29e78de8-4dd2-423e-81eb-afc78752d90e",
+                "width": 220,
+                "height": 190,
+                "type": "class",
+                "position": {
+                  "x": -429,
+                  "y": -462
+                },
+                "data": {
+                  "name": "Venue",
+                  "attributes": [
+                    {
+                      "id": "46d37b7f-6cee-4657-b159-e99ee84a7f81",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "4b182fd7-bd08-4223-a681-1ce03d972b8c",
+                      "name": "address",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "03e0b2b5-dbf2-48e8-81d1-ba953021f78a",
+                      "name": "capacity",
+                      "attributeType": "int",
+                      "visibility": "public",
+                      "isOptional": true
+                    },
+                    {
+                      "id": "c9e78d59-ce84-4d39-b3e7-6f738498d388",
+                      "name": "contactPhone",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    },
+                    {
+                      "id": "f56acd90-6950-403a-8dcf-d081f38b4758",
+                      "name": "notes",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 190
+                }
+              },
+              {
+                "id": "fd59c887-5ecb-4290-9c08-aef9b3d59b57",
+                "width": 220,
+                "height": 165,
+                "type": "class",
+                "position": {
+                  "x": 3,
+                  "y": -119
+                },
+                "data": {
+                  "name": "Attendee",
+                  "attributes": [
+                    {
+                      "id": "69ed5ade-5903-49a9-8979-1c6830a6b662",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "80268ad6-ceb2-41e0-b077-907fb3cd4606",
+                      "name": "email",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "bebcad3f-d94d-4e7e-bfcb-43e9c016f8fe",
+                      "name": "organisationName",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    },
+                    {
+                      "id": "f18acc28-77e1-41d5-90c9-79b7de1d33e2",
+                      "name": "createdAt",
+                      "attributeType": "datetime",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 165
+                }
+              },
+              {
+                "id": "1e05e0e7-fa3c-4700-a246-6d9f7265bd38",
+                "width": 220,
+                "height": 140,
+                "type": "class",
+                "position": {
+                  "x": 313,
+                  "y": -44
+                },
+                "data": {
+                  "name": "Organisation",
+                  "attributes": [
+                    {
+                      "id": "492a1256-c48b-4a0a-94a5-e298999f6758",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "d278ed7a-ee2f-47f1-93bd-3f2f6ac74323",
+                      "name": "address",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    },
+                    {
+                      "id": "39464818-8378-4f2f-93e4-ec5c438c3ed7",
+                      "name": "contactEmail",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 140
+                }
+              },
+              {
+                "id": "e31f44d5-2dde-438d-9121-8e0415a0dfb3",
+                "width": 240,
+                "height": 140,
+                "type": "class",
+                "position": {
+                  "x": -552,
+                  "y": 343
+                },
+                "data": {
+                  "name": "Registration",
+                  "attributes": [
+                    {
+                      "id": "0dfc8334-86b8-448a-884d-d42186754718",
+                      "name": "registrationDate",
+                      "attributeType": "datetime",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "21f37512-70a6-4a62-abd3-90e2cfdc88bd",
+                      "name": "checkedIn",
+                      "attributeType": "CheckedInEnum",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "318d4ecb-2cbe-4bf0-81bf-85daa7dc2420",
+                      "name": "notes",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isOptional": true
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 240,
+                  "height": 140
+                }
+              },
+              {
+                "id": "e199f19e-4e6a-4941-8305-7441a7fdfd63",
+                "width": 220,
+                "height": 115,
+                "type": "class",
+                "position": {
+                  "x": -252,
+                  "y": 343
+                },
+                "data": {
+                  "name": "CheckedInEnum",
+                  "attributes": [
+                    {
+                      "id": "6d1a3838-fc32-495a-a1e8-d0058e1c093b",
+                      "name": "YES",
+                      "attributeType": "",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "b67d9c07-a53e-4ccb-a6ef-80750cff1627",
+                      "name": "NO",
+                      "attributeType": "",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": [],
+                  "stereotype": "Enumeration"
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 115
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "8a087b7d-68d0-45a2-a068-e1b0c68c3180",
+                "source": "c3e6f460-306c-4d72-8784-2685bed89cdd",
+                "target": "835d346e-95c9-4667-9642-5d16ab9234ef",
+                "type": "ClassBidirectional",
+                "sourceHandle": "top-right",
+                "targetHandle": "bottom-left",
+                "data": {
+                  "label": "events",
+                  "name": "events",
+                  "sourceMultiplicity": "1",
+                  "targetMultiplicity": "0..*",
+                  "sourceRole": "organiser",
+                  "targetRole": "events",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "67924f80-8bc5-4ec2-b9e5-0fb5ddffffe0",
+                "source": "835d346e-95c9-4667-9642-5d16ab9234ef",
+                "target": "29e78de8-4dd2-423e-81eb-afc78752d90e",
+                "type": "ClassBidirectional",
+                "sourceHandle": "top-left",
+                "targetHandle": "bottom-right",
+                "data": {
+                  "label": "venue",
+                  "name": "venue",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "events",
+                  "targetRole": "venue",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "5edf12a0-34f6-4f03-ba8c-eca34c3125ef",
+                "source": "fd59c887-5ecb-4290-9c08-aef9b3d59b57",
+                "target": "1e05e0e7-fa3c-4700-a246-6d9f7265bd38",
+                "type": "ClassBidirectional",
+                "sourceHandle": "right-bottom",
+                "targetHandle": "left-top",
+                "data": {
+                  "label": "organisation",
+                  "name": "organisation",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "0..1",
+                  "sourceRole": "attendees",
+                  "targetRole": "organisation",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "c7ff4edc-f306-4882-a744-2581109c72c5",
+                "source": "fd59c887-5ecb-4290-9c08-aef9b3d59b57",
+                "target": "835d346e-95c9-4667-9642-5d16ab9234ef",
+                "type": "ClassBidirectional",
+                "sourceHandle": "left-top",
+                "targetHandle": "right-bottom",
+                "data": {
+                  "label": "attendeeEvent",
+                  "name": "attendeeEvent",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "0..*",
+                  "sourceRole": "attendees",
+                  "targetRole": "attendeeEvent",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "classlink_34chg0t3d_mxeyrl2x_2d5",
+                "source": "c7ff4edc-f306-4882-a744-2581109c72c5",
+                "target": "e31f44d5-2dde-438d-9121-8e0415a0dfb3",
+                "type": "ClassLinkRel",
+                "sourceHandle": "Center",
+                "targetHandle": "Up",
+                "data": {
+                  "points": []
+                }
+              }
+            ],
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-08T17:19:07.967Z"
+        }
+      ],
+      "GUINoCodeDiagram": [
+        {
+          "id": "4fe1a927-f3a0-48d0-984a-2d9f745f811e",
+          "title": "GUI Diagram",
+          "model": {
+            "pages": [
+              {
+                "id": "page-dashboard",
+                "name": "Dashboard",
+                "route_path": "/dashboard",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f8fafc",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#0f172a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #e2e8f0",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#0f172a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Gatherdesk"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#2563eb",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "rgba(37, 99, 235, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/events",
+                                    "data-navigate-to": "events"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Events"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/attendees",
+                                    "data-navigate-to": "attendees"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Attendees"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/registrations",
+                                    "data-navigate-to": "registrations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Registrations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/venues",
+                                    "data-navigate-to": "venues"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Venues"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organisations",
+                                    "data-navigate-to": "organisations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organisations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organiser",
+                                    "data-navigate-to": "organiser"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organiser"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Event operations, in one place",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Review your event portfolio and move between registrations, attendees and venue records.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-links"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/events"
+                                      },
+                                      "content": "Manage events",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/registrations"
+                                      },
+                                      "content": "Review registrations",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/attendees"
+                                      },
+                                      "content": "View attendees",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/venues"
+                                      },
+                                      "content": "Venues",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/organisations"
+                                      },
+                                      "content": "Organisations",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/organiser"
+                                      },
+                                      "content": "Organiser",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "ds-section"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-grid-3"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-shell"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "ds-heading"
+                                          },
+                                          "content": "At a glance",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "app-grid"
+                                          },
+                                          "components": [
+                                            {
+                                              "tagName": "div",
+                                              "attributes": {
+                                                "class": "app-panel"
+                                              },
+                                              "components": [
+                                                {
+                                                  "type": "metric-card",
+                                                  "attributes": {
+                                                    "class": "metric-card-component",
+                                                    "metric-title": "Total events",
+                                                    "value-color": "#2c3e50",
+                                                    "value-size": "32",
+                                                    "show-trend": "false",
+                                                    "positive-color": "#27ae60",
+                                                    "negative-color": "#e74c3c",
+                                                    "format": "number",
+                                                    "data-source": "835d346e-95c9-4667-9642-5d16ab9234ef",
+                                                    "aggregation": "count"
+                                                  },
+                                                  "style": {
+                                                    "width": "100%",
+                                                    "min-height": "140px",
+                                                    "margin": "8px 0"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-shell"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "ds-heading"
+                                          },
+                                          "content": "Attendance records",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "app-panel"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Total registrations",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3",
+                                                "aggregation": "count"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-shell"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "ds-heading"
+                                          },
+                                          "content": "Check-in snapshot",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "app-panel"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Checked-in registrations",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3",
+                                                "aggregation": "count",
+                                                "filter": "checkedIn == YES"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "ds-heading"
+                                  },
+                                  "content": "Event capacity comparison",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "bar-chart",
+                                      "attributes": {
+                                        "class": "bar-chart-component",
+                                        "chart-title": "Capacity by event",
+                                        "show-grid": "true",
+                                        "show-legend": "true",
+                                        "aggregation": "sum",
+                                        "series": "[{\"name\": \"Capacity\", \"data-source\": \"835d346e-95c9-4667-9642-5d16ab9234ef\", \"color\": \"#3498db\", \"data\": [{\"name\": \"Sustainable Cities Summit\", \"value\": 250, \"color\": null}, {\"name\": \"Startup Pitch Night\", \"value\": 120, \"color\": null}, {\"name\": \"Community Design Forum\", \"value\": 180, \"color\": null}, {\"name\": \"Regional Leadership Day\", \"value\": 90, \"color\": null}], \"label-field\": \"459701fa-82fb-4b58-96ef-a8ea3095514a\", \"data-field\": \"e3701b91-7c6f-4acf-95c1-05eaffade3ae\"}]",
+                                        "bar-width": "30",
+                                        "orientation": "vertical",
+                                        "stacked": "false"
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "400px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-events",
+                "name": "Events",
+                "route_path": "/events",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f8fafc",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#0f172a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #e2e8f0",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#0f172a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Gatherdesk"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/events",
+                                    "data-navigate-to": "events"
+                                  },
+                                  "style": {
+                                    "color": "#2563eb",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "rgba(37, 99, 235, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Events"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/attendees",
+                                    "data-navigate-to": "attendees"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Attendees"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/registrations",
+                                    "data-navigate-to": "registrations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Registrations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/venues",
+                                    "data-navigate-to": "venues"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Venues"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organisations",
+                                    "data-navigate-to": "organisations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organisations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organiser",
+                                    "data-navigate-to": "organiser"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organiser"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Events",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Manage schedules, capacity and venue instructions. Select a row in the table to edit or delete it.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-links"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/registrations"
+                                      },
+                                      "content": "Registration records",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/venues"
+                                      },
+                                      "content": "Venue directory",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel app-table"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Event directory",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "835d346e-95c9-4667-9642-5d16ab9234ef",
+                                            "columns": "[{\"field\": \"title\", \"label\": \"Title\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"capacity\", \"label\": \"Capacity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"venueNote\", \"label\": \"Venue note\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-event-events",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-attendees",
+                "name": "Attendees",
+                "route_path": "/attendees",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f8fafc",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#0f172a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #e2e8f0",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#0f172a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Gatherdesk"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/events",
+                                    "data-navigate-to": "events"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Events"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/attendees",
+                                    "data-navigate-to": "attendees"
+                                  },
+                                  "style": {
+                                    "color": "#2563eb",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "rgba(37, 99, 235, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Attendees"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/registrations",
+                                    "data-navigate-to": "registrations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Registrations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/venues",
+                                    "data-navigate-to": "venues"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Venues"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organisations",
+                                    "data-navigate-to": "organisations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organisations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organiser",
+                                    "data-navigate-to": "organiser"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organiser"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Attendees",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Keep contact details and organisation names together. Select a row to make changes.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-links"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/registrations"
+                                      },
+                                      "content": "View registrations",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/organisations"
+                                      },
+                                      "content": "Organisation directory",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel app-table"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Attendee directory",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "fd59c887-5ecb-4290-9c08-aef9b3d59b57",
+                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"organisationName\", \"label\": \"Organisation name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-attendee-attendees",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-registrations",
+                "name": "Registrations",
+                "route_path": "/registrations",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f8fafc",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#0f172a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #e2e8f0",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#0f172a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Gatherdesk"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/events",
+                                    "data-navigate-to": "events"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Events"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/attendees",
+                                    "data-navigate-to": "attendees"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Attendees"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/registrations",
+                                    "data-navigate-to": "registrations"
+                                  },
+                                  "style": {
+                                    "color": "#2563eb",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "rgba(37, 99, 235, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Registrations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/venues",
+                                    "data-navigate-to": "venues"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Venues"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organisations",
+                                    "data-navigate-to": "organisations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organisations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organiser",
+                                    "data-navigate-to": "organiser"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organiser"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Registrations",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Review registration dates and check-in status. Select a row to edit its status or notes.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-links"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/attendees"
+                                      },
+                                      "content": "Attendee directory",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/events"
+                                      },
+                                      "content": "Event directory",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel app-table"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Registration ledger",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3",
+                                            "columns": "[{\"field\": \"registrationDate\", \"label\": \"Registration date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"checkedIn\", \"label\": \"Checked in\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"notes\", \"label\": \"Notes\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-registration-registrations",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "attributes": {
+                                        "class": "app-note"
+                                      },
+                                      "content": "The available registration fields do not include an attendee or event reference. Use the attendee and event directories separately.",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-venues",
+                "name": "Venues",
+                "route_path": "/venues",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f8fafc",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#0f172a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #e2e8f0",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#0f172a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Gatherdesk"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/events",
+                                    "data-navigate-to": "events"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Events"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/attendees",
+                                    "data-navigate-to": "attendees"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Attendees"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/registrations",
+                                    "data-navigate-to": "registrations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Registrations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/venues",
+                                    "data-navigate-to": "venues"
+                                  },
+                                  "style": {
+                                    "color": "#2563eb",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "rgba(37, 99, 235, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Venues"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organisations",
+                                    "data-navigate-to": "organisations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organisations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organiser",
+                                    "data-navigate-to": "organiser"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organiser"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Venues",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Maintain location details, contact numbers and room capacity for event planning.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-links"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/events"
+                                      },
+                                      "content": "Back to events",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel app-table"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Venue directory",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "29e78de8-4dd2-423e-81eb-afc78752d90e",
+                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"address\", \"label\": \"Address\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"capacity\", \"label\": \"Capacity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"contactPhone\", \"label\": \"Contact phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"notes\", \"label\": \"Notes\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-venue-venues",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-organisations",
+                "name": "Organisations",
+                "route_path": "/organisations",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f8fafc",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#0f172a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #e2e8f0",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#0f172a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Gatherdesk"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/events",
+                                    "data-navigate-to": "events"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Events"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/attendees",
+                                    "data-navigate-to": "attendees"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Attendees"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/registrations",
+                                    "data-navigate-to": "registrations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Registrations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/venues",
+                                    "data-navigate-to": "venues"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Venues"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organisations",
+                                    "data-navigate-to": "organisations"
+                                  },
+                                  "style": {
+                                    "color": "#2563eb",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "rgba(37, 99, 235, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organisations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organiser",
+                                    "data-navigate-to": "organiser"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organiser"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Organisations",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Keep organisation contact information close to the attendee directory.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-links"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/attendees"
+                                      },
+                                      "content": "View attendees",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel app-table"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Organisation directory",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "1e05e0e7-fa3c-4700-a246-6d9f7265bd38",
+                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"address\", \"label\": \"Address\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"contactEmail\", \"label\": \"Contact email\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-organisation-organisations",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-organiser",
+                "name": "Organiser",
+                "route_path": "/organiser",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f8fafc",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#0f172a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #e2e8f0",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#0f172a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Gatherdesk"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/events",
+                                    "data-navigate-to": "events"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Events"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/attendees",
+                                    "data-navigate-to": "attendees"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Attendees"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/registrations",
+                                    "data-navigate-to": "registrations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Registrations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/venues",
+                                    "data-navigate-to": "venues"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Venues"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organisations",
+                                    "data-navigate-to": "organisations"
+                                  },
+                                  "style": {
+                                    "color": "#64748b",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organisations"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/organiser",
+                                    "data-navigate-to": "organiser"
+                                  },
+                                  "style": {
+                                    "color": "#2563eb",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "8px",
+                                    "background-color": "rgba(37, 99, 235, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Organiser"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Organiser directory",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Manage the people responsible for coordinating events and attendee records.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-links"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Return to dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/events"
+                                      },
+                                      "content": "View events",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "ds-heading"
+                                  },
+                                  "content": "Organisers",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel app-table"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Organiser directory",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "c3e6f460-306c-4d72-8784-2685bed89cdd",
+                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"phone\", \"label\": \"Phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-organiser-organiser",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "styles": [
+              {
+                "selectors": [],
+                "selectorsAdd": "*",
+                "style": {
+                  "box-sizing": "border-box"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ":root",
+                "style": {
+                  "--ds-primary": "#2563eb",
+                  "--ds-secondary": "#475569",
+                  "--ds-accent": "#0ea5e9",
+                  "--ds-surface": "#ffffff",
+                  "--ds-background": "#f8fafc",
+                  "--ds-text": "#0f172a",
+                  "--ds-muted": "#64748b",
+                  "--ds-border": "#e2e8f0",
+                  "--ds-radius": "8px",
+                  "--ds-shadow": "0 2px 8px rgba(15, 23, 42, 0.08)",
+                  "--ds-space-md": "1rem",
+                  "--ds-space-lg": "1.5rem",
+                  "--ds-font": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "--ds-font-heading": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-page"
+                  }
+                ],
+                "style": {
+                  "margin": "0",
+                  "background-color": "#f8fafc",
+                  "color": "#0f172a",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "1rem",
+                  "font-weight": "400",
+                  "line-height": "1.6",
+                  "min-height": "100vh"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-container"
+                  }
+                ],
+                "style": {
+                  "max-width": "1200px",
+                  "margin": "0 auto",
+                  "padding-left": "1rem",
+                  "padding-right": "1rem",
+                  "width": "100%"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-section"
+                  }
+                ],
+                "style": {
+                  "padding-top": "4rem",
+                  "padding-bottom": "4rem",
+                  "padding-left": "1rem",
+                  "padding-right": "1rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-main > .ds-section",
+                "style": {
+                  "padding-top": "1.5rem",
+                  "padding-bottom": "1.5rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-nav"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "justify-content": "space-between",
+                  "gap": "1rem",
+                  "padding-top": "0.5rem",
+                  "padding-bottom": "0.5rem",
+                  "padding-left": "1rem",
+                  "padding-right": "1rem",
+                  "background-color": "#ffffff",
+                  "border-bottom": "1px solid #e2e8f0"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-hero"
+                  }
+                ],
+                "style": {
+                  "background": "linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%)",
+                  "color": "#ffffff",
+                  "padding-top": "4rem",
+                  "padding-bottom": "4rem",
+                  "padding-left": "1rem",
+                  "padding-right": "1rem",
+                  "text-align": "left"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero .ds-heading",
+                "style": {
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-heading"
+                  }
+                ],
+                "style": {
+                  "margin": "0 0 0.5rem 0",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "1.875rem",
+                  "font-weight": "650",
+                  "line-height": "1.15",
+                  "letter-spacing": "-0.02em",
+                  "color": "#0f172a"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero h1.ds-heading, .ds-hero .ds-heading",
+                "style": {
+                  "font-size": "2.75rem",
+                  "font-weight": "750",
+                  "letter-spacing": "-0.03em",
+                  "line-height": "1.08",
+                  "max-width": "22ch"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-card"
+                  }
+                ],
+                "style": {
+                  "background-color": "#ffffff",
+                  "border": "1px solid #e2e8f0",
+                  "border-radius": "8px",
+                  "padding": "1.5rem",
+                  "box-shadow": "0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-card:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(15, 23, 42, 0.06), 0 12px 32px rgba(15, 23, 42, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+                  "gap": "1.5rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(3, minmax(0, 1fr))",
+                  "gap": "1.5rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.25rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #e2e8f0",
+                  "border-radius": "8px",
+                  "padding": "1.5rem",
+                  "box-shadow": "0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-kpi:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(15, 23, 42, 0.06), 0 12px 32px rgba(15, 23, 42, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-value"
+                  }
+                ],
+                "style": {
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "2.75rem",
+                  "font-weight": "700",
+                  "line-height": "1.05",
+                  "letter-spacing": "-0.02em",
+                  "color": "#2563eb"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.875rem",
+                  "font-weight": "600",
+                  "letter-spacing": "0.04em",
+                  "text-transform": "uppercase",
+                  "color": "#64748b"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table-wrap"
+                  }
+                ],
+                "style": {
+                  "overflow-x": "auto",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #e2e8f0",
+                  "border-radius": "8px"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "border-collapse": "collapse",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #e2e8f0",
+                  "border-radius": "8px",
+                  "overflow": "hidden",
+                  "font-size": "1rem",
+                  "color": "#0f172a"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table th",
+                "style": {
+                  "text-align": "left",
+                  "padding": "0.75rem 1rem",
+                  "background-color": "#f8fafc",
+                  "border-bottom": "2px solid #e2e8f0",
+                  "font-weight": "600",
+                  "font-size": "0.8125rem",
+                  "letter-spacing": "0.02em",
+                  "text-transform": "uppercase",
+                  "color": "#64748b"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table td",
+                "style": {
+                  "padding": "0.75rem 1rem",
+                  "border-bottom": "1px solid #e2e8f0"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table tbody tr:last-child td",
+                "style": {
+                  "border-bottom": "none"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn"
+                  }
+                ],
+                "style": {
+                  "display": "inline-flex",
+                  "align-items": "center",
+                  "justify-content": "center",
+                  "gap": "0.25rem",
+                  "padding": "0.625rem 1.25rem",
+                  "border": "1px solid #e2e8f0",
+                  "border-radius": "8px",
+                  "background-color": "#ffffff",
+                  "color": "#0f172a",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "1rem",
+                  "font-weight": "600",
+                  "text-decoration": "none",
+                  "cursor": "pointer",
+                  "transition": "background-color .15s ease, border-color .15s ease, filter .15s ease, transform .15s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn:hover",
+                "style": {
+                  "border-color": "#64748b",
+                  "background-color": "#f8fafc"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn-primary"
+                  }
+                ],
+                "style": {
+                  "background": "#2563eb",
+                  "border-color": "#2563eb",
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn-primary:hover",
+                "style": {
+                  "filter": "brightness(1.08)",
+                  "background": "#2563eb",
+                  "border-color": "#2563eb",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-notice"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "gap": "0.5rem",
+                  "padding": "0.5rem 1rem",
+                  "background-color": "rgba(14, 165, 233, 0.12)",
+                  "border-left": "4px solid #0ea5e9",
+                  "border-radius": "8px",
+                  "color": "#0f172a",
+                  "font-size": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-badge"
+                  }
+                ],
+                "style": {
+                  "display": "inline-block",
+                  "padding": "0.125rem 0.5rem",
+                  "background-color": "rgba(14, 165, 233, 0.12)",
+                  "border-radius": "999px",
+                  "color": "#0ea5e9",
+                  "font-size": "0.875rem",
+                  "font-weight": "600"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-field"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.25rem",
+                  "margin-bottom": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.875rem",
+                  "font-weight": "600",
+                  "color": "#0f172a"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-input"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "padding": "0.5rem 0.75rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #e2e8f0",
+                  "border-radius": "8px",
+                  "color": "#0f172a",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "1rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-input:focus",
+                "style": {
+                  "outline": "none",
+                  "border-color": "#2563eb",
+                  "box-shadow": "0 0 0 3px rgba(37, 99, 235, 0.15)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-footer"
+                  }
+                ],
+                "style": {
+                  "background-color": "#475569",
+                  "color": "#ffffff",
+                  "padding": "2.5rem 1rem",
+                  "font-size": "0.875rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-nav-header",
+                "style": {
+                  "background": "#fff",
+                  "border-bottom": "1px solid #dce7e9",
+                  "box-shadow": "none"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head",
+                "style": {
+                  "max-width": "1240px",
+                  "margin": "0 auto",
+                  "padding": "38px 28px 24px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head h1",
+                "style": {
+                  "font-family": "'Fraunces',Georgia,serif",
+                  "font-size": "clamp(2rem,4vw,3.3rem)",
+                  "letter-spacing": "-.04em",
+                  "margin": "0 0 8px",
+                  "color": "#173b42"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head p",
+                "style": {
+                  "color": "#60777c",
+                  "max-width": "650px",
+                  "line-height": "1.6",
+                  "margin": "0"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head a",
+                "style": {
+                  "display": "inline-block",
+                  "margin-top": "18px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-shell",
+                "style": {
+                  "max-width": "1240px",
+                  "margin": "auto",
+                  "padding": "0 28px 60px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel",
+                "style": {
+                  "background": "#fff",
+                  "border": "1px solid #dce7e9",
+                  "border-radius": "18px",
+                  "padding": "24px",
+                  "box-shadow": "0 12px 35px rgba(24,67,73,.05)"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel h2,.app-panel h3",
+                "style": {
+                  "margin": "0 0 12px",
+                  "color": "#173b42"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel p",
+                "style": {
+                  "color": "#60777c",
+                  "line-height": "1.55"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-band",
+                "style": {
+                  "background": "linear-gradient(120deg,#153e48,#16777d)",
+                  "color": "#fff",
+                  "border-radius": "22px",
+                  "padding": "30px",
+                  "margin-bottom": "26px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-band h1,.app-band p",
+                "style": {
+                  "color": "#fff"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-band p",
+                "style": {
+                  "opacity": ".84"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-grid",
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(3,minmax(0,1fr))",
+                  "gap": "18px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-links",
+                "style": {
+                  "display": "flex",
+                  "flex-wrap": "wrap",
+                  "gap": "10px",
+                  "margin-top": "20px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-links a",
+                "style": {
+                  "padding": "9px 14px",
+                  "border": "1px solid #dce7e9",
+                  "border-radius": "10px",
+                  "color": "#176c73",
+                  "text-decoration": "none",
+                  "background": "#fff",
+                  "font-weight": "600"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-links a:hover",
+                "style": {
+                  "background": "#eaf5f3",
+                  "border-color": "#74bbb7"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-table",
+                "style": {
+                  "margin-top": "20px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-table .ds-table-wrap",
+                "style": {
+                  "overflow-x": "auto"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-note",
+                "style": {
+                  "border-left": "3px solid #2a9992",
+                  "padding": "12px 16px",
+                  "background": "#eff8f6",
+                  "border-radius": "0 10px 10px 0",
+                  "color": "#345c60"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel:focus-within",
+                "style": {
+                  "outline": "2px solid #2a9992",
+                  "outline-offset": "2px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head,.app-shell",
+                "style": {
+                  "padding-left": "16px",
+                  "padding-right": "16px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-grid",
+                "style": {
+                  "grid-template-columns": "1fr"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel",
+                "style": {
+                  "padding": "18px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-band",
+                "style": {
+                  "padding": "22px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              }
+            ],
+            "assets": [],
+            "symbols": [],
+            "version": "0.21.13"
+          },
+          "lastUpdate": "2026-12-08T17:20:14.720Z",
+          "references": {
+            "ClassDiagram": "85442336-7dea-4f91-88fb-317935bc6f05"
+          }
+        }
+      ]
+    },
     "settings": {
       "defaultDiagramType": "ClassDiagram",
       "autoSave": true,
@@ -42,10 +3812,278 @@
         "KnowledgeGraphDiagram": true
       },
       "preferredInterface": "agent",
-      "traceabilityEnabled": false
+      "traceabilityEnabled": false,
+      "publishAssistantConversation": true
+    },
+    "assistantConversation": {
+      "turns": [
+        {
+          "role": "user",
+          "content": "An event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.",
+          "at": "2026-12-08T17:18:10.169Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your **EventRegistrationDomain** spec is ready \u2014 it captures **Organiser**, **Event**, **Venue**, **Attendee**, **Organisation** and 2 more, with 4 relationship(s) linking them.",
+          "at": "2026-12-08T17:19:07.671Z",
+          "model": "gpt-5-mini",
+          "llmUsage": {
+            "model": "gpt-5-mini",
+            "provider": "openai",
+            "inputTokens": 25179,
+            "outputTokens": 11366,
+            "cachedTokens": 11371,
+            "costUsd": 0.069692
+          }
+        },
+        {
+          "role": "user",
+          "content": "generate the application",
+          "at": "2026-12-08T17:19:47.172Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I built **7** screen(s) for your app: **Dashboard**, **Events**, **Attendees**, **Registrations**, **Venues** (+2 more). Want me to add more screens or change the layout?",
+          "at": "2026-12-08T17:20:14.728Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your screens are ready. You can now review or refine your model, or continue with generating your web app. What would you like to do?",
+          "at": "2026-12-08T17:20:14.735Z"
+        },
+        {
+          "role": "assistant",
+          "content": "BESSER will generate your application from the designed specs using its built-in generators. If some of your requirements are not supported by these generators, BESSER can use an LLM to handle them.\n\nBESSER includes a free model by default, so you can generate at no cost. For higher-quality results, you can [set up your own API key](wme:add-key) and use a stronger provider or model.\n\nDo you want to continue?",
+          "at": "2026-12-08T17:20:21.098Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 5955,
+            "outputTokens": 298,
+            "cachedTokens": 5483,
+            "costUsd": 0.000251
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T17:22:26.394Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Generating your application from your specs\u2026",
+          "at": "2026-12-08T17:22:28.311Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Generated **70** files with BESSER's `generate_web_app` generator. **70%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T17:47:39.991Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent generation finished successfully.",
+          "at": "2026-12-08T17:47:40.012Z"
+        }
+      ],
+      "updatedAt": "2026-12-08T17:47:41.551Z"
+    },
+    "assistantUsage": {
+      "23cc1084-2f8b-43c4-939f-d3f95cf49297": {
+        "turns": 2,
+        "inputTokens": 31134,
+        "outputTokens": 11664,
+        "cachedTokens": 16854,
+        "costUsd": 0.069943,
+        "unpricedTurns": 0,
+        "byModel": {
+          "gpt-6-luna": {
+            "turns": 2,
+            "inputTokens": 11604,
+            "outputTokens": 551,
+            "cachedTokens": 10966,
+            "costUsd": 0.000449,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-5-mini": {
+            "turns": 1,
+            "inputTokens": 9419,
+            "outputTokens": 7861,
+            "cachedTokens": 5888,
+            "costUsd": 0.016752,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-6-sol": {
+            "turns": 1,
+            "inputTokens": 10111,
+            "outputTokens": 3252,
+            "cachedTokens": 0,
+            "costUsd": 0.052742,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          }
+        },
+        "updatedAt": "2026-12-08T17:20:21.083Z"
+      }
+    },
+    "attribution": {
+      "03e0b2b5-dbf2-48e8-81d1-ba953021f78a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "0dfc8334-86b8-448a-884d-d42186754718": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "1e05e0e7-fa3c-4700-a246-6d9f7265bd38": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "21f37512-70a6-4a62-abd3-90e2cfdc88bd": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "2510b898-db15-425a-ac6c-8a18d2308deb": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "29e78de8-4dd2-423e-81eb-afc78752d90e": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "318d4ecb-2cbe-4bf0-81bf-85daa7dc2420": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "37bae814-a00d-4215-bc52-7967eacc0eb8": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "39464818-8378-4f2f-93e4-ec5c438c3ed7": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "459701fa-82fb-4b58-96ef-a8ea3095514a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "46d37b7f-6cee-4657-b159-e99ee84a7f81": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "492a1256-c48b-4a0a-94a5-e298999f6758": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "4b182fd7-bd08-4223-a681-1ce03d972b8c": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "5edf12a0-34f6-4f03-ba8c-eca34c3125ef": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "67924f80-8bc5-4ec2-b9e5-0fb5ddffffe0": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "69ed5ade-5903-49a9-8979-1c6830a6b662": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "6d1a3838-fc32-495a-a1e8-d0058e1c093b": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "80268ad6-ceb2-41e0-b077-907fb3cd4606": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "835d346e-95c9-4667-9642-5d16ab9234ef": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "8a087b7d-68d0-45a2-a068-e1b0c68c3180": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "8dccd349-d530-4ac3-a961-e78bff16829a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "9b5a5054-a58b-41ad-b3f0-084a180b39d1": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "9dc75ee9-b877-4014-be1e-88ba533af944": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "b67d9c07-a53e-4ccb-a6ef-80750cff1627": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "ba2e81fa-6382-4b2c-9984-eebe07c67585": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "bebcad3f-d94d-4e7e-bfcb-43e9c016f8fe": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "c3e6f460-306c-4d72-8784-2685bed89cdd": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "c7ff4edc-f306-4882-a744-2581109c72c5": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "c9e78d59-ce84-4d39-b3e7-6f738498d388": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "classlink_34chg0t3d_mxeyrl2x_2d5": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "d278ed7a-ee2f-47f1-93bd-3f2f6ac74323": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "d9847458-4d72-4b90-9b6c-f81aa99f48d3": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "e199f19e-4e6a-4941-8305-7441a7fdfd63": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "e31f44d5-2dde-438d-9121-8e0415a0dfb3": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "e3701b91-7c6f-4acf-95c1-05eaffade3ae": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "f18acc28-77e1-41d5-90c9-79b7de1d33e2": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "f56acd90-6950-403a-8dcf-d081f38b4758": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      },
+      "fd59c887-5ecb-4290-9c08-aef9b3d59b57": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T18:11:15Z"
+      }
     }
   },
-  "exportedAt": "2026-12-08T17:18:04.545Z",
+  "exportedAt": "2026-12-08T18:04:43.942Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",
