@@ -12,15 +12,22 @@ class CheckedInEnum(Enum):
     YES = "YES"
     NO = "NO"
 
+class TicketType(Enum):
+    STANDARD = "STANDARD"
+    STUDENT = "STUDENT"
+    SPEAKER = "SPEAKER"
+    VIP = "VIP"
+
 ############################################
 # Association-class link payloads
 ############################################
 
 class RegistrationLinkCreate(BaseModel):
     target: int  # primary key of the linked entity
-    registrationDate: datetime
-    checkedIn: CheckedInEnum
+    registrationDate: Optional[datetime] = None
+    checkedIn: Optional[CheckedInEnum] = None
     notes: Optional[str] = None
+    ticketType: Optional[TicketType] = None
 
 ############################################
 # Classes are defined here
@@ -42,9 +49,10 @@ class VenueCreate(BaseModel):
 
 
 class RegistrationCreate(BaseModel):
-    checkedIn: CheckedInEnum
+    checkedIn: Optional[CheckedInEnum] = None
     notes: Optional[str] = None
-    registrationDate: datetime
+    registrationDate: Optional[datetime] = None
+    ticketType: Optional[TicketType] = None
     attendeeEvent: int  # association end -> Event primary key
     attendees: int  # association end -> Attendee primary key
 

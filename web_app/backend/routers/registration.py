@@ -1,4 +1,9 @@
 import logging
+from datetime import datetime as _dt_datetime
+
+def _utcnow():
+    return _dt_datetime.now()
+
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy import inspect as sa_inspect
 from sqlalchemy.exc import IntegrityError
@@ -62,6 +67,7 @@ def get_paginated_registration(skip: int = 0, limit: int = 100, detailed: bool =
 @router.get("/registration/search/", response_model=None, tags=["Registration"])
 def search_registration(
     notes: str = None,
+    ticketType: str = None,
     database: Session = Depends(get_db)
 ) -> list:
     """Search Registration entities by attributes"""
@@ -69,6 +75,9 @@ def search_registration(
 
     if notes is not None:
         query = query.filter(Registration.notes.ilike(f"%{notes}%"))
+
+    if ticketType is not None:
+        query = query.filter(Registration.ticketType == TicketType[ticketType.upper()])
 
     results = query.all()
     return results
@@ -110,7 +119,11 @@ async def create_registration(registration_data: RegistrationCreate, database: S
     db_registration = Registration(
         attendeeEvent_id=attendeeEvent_target,
         attendees_id=attendees_target,
-        checkedIn=registration_data.checkedIn.name,        notes=registration_data.notes,        registrationDate=registration_data.registrationDate        )
+        checkedIn=registration_data.checkedIn.name if registration_data.checkedIn is not None else CheckedInEnum.NO,
+        notes=registration_data.notes,
+        registrationDate=registration_data.registrationDate or _utcnow(),
+        ticketType=registration_data.ticketType.name if registration_data.ticketType is not None else TicketType.STANDARD,
+    )
 
     existing = database.query(Registration).filter(
         (Registration.attendeeEvent_id == attendeeEvent_target) &
@@ -141,9 +154,10 @@ async def update_registration(attendeeEvent_id: int, attendees_id: int, registra
     if registration_data.attendeeEvent != attendeeEvent_id or registration_data.attendees != attendees_id:
         raise HTTPException(status_code=400, detail="A registration's attendee and event cannot be changed; delete it and create a new registration")
 
-    setattr(db_registration, 'checkedIn', registration_data.checkedIn.name)
+    setattr(db_registration, 'checkedIn', registration_data.checkedIn.name if registration_data.checkedIn is not None else CheckedInEnum.NO)
     setattr(db_registration, 'notes', registration_data.notes)
-    setattr(db_registration, 'registrationDate', registration_data.registrationDate)
+    setattr(db_registration, 'registrationDate', registration_data.registrationDate or _utcnow())
+    setattr(db_registration, 'ticketType', registration_data.ticketType.name if registration_data.ticketType is not None else TicketType.STANDARD)
     database.commit()
     database.refresh(db_registration)
     return db_registration

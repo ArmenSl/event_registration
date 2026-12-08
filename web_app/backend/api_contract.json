@@ -30,6 +30,12 @@
     "CheckedInEnum": [
       "YES",
       "NO"
+    ],
+    "TicketType": [
+      "STANDARD",
+      "STUDENT",
+      "SPEAKER",
+      "VIP"
     ]
   },
   "links": {
@@ -58,6 +64,13 @@
           "many": false,
           "nullable": true,
           "required": false
+        },
+        {
+          "name": "ticketType",
+          "type": "TicketType",
+          "many": false,
+          "nullable": false,
+          "required": true
         }
       ]
     }
@@ -561,6 +574,12 @@
           "type": "datetime",
           "many": false,
           "nullable": false
+        },
+        {
+          "name": "ticketType",
+          "type": "TicketType",
+          "many": false,
+          "nullable": false
         }
       ],
       "write": [
@@ -581,6 +600,13 @@
         {
           "name": "registrationDate",
           "type": "datetime",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "ticketType",
+          "type": "TicketType",
           "many": false,
           "nullable": false,
           "required": true

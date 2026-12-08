@@ -72,7 +72,7 @@ const Registrations: React.FC = () => {
     <main id="container_main_4" className="assistant-main" style={{"padding": "24px 16px", "margin": "0 auto", "maxWidth": "1200px"}}>
       <section id="container_section_8" className="app-head">
         <h1 id="h1_4">{"Registrations"}</h1>
-        <p id="p_4">{"Review registration dates and check-in status. Select a row to edit its status or notes."}</p>
+        <p id="p_4">{"Review registration dates, ticket types and check-in status. Select a row to edit its status or notes."}</p>
         <div id="container_div_17" className="app-links">
           <a id="a_11" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/attendees"); }} href="/attendees">{"Attendee directory"}</a>
           <a id="a_12" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/events"); }} href="/events">{"Event directory"}</a>
@@ -103,6 +103,19 @@ const Registrations: React.FC = () => {
                     "options": [
                       "YES",
                       "NO"
+                    ],
+                    "required": true
+                  },
+                  {
+                    "label": "Ticket Type",
+                    "column_type": "field",
+                    "field": "ticketType",
+                    "type": "enum",
+                    "options": [
+                      "STANDARD",
+                      "STUDENT",
+                      "SPEAKER",
+                      "VIP"
                     ],
                     "required": true
                   },
@@ -152,6 +165,21 @@ const Registrations: React.FC = () => {
                     "options": [
                       "YES",
                       "NO"
+                    ],
+                    "nullable": false
+                  },
+                  {
+                    "column_type": "field",
+                    "field": "ticketType",
+                    "label": "ticketType",
+                    "type": "enum",
+                    "required": true,
+                    "defaultValue": null,
+                    "options": [
+                      "STANDARD",
+                      "STUDENT",
+                      "SPEAKER",
+                      "VIP"
                     ],
                     "nullable": false
                   },

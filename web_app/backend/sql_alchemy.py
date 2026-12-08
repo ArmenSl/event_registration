@@ -64,6 +64,12 @@ class CheckedInEnum(enum.Enum):
     YES = "YES"
     NO = "NO"
 
+class TicketType(enum.Enum):
+    STANDARD = "STANDARD"
+    STUDENT = "STUDENT"
+    SPEAKER = "SPEAKER"
+    VIP = "VIP"
+
 
 # Tables definition for many-to-many relationships
 
@@ -120,9 +126,10 @@ class Registration(Base):
     __tablename__ = "registration"
     attendeeEvent_id: Mapped_[int] = mapped_column(ForeignKey_("event.id"), primary_key=True)
     attendees_id: Mapped_[int] = mapped_column(ForeignKey_("attendee.id"), primary_key=True)
-    registrationDate: Mapped_[dt_datetime] = mapped_column(DateTime_)
-    checkedIn: Mapped_[CheckedInEnum] = mapped_column(Enum(CheckedInEnum))
+    registrationDate: Mapped_[dt_datetime] = mapped_column(DateTime_, default=dt_datetime.now)
+    checkedIn: Mapped_[CheckedInEnum] = mapped_column(Enum(CheckedInEnum), default=CheckedInEnum.NO)
     notes: Mapped_[Optional_[str]] = mapped_column(Text_().with_variant(String_(4000), "oracle"), nullable=True)
+    ticketType: Mapped_[TicketType] = mapped_column(Enum(TicketType), default=TicketType.STANDARD)
 
 
 #--- Relationships of the organiser table

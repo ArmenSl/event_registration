@@ -148,7 +148,7 @@ async def create_event(event_data: EventCreate, database: Session = Depends(get_
             related_attendee = database.query(Attendee).filter(Attendee.id == attendees_target).first()
             if not related_attendee:
                 raise HTTPException(status_code=404, detail=f"Attendee with ID {attendees_target} not found")
-            missing = [name for name in ['registrationDate', 'checkedIn'] if link_attrs(link, ['registrationDate', 'checkedIn']).get(name) is None]
+            missing = [name for name in ['registrationDate', 'checkedIn', 'ticketType'] if link_attrs(link, ['registrationDate', 'checkedIn', 'ticketType']).get(name) is None]
             if missing:
                 raise HTTPException(status_code=422, detail="Registration requires " + ", ".join(missing))
 
@@ -166,7 +166,7 @@ async def create_event(event_data: EventCreate, database: Session = Depends(get_
             database.add(Registration(
                 attendeeEvent_id=db_event.id,
                 attendees_id=link_target(link),
-                **link_attrs(link, ('checkedIn', 'notes', 'registrationDate', ))
+                **link_attrs(link, ('checkedIn', 'notes', 'registrationDate', 'ticketType'))
             ))
         database.flush()
 
@@ -284,9 +284,14 @@ async def update_event(event_id: int, event_data: EventCreate, database: Session
         for attendees_target, link in incoming_attendees_links.items():
             link_row = existing_attendees_links.get(attendees_target)
             if link_row is None:
-                missing = [name for name in ['registrationDate', 'checkedIn'] if link_attrs(link, ['registrationDate', 'checkedIn']).get(name) is None]
+                missing = [name for name in ['registrationDate', 'checkedIn', 'ticketType'] if link_attrs(link, ['registrationDate', 'checkedIn', 'ticketType']).get(name) is None]
                 if missing:
                     raise HTTPException(status_code=422, detail="Registration requires " + ", ".join(missing))
+                if isinstance(link_attrs(link, ('ticketType',)).get('ticketType'), str):
+                    ticket_type_value = TicketType.__members__.get(str(link_attrs(link, ('ticketType',)).get('ticketType')).upper())
+                    if ticket_type_value is None:
+                        raise HTTPException(status_code=422, detail="ticketType must be STANDARD, STUDENT, SPEAKER or VIP")
+                    link_attrs(link, ('ticketType',))['ticketType'] = ticket_type_value
                 database.add(Registration(
                     attendeeEvent_id=db_event.id,
                     attendees_id=attendees_target,
@@ -340,7 +345,7 @@ async def delete_event(event_id: int, database: Session = Depends(get_db)):
 async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = Body(default=None), database: Session = Depends(get_db)):
     """Add a Attendee to this Event's attendees relationship.
 
-    The request body carries the Registration attributes (checkedIn, notes, registrationDate).
+    The request body carries the Registration attributes (checkedIn, notes, registrationDate, ticketType).
     A `target` field in the body is ignored: the target is taken from the path.
     """
     db_event = database.query(Event).filter(Event.id == event_id).first()
@@ -359,13 +364,13 @@ async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = B
 
     if existing:
         raise HTTPException(status_code=400, detail="Relationship already exists")
-    missing = [name for name in ['registrationDate', 'checkedIn'] if link_attrs(link, ['registrationDate', 'checkedIn']).get(name) is None]
+    missing = [name for name in ['registrationDate', 'checkedIn', 'ticketType'] if link_attrs(link, ['registrationDate', 'checkedIn', 'ticketType']).get(name) is None]
     if missing:
         raise HTTPException(status_code=422, detail="Registration requires " + ", ".join(missing))
 
     # Create the association class row. checkedIn arrives as a YES/NO string;
     # coerce it to the enum like the Registration create endpoint does.
-    attrs = link_attrs(link, ('checkedIn', 'notes', 'registrationDate', ))
+    attrs = link_attrs(link, ('checkedIn', 'notes', 'registrationDate', 'ticketType', ))
     if isinstance(attrs.get('checkedIn'), str):
         try:
             attrs['checkedIn'] = CheckedInEnum[attrs['checkedIn'].upper()]
@@ -376,6 +381,11 @@ async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = B
             attrs['registrationDate'] = dt_datetime.fromisoformat(attrs['registrationDate'])
         except ValueError:
             raise HTTPException(status_code=422, detail="registrationDate must be an ISO datetime string")
+    if isinstance(attrs.get('ticketType'), str):
+        try:
+            attrs['ticketType'] = TicketType[attrs['ticketType'].upper()]
+        except KeyError:
+            raise HTTPException(status_code=422, detail="ticketType must be STANDARD, STUDENT, SPEAKER or VIP")
     database.add(Registration(
         attendeeEvent_id=event_id,
         attendees_id=attendee_id,

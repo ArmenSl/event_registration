@@ -8,11 +8,13 @@
 // already a class or enumeration of the model gets a number (`TaskCreate2`).
 
 export type CheckedInEnum = "YES" | "NO";
+export type TicketType = "STANDARD" | "STUDENT" | "SPEAKER" | "VIP";
 /** Attributes of one Registration link, sent when two records are linked. */
 export interface RegistrationLinkAttributes {
   registrationDate: string;
   checkedIn: CheckedInEnum;
   notes?: string | null;
+  ticketType: TicketType;
 }
 
 /** One Registration link in a create body: the linked record's id and the link's attributes. */
@@ -155,6 +157,7 @@ export interface Registration {
   checkedIn: CheckedInEnum;
   notes: string | null;
   registrationDate: string;
+  ticketType: TicketType;
 }
 
 /** The body that creates or updates Registration (PUT replaces every field). */
@@ -162,6 +165,7 @@ export interface RegistrationCreate {
   checkedIn: CheckedInEnum;
   notes?: string | null;
   registrationDate: string;
+  ticketType: TicketType;
   attendeeEvent: number;
   attendees: number;
 }

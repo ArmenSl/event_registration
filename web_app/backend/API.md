@@ -14,6 +14,7 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 ## Enumerations
 
 - `CheckedInEnum`: "YES" | "NO"
+- `TicketType`: "STANDARD" | "STUDENT" | "SPEAKER" | "VIP"
 
 ## Attendee
 
@@ -32,7 +33,7 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `DELETE /attendee/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
 - `PUT /attendee/{attendee_id}/`; body `AttendeeCreate` -> `{"attendee": Attendee, "attendeeEvent_ids": int[]}` (the record is under `"attendee"`)
 - `DELETE /attendee/{attendee_id}/` -> `Attendee` record
-- `POST /attendee/{attendee_id}/attendeeEvent/{event_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable) -> `{"message": str}`
+- `POST /attendee/{attendee_id}/attendeeEvent/{event_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `ticketType` ("STANDARD" | "STUDENT" | "SPEAKER" | "VIP", required) -> `{"message": str}`
 - `DELETE /attendee/{attendee_id}/attendeeEvent/{event_id}/` -> `{"message": str}`
 - `GET /attendee/{attendee_id}/attendeeEvent/` -> `{"attendee_id": id, "attendeeEvent_count": int, "attendeeEvent": Event[], "attendeeEvent_links": Registration[]}`
 
@@ -53,7 +54,7 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `DELETE /event/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
 - `PUT /event/{event_id}/`; body `EventCreate` -> `{"event": Event, "attendees_ids": int[]}` (the record is under `"event"`)
 - `DELETE /event/{event_id}/` -> `Event` record
-- `POST /event/{event_id}/attendees/{attendee_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable) -> `{"message": str}`
+- `POST /event/{event_id}/attendees/{attendee_id}/`; body (optional) `registrationDate` (datetime, required), `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `ticketType` ("STANDARD" | "STUDENT" | "SPEAKER" | "VIP", required) -> `{"message": str}`
 - `DELETE /event/{event_id}/attendees/{attendee_id}/` -> `{"message": str}`
 - `GET /event/{event_id}/attendees/` -> `{"event_id": id, "attendees_count": int, "attendees": Attendee[], "attendees_links": Registration[]}`
 
@@ -98,8 +99,8 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 ## Registration
 
 - Primary key `id` (int); path parameter `attendeeEvent_id` (int), `attendees_id` (int). Association class: addressed by both ends.
-- Record (what reads return): `attendeeEvent_id` int, `attendees_id` int, `checkedIn` "YES" | "NO", `notes` str | null, `registrationDate` datetime
-- `RegistrationCreate` (POST and PUT body; PUT replaces every field): `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `registrationDate` (datetime, required), `attendeeEvent` (int, required), `attendees` (int, required)
+- Record (what reads return): `attendeeEvent_id` int, `attendees_id` int, `checkedIn` "YES" | "NO", `notes` str | null, `registrationDate` datetime, `ticketType` "STANDARD" | "STUDENT" | "SPEAKER" | "VIP"
+- `RegistrationCreate` (POST and PUT body; PUT replaces every field): `checkedIn` ("YES" | "NO", required), `notes` (str, optional, nullable), `registrationDate` (datetime, required), `ticketType` ("STANDARD" | "STUDENT" | "SPEAKER" | "VIP", required), `attendeeEvent` (int, required), `attendees` (int, required)
 
 - `GET /registration/` -> `Registration[]` (a JSON array)
 - `GET /registration/count/` -> `{"count": int}`

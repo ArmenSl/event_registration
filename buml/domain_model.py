@@ -22,6 +22,16 @@ CheckedInEnum: Enumeration = Enumeration(
     }
 )
 
+TicketType: Enumeration = Enumeration(
+    name="TicketType",
+    literals={
+            EnumerationLiteral(name="STANDARD"),
+			EnumerationLiteral(name="STUDENT"),
+			EnumerationLiteral(name="SPEAKER"),
+			EnumerationLiteral(name="VIP")
+    }
+)
+
 # Classes
 Organiser = Class(name="Organiser")
 Event = Class(name="Event")
@@ -100,16 +110,17 @@ attendeeEvent: BinaryAssociation = BinaryAssociation(
 Registration_registrationDate: Property = Property(name="registrationDate", type=DateTimeType)
 Registration_checkedIn: Property = Property(name="checkedIn", type=CheckedInEnum)
 Registration_notes: Property = Property(name="notes", type=StringType, is_optional=True)
+Registration_ticketType: Property = Property(name="ticketType", type=TicketType)
 Registration = AssociationClass(
     name="Registration",
-    attributes={Registration_checkedIn, Registration_notes, Registration_registrationDate}, association=attendeeEvent
+    attributes={Registration_checkedIn, Registration_notes, Registration_registrationDate, Registration_ticketType}, association=attendeeEvent
 )
 
 
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Organiser, Event, Venue, Attendee, Organisation, Registration, CheckedInEnum},
+    types={Organiser, Event, Venue, Attendee, Organisation, Registration, CheckedInEnum, TicketType},
     associations={events, venue, organisation, attendeeEvent},
     generalizations=set(),
     metadata=None

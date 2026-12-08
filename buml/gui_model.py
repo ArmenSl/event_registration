@@ -22,6 +22,16 @@ CheckedInEnum: Enumeration = Enumeration(
     }
 )
 
+TicketType: Enumeration = Enumeration(
+    name="TicketType",
+    literals={
+            EnumerationLiteral(name="STANDARD"),
+			EnumerationLiteral(name="STUDENT"),
+			EnumerationLiteral(name="SPEAKER"),
+			EnumerationLiteral(name="VIP")
+    }
+)
+
 # Classes
 Organiser = Class(name="Organiser")
 Event = Class(name="Event")
@@ -100,16 +110,17 @@ attendeeEvent: BinaryAssociation = BinaryAssociation(
 Registration_registrationDate: Property = Property(name="registrationDate", type=DateTimeType)
 Registration_checkedIn: Property = Property(name="checkedIn", type=CheckedInEnum)
 Registration_notes: Property = Property(name="notes", type=StringType, is_optional=True)
+Registration_ticketType: Property = Property(name="ticketType", type=TicketType)
 Registration = AssociationClass(
     name="Registration",
-    attributes={Registration_checkedIn, Registration_notes, Registration_registrationDate}, association=attendeeEvent
+    attributes={Registration_checkedIn, Registration_notes, Registration_registrationDate, Registration_ticketType}, association=attendeeEvent
 )
 
 
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Organiser, Event, Venue, Attendee, Organisation, Registration, CheckedInEnum},
+    types={Organiser, Event, Venue, Attendee, Organisation, Registration, CheckedInEnum, TicketType},
     associations={events, venue, organisation, attendeeEvent},
     generalizations=set(),
     metadata=None
@@ -146,112 +157,124 @@ from besser.utilities.buml_code_builder.common import (
 
 # Module: GUI_Module
 
-# Screen: wrapper
-wrapper = Screen(name="wrapper", description="Dashboard", view_elements=set(), is_main_page=True, route_path="/dashboard", screen_size="Medium")
-wrapper_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_styling_pos = Position()
-wrapper_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
-wrapper_styling = Styling(size=wrapper_styling_size, position=wrapper_styling_pos, color=wrapper_styling_color)
-wrapper.styling = wrapper_styling
-wrapper.component_id = "page-dashboard"
-text = Text(
-    name="text",
+# Screen: ihnov
+ihnov = Screen(name="ihnov", description="Dashboard", view_elements=set(), is_main_page=True, route_path="/dashboard", screen_size="Medium")
+ihnov_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+ihnov_styling_pos = Position()
+ihnov_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
+ihnov_styling = Styling(size=ihnov_styling_size, position=ihnov_styling_pos, color=ihnov_styling_color)
+ihnov.styling = ihnov_styling
+ihnov.component_id = "page-dashboard"
+idk0f = Text(
+    name="idk0f",
     content="Gatherdesk",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
-    display_order=0
+    component_id="idk0f",
+    display_order=0,
+    custom_attributes={"id": "idk0f"}
 )
-link = Link(
-    name="link",
+ir4bq = Link(
+    name="ir4bq",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
+    component_id="ir4bq",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "ir4bq"}
 )
-link_2 = Link(
-    name="link_2",
+izb3s = Link(
+    name="izb3s",
     description="Link element",
     label="Events",
     url="/events",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="izb3s",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/events", "data-navigate-to": "events"}
+    custom_attributes={"href": "/events", "data-navigate-to": "events", "id": "izb3s"}
 )
-link_3 = Link(
-    name="link_3",
+im6om = Link(
+    name="im6om",
     description="Link element",
     label="Attendees",
     url="/attendees",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="im6om",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees"}
+    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees", "id": "im6om"}
 )
-link_4 = Link(
-    name="link_4",
+ioiq4 = Link(
+    name="ioiq4",
     description="Link element",
     label="Registrations",
     url="/registrations",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ioiq4",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations"}
+    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations", "id": "ioiq4"}
 )
-link_5 = Link(
-    name="link_5",
+ix6ca = Link(
+    name="ix6ca",
     description="Link element",
     label="Venues",
     url="/venues",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ix6ca",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/venues", "data-navigate-to": "venues"}
+    custom_attributes={"href": "/venues", "data-navigate-to": "venues", "id": "ix6ca"}
 )
-link_6 = Link(
-    name="link_6",
+izgyy = Link(
+    name="izgyy",
     description="Link element",
     label="Organisations",
     url="/organisations",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="izgyy",
     tag_name="a",
     display_order=5,
-    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations"}
+    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations", "id": "izgyy"}
 )
-link_7 = Link(
-    name="link_7",
+izyz7 = Link(
+    name="izyz7",
     description="Link element",
     label="Organiser",
     url="/organiser",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="izyz7",
     tag_name="a",
     display_order=6,
-    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser"}
+    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser", "id": "izyz7"}
 )
-component = ViewContainer(
-    name="Component",
+ik4mf = ViewContainer(
+    name="ik4mf",
     description=" component",
-    view_elements={link, link_2, link_3, link_4, link_5, link_6, link_7},
+    view_elements={ir4bq, izb3s, im6om, ioiq4, ix6ca, izgyy, izyz7},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    component_id="ik4mf",
+    display_order=1,
+    custom_attributes={"id": "ik4mf"}
 )
-component_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component.layout = component_layout
-nav = ViewContainer(
-    name="nav",
+ik4mf_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+ik4mf.layout = ik4mf_layout
+ie1a2 = ViewContainer(
+    name="ie1a2",
     description="nav container",
-    view_elements={text, component},
+    view_elements={idk0f, ik4mf},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav",
+    component_id="ie1a2",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "ie1a2"}
 )
-nav_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav.layout = nav_layout
+ie1a2_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+ie1a2.layout = ie1a2_layout
 h1 = Text(
     name="h1",
     content="Event operations, in one place",
@@ -320,19 +343,17 @@ a_6 = Link(
     display_order=5,
     custom_attributes={"href": "/organiser"}
 )
-div = ViewContainer(
-    name="div",
-    description="div container",
+component = ViewContainer(
+    name="Component",
+    description=" component",
     view_elements={a, a_2, a_3, a_4, a_5, a_6},
-    component_id="container_div",
-    tag_name="div",
     display_order=2,
     css_classes=["app-links"]
 )
 section = ViewContainer(
     name="section",
     description="section container",
-    view_elements={h1, p, div},
+    view_elements={h1, p, component},
     component_id="container_section",
     tag_name="section",
     display_order=0,
@@ -346,8 +367,8 @@ h2 = Text(
     display_order=0,
     css_classes=["ds-heading"]
 )
-metric_card = MetricCard(
-    name="metric_card",
+ietqc = MetricCard(
+    name="ietqc",
     metric_title="Total events",
     format="number",
     value_color="#2c3e50",
@@ -357,40 +378,35 @@ metric_card = MetricCard(
     negative_color="#e74c3c",
     primary_color="#2c3e50",
     styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="ietqc",
     display_order=0,
     css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "Total events", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "835d346e-95c9-4667-9642-5d16ab9234ef", "aggregation": "count"}
+    custom_attributes={"metric-title": "Total events", "data-source": "835d346e-95c9-4667-9642-5d16ab9234ef", "data-field": "", "aggregation": "count", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "id": "ietqc"}
 )
-metric_card_binding = None
+ietqc_binding = None
 try:
-    metric_card_binding = build_data_binding(domain_model, "Event", name="Total_events_binding", aggregation="count")
+    ietqc_binding = build_data_binding(domain_model, "Event", name="Total_events_binding", aggregation="count")
 except NameError:
     pass
-metric_card.data_binding = metric_card_binding
-div_5 = ViewContainer(
-    name="div_5",
-    description="div container",
-    view_elements={metric_card},
-    component_id="container_div_5",
-    tag_name="div",
+ietqc.data_binding = ietqc_binding
+component_5 = ViewContainer(
+    name="Component_5",
+    description=" component",
+    view_elements={ietqc},
     display_order=0,
     css_classes=["app-panel"]
 )
-div_4 = ViewContainer(
-    name="div_4",
-    description="div container",
-    view_elements={div_5},
-    component_id="container_div_4",
-    tag_name="div",
+component_4 = ViewContainer(
+    name="Component_4",
+    description=" component",
+    view_elements={component_5},
     display_order=1,
     css_classes=["app-grid"]
 )
-div_3 = ViewContainer(
-    name="div_3",
-    description="div container",
-    view_elements={h2, div_4},
-    component_id="container_div_3",
-    tag_name="div",
+component_3 = ViewContainer(
+    name="Component_3",
+    description=" component",
+    view_elements={h2, component_4},
     display_order=0,
     css_classes=["app-shell"]
 )
@@ -402,8 +418,8 @@ h2_2 = Text(
     display_order=0,
     css_classes=["ds-heading"]
 )
-metric_card_2 = MetricCard(
-    name="metric_card_2",
+imxah = MetricCard(
+    name="imxah",
     metric_title="Total registrations",
     format="number",
     value_color="#2c3e50",
@@ -413,31 +429,28 @@ metric_card_2 = MetricCard(
     negative_color="#e74c3c",
     primary_color="#2c3e50",
     styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="imxah",
     display_order=0,
     css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "Total registrations", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3", "aggregation": "count"}
+    custom_attributes={"metric-title": "Total registrations", "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3", "data-field": "", "aggregation": "count", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "id": "imxah"}
 )
-metric_card_2_binding = None
+imxah_binding = None
 try:
-    metric_card_2_binding = build_data_binding(domain_model, "Registration", name="Total_registrations_binding", aggregation="count")
+    imxah_binding = build_data_binding(domain_model, "Registration", name="Total_registrations_binding", aggregation="count")
 except NameError:
     pass
-metric_card_2.data_binding = metric_card_2_binding
-div_7 = ViewContainer(
-    name="div_7",
-    description="div container",
-    view_elements={metric_card_2},
-    component_id="container_div_7",
-    tag_name="div",
+imxah.data_binding = imxah_binding
+component_7 = ViewContainer(
+    name="Component_7",
+    description=" component",
+    view_elements={imxah},
     display_order=1,
     css_classes=["app-panel"]
 )
-div_6 = ViewContainer(
-    name="div_6",
-    description="div container",
-    view_elements={h2_2, div_7},
-    component_id="container_div_6",
-    tag_name="div",
+component_6 = ViewContainer(
+    name="Component_6",
+    description=" component",
+    view_elements={h2_2, component_7},
     display_order=1,
     css_classes=["app-shell"]
 )
@@ -449,8 +462,8 @@ h2_3 = Text(
     display_order=0,
     css_classes=["ds-heading"]
 )
-metric_card_3 = MetricCard(
-    name="metric_card_3",
+i3a7a = MetricCard(
+    name="i3a7a",
     metric_title="Checked-in registrations",
     format="number",
     value_color="#2c3e50",
@@ -460,47 +473,42 @@ metric_card_3 = MetricCard(
     negative_color="#e74c3c",
     primary_color="#2c3e50",
     styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="i3a7a",
     display_order=0,
     css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "Checked-in registrations", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3", "aggregation": "count", "filter": "checkedIn == YES"}
+    custom_attributes={"metric-title": "Checked-in registrations", "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3", "data-field": "", "aggregation": "count", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "filter": "checkedIn == YES", "id": "i3a7a"}
 )
-metric_card_3_binding = None
+i3a7a_binding = None
 try:
-    metric_card_3_binding = build_data_binding(domain_model, "Registration", name="Checked_in_registrations_binding", filter_expression="checkedIn == YES", aggregation="count")
+    i3a7a_binding = build_data_binding(domain_model, "Registration", name="Checked_in_registrations_binding", filter_expression="checkedIn == YES", aggregation="count")
 except NameError:
     pass
-metric_card_3.data_binding = metric_card_3_binding
-div_9 = ViewContainer(
-    name="div_9",
-    description="div container",
-    view_elements={metric_card_3},
-    component_id="container_div_9",
-    tag_name="div",
+i3a7a.data_binding = i3a7a_binding
+component_9 = ViewContainer(
+    name="Component_9",
+    description=" component",
+    view_elements={i3a7a},
     display_order=1,
     css_classes=["app-panel"]
 )
-div_8 = ViewContainer(
-    name="div_8",
-    description="div container",
-    view_elements={h2_3, div_9},
-    component_id="container_div_8",
-    tag_name="div",
+component_8 = ViewContainer(
+    name="Component_8",
+    description=" component",
+    view_elements={h2_3, component_9},
     display_order=2,
     css_classes=["app-shell"]
 )
-div_2 = ViewContainer(
-    name="div_2",
-    description="div container",
-    view_elements={div_3, div_6, div_8},
-    component_id="container_div_2",
-    tag_name="div",
+component_2 = ViewContainer(
+    name="Component_2",
+    description=" component",
+    view_elements={component_3, component_6, component_8},
     display_order=0,
     css_classes=["ds-grid-3"]
 )
 section_2 = ViewContainer(
     name="section_2",
     description="section container",
-    view_elements={div_2},
+    view_elements={component_2},
     component_id="container_section_2",
     tag_name="section",
     display_order=1,
@@ -514,19 +522,19 @@ h2_4 = Text(
     display_order=0,
     css_classes=["ds-heading"]
 )
-capacity_by_event_series_0_binding = None
+i7bef_series_0_binding = None
 try:
-    capacity_by_event_series_0_binding = build_data_binding(domain_model, "Event", label_field="title", data_field="capacity", name="EventDataBinding", aggregation="sum")
+    i7bef_series_0_binding = build_data_binding(domain_model, "Event", label_field="title", data_field="capacity", name="EventDataBinding", aggregation="sum")
 except NameError:
     pass
-capacity_by_event_series_0_styling_size = Size()
-capacity_by_event_series_0_styling_pos = Position()
-capacity_by_event_series_0_styling_color = Color(background_color="#3498db", bar_color="#3498db", color_palette="default", primary_color="#3498db")
-capacity_by_event_series_0_styling = Styling(size=capacity_by_event_series_0_styling_size, position=capacity_by_event_series_0_styling_pos, color=capacity_by_event_series_0_styling_color)
-capacity_by_event_series_0 = Series(name="Capacity", label="Capacity", data_binding=capacity_by_event_series_0_binding, styling=capacity_by_event_series_0_styling)
-capacity_by_event = BarChart(
-    name="Capacity_by_event",
-    series=[capacity_by_event_series_0],
+i7bef_series_0_styling_size = Size()
+i7bef_series_0_styling_pos = Position()
+i7bef_series_0_styling_color = Color(background_color="#3498db", bar_color="#3498db", color_palette="default", primary_color="#3498db")
+i7bef_series_0_styling = Styling(size=i7bef_series_0_styling_size, position=i7bef_series_0_styling_pos, color=i7bef_series_0_styling_color)
+i7bef_series_0 = Series(name="Capacity", label="Capacity", data_binding=i7bef_series_0_binding, styling=i7bef_series_0_styling)
+i7bef = BarChart(
+    name="i7bef",
+    series=[i7bef_series_0],
     title="Capacity by event",
     bar_width=30,
     orientation="vertical",
@@ -539,1242 +547,159 @@ capacity_by_event = BarChart(
     grid_color="#e0e0e0",
     bar_gap=4,
     styling=Styling(size=Size(width="100%", margin="12px 0", min_height="400px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    component_id="i7bef",
     display_order=0,
     css_classes=["bar-chart-component"],
-    custom_attributes={"chart-title": "Capacity by event", "show-grid": "true", "show-legend": "true", "aggregation": "sum", "series": "[{\"name\": \"Capacity\", \"data-source\": \"835d346e-95c9-4667-9642-5d16ab9234ef\", \"color\": \"#3498db\", \"data\": [{\"name\": \"Sustainable Cities Summit\", \"value\": 250, \"color\": null}, {\"name\": \"Startup Pitch Night\", \"value\": 120, \"color\": null}, {\"name\": \"Community Design Forum\", \"value\": 180, \"color\": null}, {\"name\": \"Regional Leadership Day\", \"value\": 90, \"color\": null}], \"label-field\": \"459701fa-82fb-4b58-96ef-a8ea3095514a\", \"data-field\": \"e3701b91-7c6f-4acf-95c1-05eaffade3ae\"}]", "bar-width": "30", "orientation": "vertical", "stacked": "false"}
+    custom_attributes={"chart-title": "Capacity by event", "data-endpoint": "", "bar-width": "30", "orientation": "vertical", "show-grid": "true", "show-legend": "true", "stacked": "false", "series": "[{\"name\": \"Capacity\", \"data-source\": \"835d346e-95c9-4667-9642-5d16ab9234ef\", \"color\": \"#3498db\", \"data\": [{\"name\": \"Sustainable Cities Summit\", \"value\": 250, \"color\": null}, {\"name\": \"Startup Pitch Night\", \"value\": 120, \"color\": null}, {\"name\": \"Community Design Forum\", \"value\": 180, \"color\": null}, {\"name\": \"Regional Leadership Day\", \"value\": 90, \"color\": null}], \"label-field\": \"459701fa-82fb-4b58-96ef-a8ea3095514a\", \"data-field\": \"e3701b91-7c6f-4acf-95c1-05eaffade3ae\"}]", "aggregation": "sum", "id": "i7bef"}
 )
-div_10 = ViewContainer(
-    name="div_10",
-    description="div container",
-    view_elements={capacity_by_event},
-    component_id="container_div_10",
-    tag_name="div",
+component_10 = ViewContainer(
+    name="Component_10",
+    description=" component",
+    view_elements={i7bef},
     display_order=1,
     css_classes=["app-panel"]
 )
 section_3 = ViewContainer(
     name="section_3",
     description="section container",
-    view_elements={h2_4, div_10},
+    view_elements={h2_4, component_10},
     component_id="container_section_3",
     tag_name="section",
     display_order=2,
     css_classes=["app-shell"]
 )
-main = ViewContainer(
-    name="main",
+ijyeq = ViewContainer(
+    name="ijyeq",
     description="main container",
     view_elements={section, section_2, section_3},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main",
+    component_id="ijyeq",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "ijyeq"}
 )
-wrapper.view_elements = {nav, main}
+ihnov.view_elements = {ie1a2, ijyeq}
 
 
-# Screen: wrapper_2
-wrapper_2 = Screen(name="wrapper_2", description="Events", view_elements=set(), route_path="/events", screen_size="Medium")
-wrapper_2_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_2_styling_pos = Position()
-wrapper_2_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
-wrapper_2_styling = Styling(size=wrapper_2_styling_size, position=wrapper_2_styling_pos, color=wrapper_2_styling_color)
-wrapper_2.styling = wrapper_2_styling
-wrapper_2.component_id = "page-events"
-text_2 = Text(
-    name="text_2",
+# Screen: ikpqxm
+ikpqxm = Screen(name="ikpqxm", description="Organiser", view_elements=set(), route_path="/organiser", screen_size="Medium")
+ikpqxm_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+ikpqxm_styling_pos = Position()
+ikpqxm_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
+ikpqxm_styling = Styling(size=ikpqxm_styling_size, position=ikpqxm_styling_pos, color=ikpqxm_styling_color)
+ikpqxm.styling = ikpqxm_styling
+ikpqxm.component_id = "page-organiser"
+irvtvh = Text(
+    name="irvtvh",
     content="Gatherdesk",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
-    display_order=0
+    component_id="irvtvh",
+    display_order=0,
+    custom_attributes={"id": "irvtvh"}
 )
-link_8 = Link(
-    name="link_8",
+i3lcya = Link(
+    name="i3lcya",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i3lcya",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i3lcya"}
 )
-link_9 = Link(
-    name="link_9",
-    description="Link element",
-    label="Events",
-    url="/events",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/events", "data-navigate-to": "events"}
-)
-link_10 = Link(
-    name="link_10",
-    description="Link element",
-    label="Attendees",
-    url="/attendees",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees"}
-)
-link_11 = Link(
-    name="link_11",
-    description="Link element",
-    label="Registrations",
-    url="/registrations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations"}
-)
-link_12 = Link(
-    name="link_12",
-    description="Link element",
-    label="Venues",
-    url="/venues",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/venues", "data-navigate-to": "venues"}
-)
-link_13 = Link(
-    name="link_13",
-    description="Link element",
-    label="Organisations",
-    url="/organisations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=5,
-    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations"}
-)
-link_14 = Link(
-    name="link_14",
-    description="Link element",
-    label="Organiser",
-    url="/organiser",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=6,
-    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser"}
-)
-component_2 = ViewContainer(
-    name="Component_2",
-    description=" component",
-    view_elements={link_8, link_9, link_10, link_11, link_12, link_13, link_14},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_2_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_2.layout = component_2_layout
-nav_2 = ViewContainer(
-    name="nav_2",
-    description="nav container",
-    view_elements={text_2, component_2},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_2",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_2_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_2.layout = nav_2_layout
-h1_2 = Text(
-    name="h1_2",
-    content="Events",
-    description="Text element",
-    tag_name="h1",
-    display_order=0
-)
-p_2 = Text(
-    name="p_2",
-    content="Manage schedules, capacity and venue instructions. Select a row in the table to edit or delete it.",
-    description="Text element",
-    tag_name="p",
-    display_order=1
-)
-a_7 = Link(
-    name="a_7",
-    description="Link element",
-    label="Registration records",
-    url="/registrations",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/registrations"}
-)
-a_8 = Link(
-    name="a_8",
-    description="Link element",
-    label="Venue directory",
-    url="/venues",
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/venues"}
-)
-div_11 = ViewContainer(
-    name="div_11",
-    description="div container",
-    view_elements={a_7, a_8},
-    component_id="container_div_11",
-    tag_name="div",
-    display_order=2,
-    css_classes=["app-links"]
-)
-section_4 = ViewContainer(
-    name="section_4",
-    description="section container",
-    view_elements={h1_2, p_2, div_11},
-    component_id="container_section_4",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-head"]
-)
-table_event_events_col_0 = FieldColumn(label="Title", field=Event_title)
-table_event_events_col_1 = FieldColumn(label="Date", field=Event_date)
-table_event_events_col_2 = FieldColumn(label="Capacity", field=Event_capacity)
-table_event_events_col_3 = FieldColumn(label="Venue note", field=Event_venueNote)
-table_event_events_col_4 = FieldColumn(label="Created at", field=Event_createdAt)
-table_event_events = Table(
-    name="table_event_events",
-    title="Event directory",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_event_events_col_0, table_event_events_col_1, table_event_events_col_2, table_event_events_col_3, table_event_events_col_4],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-event-events",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Event directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "835d346e-95c9-4667-9642-5d16ab9234ef", "columns": "[{\"field\": \"title\", \"label\": \"Title\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"capacity\", \"label\": \"Capacity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"venueNote\", \"label\": \"Venue note\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-event-events", "data-method-buttons": ""}
-)
-table_event_events_binding = None
-try:
-    table_event_events_binding = build_data_binding(domain_model, "Event", name="EventDataBinding")
-except NameError:
-    pass
-table_event_events.data_binding = table_event_events_binding
-div_13 = ViewContainer(
-    name="div_13",
-    description="div container",
-    view_elements={table_event_events},
-    component_id="container_div_13",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-table-wrap"]
-)
-div_12 = ViewContainer(
-    name="div_12",
-    description="div container",
-    view_elements={div_13},
-    component_id="container_div_12",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-panel", "app-table"]
-)
-section_5 = ViewContainer(
-    name="section_5",
-    description="section container",
-    view_elements={div_12},
-    component_id="container_section_5",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-shell"]
-)
-main_2 = ViewContainer(
-    name="main_2",
-    description="main container",
-    view_elements={section_4, section_5},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_2",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper_2.view_elements = {nav_2, main_2}
-
-
-# Screen: wrapper_3
-wrapper_3 = Screen(name="wrapper_3", description="Attendees", view_elements=set(), route_path="/attendees", screen_size="Medium")
-wrapper_3_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_3_styling_pos = Position()
-wrapper_3_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
-wrapper_3_styling = Styling(size=wrapper_3_styling_size, position=wrapper_3_styling_pos, color=wrapper_3_styling_color)
-wrapper_3.styling = wrapper_3_styling
-wrapper_3.component_id = "page-attendees"
-text_3 = Text(
-    name="text_3",
-    content="Gatherdesk",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
-    display_order=0
-)
-link_15 = Link(
-    name="link_15",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_16 = Link(
-    name="link_16",
+i2h02y = Link(
+    name="i2h02y",
     description="Link element",
     label="Events",
     url="/events",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i2h02y",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/events", "data-navigate-to": "events"}
+    custom_attributes={"href": "/events", "data-navigate-to": "events", "id": "i2h02y"}
 )
-link_17 = Link(
-    name="link_17",
-    description="Link element",
-    label="Attendees",
-    url="/attendees",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees"}
-)
-link_18 = Link(
-    name="link_18",
-    description="Link element",
-    label="Registrations",
-    url="/registrations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations"}
-)
-link_19 = Link(
-    name="link_19",
-    description="Link element",
-    label="Venues",
-    url="/venues",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/venues", "data-navigate-to": "venues"}
-)
-link_20 = Link(
-    name="link_20",
-    description="Link element",
-    label="Organisations",
-    url="/organisations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=5,
-    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations"}
-)
-link_21 = Link(
-    name="link_21",
-    description="Link element",
-    label="Organiser",
-    url="/organiser",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=6,
-    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser"}
-)
-component_3 = ViewContainer(
-    name="Component_3",
-    description=" component",
-    view_elements={link_15, link_16, link_17, link_18, link_19, link_20, link_21},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_3_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_3.layout = component_3_layout
-nav_3 = ViewContainer(
-    name="nav_3",
-    description="nav container",
-    view_elements={text_3, component_3},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_3",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_3_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_3.layout = nav_3_layout
-h1_3 = Text(
-    name="h1_3",
-    content="Attendees",
-    description="Text element",
-    tag_name="h1",
-    display_order=0
-)
-p_3 = Text(
-    name="p_3",
-    content="Keep contact details and organisation names together. Select a row to make changes.",
-    description="Text element",
-    tag_name="p",
-    display_order=1
-)
-a_9 = Link(
-    name="a_9",
-    description="Link element",
-    label="View registrations",
-    url="/registrations",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/registrations"}
-)
-a_10 = Link(
-    name="a_10",
-    description="Link element",
-    label="Organisation directory",
-    url="/organisations",
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/organisations"}
-)
-div_14 = ViewContainer(
-    name="div_14",
-    description="div container",
-    view_elements={a_9, a_10},
-    component_id="container_div_14",
-    tag_name="div",
-    display_order=2,
-    css_classes=["app-links"]
-)
-section_6 = ViewContainer(
-    name="section_6",
-    description="section container",
-    view_elements={h1_3, p_3, div_14},
-    component_id="container_section_6",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-head"]
-)
-table_attendee_attendees_col_0 = FieldColumn(label="Name", field=Attendee_name)
-table_attendee_attendees_col_1 = FieldColumn(label="Email", field=Attendee_email)
-table_attendee_attendees_col_2 = FieldColumn(label="Organisation name", field=Attendee_organisationName)
-table_attendee_attendees_col_3 = FieldColumn(label="Created at", field=Attendee_createdAt)
-table_attendee_attendees = Table(
-    name="table_attendee_attendees",
-    title="Attendee directory",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_attendee_attendees_col_0, table_attendee_attendees_col_1, table_attendee_attendees_col_2, table_attendee_attendees_col_3],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-attendee-attendees",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Attendee directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "fd59c887-5ecb-4290-9c08-aef9b3d59b57", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"organisationName\", \"label\": \"Organisation name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-attendee-attendees", "data-method-buttons": ""}
-)
-table_attendee_attendees_binding = None
-try:
-    table_attendee_attendees_binding = build_data_binding(domain_model, "Attendee", name="AttendeeDataBinding")
-except NameError:
-    pass
-table_attendee_attendees.data_binding = table_attendee_attendees_binding
-div_16 = ViewContainer(
-    name="div_16",
-    description="div container",
-    view_elements={table_attendee_attendees},
-    component_id="container_div_16",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-table-wrap"]
-)
-div_15 = ViewContainer(
-    name="div_15",
-    description="div container",
-    view_elements={div_16},
-    component_id="container_div_15",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-panel", "app-table"]
-)
-section_7 = ViewContainer(
-    name="section_7",
-    description="section container",
-    view_elements={div_15},
-    component_id="container_section_7",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-shell"]
-)
-main_3 = ViewContainer(
-    name="main_3",
-    description="main container",
-    view_elements={section_6, section_7},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_3",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper_3.view_elements = {nav_3, main_3}
-
-
-# Screen: wrapper_4
-wrapper_4 = Screen(name="wrapper_4", description="Registrations", view_elements=set(), route_path="/registrations", screen_size="Medium")
-wrapper_4_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_4_styling_pos = Position()
-wrapper_4_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
-wrapper_4_styling = Styling(size=wrapper_4_styling_size, position=wrapper_4_styling_pos, color=wrapper_4_styling_color)
-wrapper_4.styling = wrapper_4_styling
-wrapper_4.component_id = "page-registrations"
-text_4 = Text(
-    name="text_4",
-    content="Gatherdesk",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
-    display_order=0
-)
-link_22 = Link(
-    name="link_22",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_23 = Link(
-    name="link_23",
-    description="Link element",
-    label="Events",
-    url="/events",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/events", "data-navigate-to": "events"}
-)
-link_24 = Link(
-    name="link_24",
+i1aytc = Link(
+    name="i1aytc",
     description="Link element",
     label="Attendees",
     url="/attendees",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i1aytc",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees"}
+    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees", "id": "i1aytc"}
 )
-link_25 = Link(
-    name="link_25",
-    description="Link element",
-    label="Registrations",
-    url="/registrations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations"}
-)
-link_26 = Link(
-    name="link_26",
-    description="Link element",
-    label="Venues",
-    url="/venues",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/venues", "data-navigate-to": "venues"}
-)
-link_27 = Link(
-    name="link_27",
-    description="Link element",
-    label="Organisations",
-    url="/organisations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=5,
-    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations"}
-)
-link_28 = Link(
-    name="link_28",
-    description="Link element",
-    label="Organiser",
-    url="/organiser",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=6,
-    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser"}
-)
-component_4 = ViewContainer(
-    name="Component_4",
-    description=" component",
-    view_elements={link_22, link_23, link_24, link_25, link_26, link_27, link_28},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_4_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_4.layout = component_4_layout
-nav_4 = ViewContainer(
-    name="nav_4",
-    description="nav container",
-    view_elements={text_4, component_4},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_4",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_4_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_4.layout = nav_4_layout
-h1_4 = Text(
-    name="h1_4",
-    content="Registrations",
-    description="Text element",
-    tag_name="h1",
-    display_order=0
-)
-p_4 = Text(
-    name="p_4",
-    content="Review registration dates and check-in status. Select a row to edit its status or notes.",
-    description="Text element",
-    tag_name="p",
-    display_order=1
-)
-a_11 = Link(
-    name="a_11",
-    description="Link element",
-    label="Attendee directory",
-    url="/attendees",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/attendees"}
-)
-a_12 = Link(
-    name="a_12",
-    description="Link element",
-    label="Event directory",
-    url="/events",
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/events"}
-)
-div_17 = ViewContainer(
-    name="div_17",
-    description="div container",
-    view_elements={a_11, a_12},
-    component_id="container_div_17",
-    tag_name="div",
-    display_order=2,
-    css_classes=["app-links"]
-)
-section_8 = ViewContainer(
-    name="section_8",
-    description="section container",
-    view_elements={h1_4, p_4, div_17},
-    component_id="container_section_8",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-head"]
-)
-table_registration_registrations_col_0 = FieldColumn(label="Registration date", field=Registration_registrationDate)
-table_registration_registrations_col_1 = FieldColumn(label="Checked in", field=Registration_checkedIn)
-table_registration_registrations_col_2 = FieldColumn(label="Notes", field=Registration_notes)
-table_registration_registrations = Table(
-    name="table_registration_registrations",
-    title="Registration ledger",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_registration_registrations_col_0, table_registration_registrations_col_1, table_registration_registrations_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-registration-registrations",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Registration ledger", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3", "columns": "[{\"field\": \"registrationDate\", \"label\": \"Registration date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"checkedIn\", \"label\": \"Checked in\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"notes\", \"label\": \"Notes\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-registration-registrations", "data-method-buttons": ""}
-)
-table_registration_registrations_binding = None
-try:
-    table_registration_registrations_binding = build_data_binding(domain_model, "Registration", name="RegistrationDataBinding")
-except NameError:
-    pass
-table_registration_registrations.data_binding = table_registration_registrations_binding
-div_19 = ViewContainer(
-    name="div_19",
-    description="div container",
-    view_elements={table_registration_registrations},
-    component_id="container_div_19",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-table-wrap"]
-)
-p_5 = Text(
-    name="p_5",
-    content="The available registration fields do not include an attendee or event reference. Use the attendee and event directories separately.",
-    description="Text element",
-    tag_name="p",
-    display_order=1,
-    css_classes=["app-note"]
-)
-div_18 = ViewContainer(
-    name="div_18",
-    description="div container",
-    view_elements={div_19, p_5},
-    component_id="container_div_18",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-panel", "app-table"]
-)
-section_9 = ViewContainer(
-    name="section_9",
-    description="section container",
-    view_elements={div_18},
-    component_id="container_section_9",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-shell"]
-)
-main_4 = ViewContainer(
-    name="main_4",
-    description="main container",
-    view_elements={section_8, section_9},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_4",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper_4.view_elements = {nav_4, main_4}
-
-
-# Screen: wrapper_5
-wrapper_5 = Screen(name="wrapper_5", description="Venues", view_elements=set(), route_path="/venues", screen_size="Medium")
-wrapper_5_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_5_styling_pos = Position()
-wrapper_5_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
-wrapper_5_styling = Styling(size=wrapper_5_styling_size, position=wrapper_5_styling_pos, color=wrapper_5_styling_color)
-wrapper_5.styling = wrapper_5_styling
-wrapper_5.component_id = "page-venues"
-text_5 = Text(
-    name="text_5",
-    content="Gatherdesk",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
-    display_order=0
-)
-link_29 = Link(
-    name="link_29",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_30 = Link(
-    name="link_30",
-    description="Link element",
-    label="Events",
-    url="/events",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/events", "data-navigate-to": "events"}
-)
-link_31 = Link(
-    name="link_31",
-    description="Link element",
-    label="Attendees",
-    url="/attendees",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees"}
-)
-link_32 = Link(
-    name="link_32",
+i6msfj = Link(
+    name="i6msfj",
     description="Link element",
     label="Registrations",
     url="/registrations",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i6msfj",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations"}
+    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations", "id": "i6msfj"}
 )
-link_33 = Link(
-    name="link_33",
-    description="Link element",
-    label="Venues",
-    url="/venues",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/venues", "data-navigate-to": "venues"}
-)
-link_34 = Link(
-    name="link_34",
-    description="Link element",
-    label="Organisations",
-    url="/organisations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=5,
-    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations"}
-)
-link_35 = Link(
-    name="link_35",
-    description="Link element",
-    label="Organiser",
-    url="/organiser",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=6,
-    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser"}
-)
-component_5 = ViewContainer(
-    name="Component_5",
-    description=" component",
-    view_elements={link_29, link_30, link_31, link_32, link_33, link_34, link_35},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_5_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_5.layout = component_5_layout
-nav_5 = ViewContainer(
-    name="nav_5",
-    description="nav container",
-    view_elements={text_5, component_5},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_5",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_5_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_5.layout = nav_5_layout
-h1_5 = Text(
-    name="h1_5",
-    content="Venues",
-    description="Text element",
-    tag_name="h1",
-    display_order=0
-)
-p_6 = Text(
-    name="p_6",
-    content="Maintain location details, contact numbers and room capacity for event planning.",
-    description="Text element",
-    tag_name="p",
-    display_order=1
-)
-a_13 = Link(
-    name="a_13",
-    description="Link element",
-    label="Back to events",
-    url="/events",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/events"}
-)
-div_20 = ViewContainer(
-    name="div_20",
-    description="div container",
-    view_elements={a_13},
-    component_id="container_div_20",
-    tag_name="div",
-    display_order=2,
-    css_classes=["app-links"]
-)
-section_10 = ViewContainer(
-    name="section_10",
-    description="section container",
-    view_elements={h1_5, p_6, div_20},
-    component_id="container_section_10",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-head"]
-)
-table_venue_venues_col_0 = FieldColumn(label="Name", field=Venue_name)
-table_venue_venues_col_1 = FieldColumn(label="Address", field=Venue_address)
-table_venue_venues_col_2 = FieldColumn(label="Capacity", field=Venue_capacity)
-table_venue_venues_col_3 = FieldColumn(label="Contact phone", field=Venue_contactPhone)
-table_venue_venues_col_4 = FieldColumn(label="Notes", field=Venue_notes)
-table_venue_venues = Table(
-    name="table_venue_venues",
-    title="Venue directory",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_venue_venues_col_0, table_venue_venues_col_1, table_venue_venues_col_2, table_venue_venues_col_3, table_venue_venues_col_4],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-venue-venues",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Venue directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "29e78de8-4dd2-423e-81eb-afc78752d90e", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"address\", \"label\": \"Address\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"capacity\", \"label\": \"Capacity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"contactPhone\", \"label\": \"Contact phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"notes\", \"label\": \"Notes\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-venue-venues", "data-method-buttons": ""}
-)
-table_venue_venues_binding = None
-try:
-    table_venue_venues_binding = build_data_binding(domain_model, "Venue", name="VenueDataBinding")
-except NameError:
-    pass
-table_venue_venues.data_binding = table_venue_venues_binding
-div_22 = ViewContainer(
-    name="div_22",
-    description="div container",
-    view_elements={table_venue_venues},
-    component_id="container_div_22",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-table-wrap"]
-)
-div_21 = ViewContainer(
-    name="div_21",
-    description="div container",
-    view_elements={div_22},
-    component_id="container_div_21",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-panel", "app-table"]
-)
-section_11 = ViewContainer(
-    name="section_11",
-    description="section container",
-    view_elements={div_21},
-    component_id="container_section_11",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-shell"]
-)
-main_5 = ViewContainer(
-    name="main_5",
-    description="main container",
-    view_elements={section_10, section_11},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_5",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper_5.view_elements = {nav_5, main_5}
-
-
-# Screen: wrapper_6
-wrapper_6 = Screen(name="wrapper_6", description="Organisations", view_elements=set(), route_path="/organisations", screen_size="Medium")
-wrapper_6_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_6_styling_pos = Position()
-wrapper_6_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
-wrapper_6_styling = Styling(size=wrapper_6_styling_size, position=wrapper_6_styling_pos, color=wrapper_6_styling_color)
-wrapper_6.styling = wrapper_6_styling
-wrapper_6.component_id = "page-organisations"
-text_6 = Text(
-    name="text_6",
-    content="Gatherdesk",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
-    display_order=0
-)
-link_36 = Link(
-    name="link_36",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_37 = Link(
-    name="link_37",
-    description="Link element",
-    label="Events",
-    url="/events",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/events", "data-navigate-to": "events"}
-)
-link_38 = Link(
-    name="link_38",
-    description="Link element",
-    label="Attendees",
-    url="/attendees",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees"}
-)
-link_39 = Link(
-    name="link_39",
-    description="Link element",
-    label="Registrations",
-    url="/registrations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations"}
-)
-link_40 = Link(
-    name="link_40",
+izi4kl = Link(
+    name="izi4kl",
     description="Link element",
     label="Venues",
     url="/venues",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="izi4kl",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/venues", "data-navigate-to": "venues"}
+    custom_attributes={"href": "/venues", "data-navigate-to": "venues", "id": "izi4kl"}
 )
-link_41 = Link(
-    name="link_41",
-    description="Link element",
-    label="Organisations",
-    url="/organisations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=5,
-    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations"}
-)
-link_42 = Link(
-    name="link_42",
-    description="Link element",
-    label="Organiser",
-    url="/organiser",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=6,
-    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser"}
-)
-component_6 = ViewContainer(
-    name="Component_6",
-    description=" component",
-    view_elements={link_36, link_37, link_38, link_39, link_40, link_41, link_42},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_6_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_6.layout = component_6_layout
-nav_6 = ViewContainer(
-    name="nav_6",
-    description="nav container",
-    view_elements={text_6, component_6},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_6",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_6_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_6.layout = nav_6_layout
-h1_6 = Text(
-    name="h1_6",
-    content="Organisations",
-    description="Text element",
-    tag_name="h1",
-    display_order=0
-)
-p_7 = Text(
-    name="p_7",
-    content="Keep organisation contact information close to the attendee directory.",
-    description="Text element",
-    tag_name="p",
-    display_order=1
-)
-a_14 = Link(
-    name="a_14",
-    description="Link element",
-    label="View attendees",
-    url="/attendees",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/attendees"}
-)
-div_23 = ViewContainer(
-    name="div_23",
-    description="div container",
-    view_elements={a_14},
-    component_id="container_div_23",
-    tag_name="div",
-    display_order=2,
-    css_classes=["app-links"]
-)
-section_12 = ViewContainer(
-    name="section_12",
-    description="section container",
-    view_elements={h1_6, p_7, div_23},
-    component_id="container_section_12",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-head"]
-)
-table_organisation_organisations_col_0 = FieldColumn(label="Name", field=Organisation_name)
-table_organisation_organisations_col_1 = FieldColumn(label="Address", field=Organisation_address)
-table_organisation_organisations_col_2 = FieldColumn(label="Contact email", field=Organisation_contactEmail)
-table_organisation_organisations = Table(
-    name="table_organisation_organisations",
-    title="Organisation directory",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_organisation_organisations_col_0, table_organisation_organisations_col_1, table_organisation_organisations_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-organisation-organisations",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Organisation directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "1e05e0e7-fa3c-4700-a246-6d9f7265bd38", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"address\", \"label\": \"Address\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"contactEmail\", \"label\": \"Contact email\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-organisation-organisations", "data-method-buttons": ""}
-)
-table_organisation_organisations_binding = None
-try:
-    table_organisation_organisations_binding = build_data_binding(domain_model, "Organisation", name="OrganisationDataBinding")
-except NameError:
-    pass
-table_organisation_organisations.data_binding = table_organisation_organisations_binding
-div_25 = ViewContainer(
-    name="div_25",
-    description="div container",
-    view_elements={table_organisation_organisations},
-    component_id="container_div_25",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-table-wrap"]
-)
-div_24 = ViewContainer(
-    name="div_24",
-    description="div container",
-    view_elements={div_25},
-    component_id="container_div_24",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-panel", "app-table"]
-)
-section_13 = ViewContainer(
-    name="section_13",
-    description="section container",
-    view_elements={div_24},
-    component_id="container_section_13",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-shell"]
-)
-main_6 = ViewContainer(
-    name="main_6",
-    description="main container",
-    view_elements={section_12, section_13},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_6",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper_6.view_elements = {nav_6, main_6}
-
-
-# Screen: wrapper_7
-wrapper_7 = Screen(name="wrapper_7", description="Organiser", view_elements=set(), route_path="/organiser", screen_size="Medium")
-wrapper_7_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_7_styling_pos = Position()
-wrapper_7_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
-wrapper_7_styling = Styling(size=wrapper_7_styling_size, position=wrapper_7_styling_pos, color=wrapper_7_styling_color)
-wrapper_7.styling = wrapper_7_styling
-wrapper_7.component_id = "page-organiser"
-text_7 = Text(
-    name="text_7",
-    content="Gatherdesk",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
-    display_order=0
-)
-link_43 = Link(
-    name="link_43",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_44 = Link(
-    name="link_44",
-    description="Link element",
-    label="Events",
-    url="/events",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/events", "data-navigate-to": "events"}
-)
-link_45 = Link(
-    name="link_45",
-    description="Link element",
-    label="Attendees",
-    url="/attendees",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees"}
-)
-link_46 = Link(
-    name="link_46",
-    description="Link element",
-    label="Registrations",
-    url="/registrations",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations"}
-)
-link_47 = Link(
-    name="link_47",
-    description="Link element",
-    label="Venues",
-    url="/venues",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/venues", "data-navigate-to": "venues"}
-)
-link_48 = Link(
-    name="link_48",
+idx6rf = Link(
+    name="idx6rf",
     description="Link element",
     label="Organisations",
     url="/organisations",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="idx6rf",
     tag_name="a",
     display_order=5,
-    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations"}
+    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations", "id": "idx6rf"}
 )
-link_49 = Link(
-    name="link_49",
+iwzm0f = Link(
+    name="iwzm0f",
     description="Link element",
     label="Organiser",
     url="/organiser",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
+    component_id="iwzm0f",
     tag_name="a",
     display_order=6,
-    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser"}
+    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser", "id": "iwzm0f"}
 )
-component_7 = ViewContainer(
-    name="Component_7",
+iutc3r = ViewContainer(
+    name="iutc3r",
     description=" component",
-    view_elements={link_43, link_44, link_45, link_46, link_47, link_48, link_49},
+    view_elements={i3lcya, i2h02y, i1aytc, i6msfj, izi4kl, idx6rf, iwzm0f},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    component_id="iutc3r",
+    display_order=1,
+    custom_attributes={"id": "iutc3r"}
 )
-component_7_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_7.layout = component_7_layout
-nav_7 = ViewContainer(
-    name="nav_7",
+iutc3r_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+iutc3r.layout = iutc3r_layout
+ifg32z = ViewContainer(
+    name="ifg32z",
     description="nav container",
-    view_elements={text_7, component_7},
+    view_elements={irvtvh, iutc3r},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_7",
+    component_id="ifg32z",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "ifg32z"}
 )
-nav_7_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_7.layout = nav_7_layout
+ifg32z_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+ifg32z.layout = ifg32z_layout
 h1_7 = Text(
     name="h1_7",
     content="Organiser directory",
@@ -1807,19 +732,17 @@ a_16 = Link(
     display_order=1,
     custom_attributes={"href": "/events"}
 )
-div_26 = ViewContainer(
-    name="div_26",
-    description="div container",
+component_26 = ViewContainer(
+    name="Component_26",
+    description=" component",
     view_elements={a_15, a_16},
-    component_id="container_div_26",
-    tag_name="div",
     display_order=2,
     css_classes=["app-links"]
 )
 section_14 = ViewContainer(
     name="section_14",
     description="section container",
-    view_elements={h1_7, p_8, div_26},
+    view_elements={h1_7, p_8, component_26},
     component_id="container_section_14",
     tag_name="section",
     display_order=0,
@@ -1840,17 +763,17 @@ table_organiser_organiser_col_3 = FieldColumn(label="Created at", field=Organise
 table_organiser_organiser = Table(
     name="table_organiser_organiser",
     title="Organiser directory",
+    primary_color="#2c3e50",
     show_header=True,
     striped_rows=False,
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
     columns=[table_organiser_organiser_col_0, table_organiser_organiser_col_1, table_organiser_organiser_col_2, table_organiser_organiser_col_3],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
     component_id="table-organiser-organiser",
     display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Organiser directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "c3e6f460-306c-4d72-8784-2685bed89cdd", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"phone\", \"label\": \"Phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-organiser-organiser", "data-method-buttons": ""}
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Organiser directory", "data-source": "c3e6f460-306c-4d72-8784-2685bed89cdd", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"phone\", \"label\": \"Phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-organiser-organiser", "data-method-buttons": ""}
 )
 table_organiser_organiser_binding = None
 try:
@@ -1858,48 +781,1175 @@ try:
 except NameError:
     pass
 table_organiser_organiser.data_binding = table_organiser_organiser_binding
-div_28 = ViewContainer(
-    name="div_28",
-    description="div container",
+component_28 = ViewContainer(
+    name="Component_28",
+    description=" component",
     view_elements={table_organiser_organiser},
-    component_id="container_div_28",
-    tag_name="div",
     display_order=0,
     css_classes=["ds-table-wrap"]
 )
-div_27 = ViewContainer(
-    name="div_27",
-    description="div container",
-    view_elements={div_28},
-    component_id="container_div_27",
-    tag_name="div",
+component_27 = ViewContainer(
+    name="Component_27",
+    description=" component",
+    view_elements={component_28},
     display_order=1,
     css_classes=["app-panel", "app-table"]
 )
 section_15 = ViewContainer(
     name="section_15",
     description="section container",
-    view_elements={h2_5, div_27},
+    view_elements={h2_5, component_27},
     component_id="container_section_15",
     tag_name="section",
     display_order=1,
     css_classes=["app-shell"]
 )
-main_7 = ViewContainer(
-    name="main_7",
+i2u8p1 = ViewContainer(
+    name="i2u8p1",
     description="main container",
     view_elements={section_14, section_15},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_7",
+    component_id="i2u8p1",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "i2u8p1"}
 )
-wrapper_7.view_elements = {nav_7, main_7}
+ikpqxm.view_elements = {ifg32z, i2u8p1}
+
+
+# Screen: ild0wh
+ild0wh = Screen(name="ild0wh", description="Registrations", view_elements=set(), route_path="/registrations", screen_size="Medium")
+ild0wh_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+ild0wh_styling_pos = Position()
+ild0wh_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
+ild0wh_styling = Styling(size=ild0wh_styling_size, position=ild0wh_styling_pos, color=ild0wh_styling_color)
+ild0wh.styling = ild0wh_styling
+ild0wh.component_id = "page-registrations"
+ivnmga = Text(
+    name="ivnmga",
+    content="Gatherdesk",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
+    component_id="ivnmga",
+    display_order=0,
+    custom_attributes={"id": "ivnmga"}
+)
+iuzpm2 = Link(
+    name="iuzpm2",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="iuzpm2",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "iuzpm2"}
+)
+ivym3v = Link(
+    name="ivym3v",
+    description="Link element",
+    label="Events",
+    url="/events",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ivym3v",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/events", "data-navigate-to": "events", "id": "ivym3v"}
+)
+ipjdbl = Link(
+    name="ipjdbl",
+    description="Link element",
+    label="Attendees",
+    url="/attendees",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ipjdbl",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees", "id": "ipjdbl"}
+)
+isk7lj = Link(
+    name="isk7lj",
+    description="Link element",
+    label="Registrations",
+    url="/registrations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
+    component_id="isk7lj",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations", "id": "isk7lj"}
+)
+ip34nk = Link(
+    name="ip34nk",
+    description="Link element",
+    label="Venues",
+    url="/venues",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ip34nk",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/venues", "data-navigate-to": "venues", "id": "ip34nk"}
+)
+iq5a8s = Link(
+    name="iq5a8s",
+    description="Link element",
+    label="Organisations",
+    url="/organisations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="iq5a8s",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations", "id": "iq5a8s"}
+)
+ilfytk = Link(
+    name="ilfytk",
+    description="Link element",
+    label="Organiser",
+    url="/organiser",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ilfytk",
+    tag_name="a",
+    display_order=6,
+    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser", "id": "ilfytk"}
+)
+iq8pan = ViewContainer(
+    name="iq8pan",
+    description=" component",
+    view_elements={iuzpm2, ivym3v, ipjdbl, isk7lj, ip34nk, iq5a8s, ilfytk},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="iq8pan",
+    display_order=1,
+    custom_attributes={"id": "iq8pan"}
+)
+iq8pan_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+iq8pan.layout = iq8pan_layout
+i7mteh = ViewContainer(
+    name="i7mteh",
+    description="nav container",
+    view_elements={ivnmga, iq8pan},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="i7mteh",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "i7mteh"}
+)
+i7mteh_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+i7mteh.layout = i7mteh_layout
+h1_4 = Text(
+    name="h1_4",
+    content="Registrations",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p_4 = Text(
+    name="p_4",
+    content="Review registration dates and check-in status. Select a row to edit its status or notes.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+a_11 = Link(
+    name="a_11",
+    description="Link element",
+    label="Attendee directory",
+    url="/attendees",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/attendees"}
+)
+a_12 = Link(
+    name="a_12",
+    description="Link element",
+    label="Event directory",
+    url="/events",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/events"}
+)
+component_17 = ViewContainer(
+    name="Component_17",
+    description=" component",
+    view_elements={a_11, a_12},
+    display_order=2,
+    css_classes=["app-links"]
+)
+section_8 = ViewContainer(
+    name="section_8",
+    description="section container",
+    view_elements={h1_4, p_4, component_17},
+    component_id="container_section_8",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-head"]
+)
+table_registration_registrations_col_0 = FieldColumn(label="Registration date", field=Registration_registrationDate)
+table_registration_registrations_col_1 = FieldColumn(label="Checked in", field=Registration_checkedIn)
+table_registration_registrations_col_2 = FieldColumn(label="Notes", field=Registration_notes)
+table_registration_registrations = Table(
+    name="table_registration_registrations",
+    title="Registration ledger",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_registration_registrations_col_0, table_registration_registrations_col_1, table_registration_registrations_col_2],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-registration-registrations",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Registration ledger", "data-source": "e31f44d5-2dde-438d-9121-8e0415a0dfb3", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"registrationDate\", \"label\": \"Registration date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"checkedIn\", \"label\": \"Checked in\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"notes\", \"label\": \"Notes\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-registration-registrations", "data-method-buttons": ""}
+)
+table_registration_registrations_binding = None
+try:
+    table_registration_registrations_binding = build_data_binding(domain_model, "Registration", name="RegistrationDataBinding")
+except NameError:
+    pass
+table_registration_registrations.data_binding = table_registration_registrations_binding
+component_19 = ViewContainer(
+    name="Component_19",
+    description=" component",
+    view_elements={table_registration_registrations},
+    display_order=0,
+    css_classes=["ds-table-wrap"]
+)
+p_5 = Text(
+    name="p_5",
+    content="The registration ledger includes ticket type alongside registration date, check-in status and notes. The available registration fields do not include an attendee or event reference. Use the attendee and event directories separately.",
+    description="Text element",
+    tag_name="p",
+    display_order=1,
+    css_classes=["app-note"]
+)
+component_18 = ViewContainer(
+    name="Component_18",
+    description=" component",
+    view_elements={component_19, p_5},
+    display_order=0,
+    css_classes=["app-panel", "app-table"]
+)
+section_9 = ViewContainer(
+    name="section_9",
+    description="section container",
+    view_elements={component_18},
+    component_id="container_section_9",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-shell"]
+)
+irw3tk = ViewContainer(
+    name="irw3tk",
+    description="main container",
+    view_elements={section_8, section_9},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="irw3tk",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "irw3tk"}
+)
+ild0wh.view_elements = {i7mteh, irw3tk}
+
+
+# Screen: iphca6
+iphca6 = Screen(name="iphca6", description="Attendees", view_elements=set(), route_path="/attendees", screen_size="Medium")
+iphca6_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+iphca6_styling_pos = Position()
+iphca6_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
+iphca6_styling = Styling(size=iphca6_styling_size, position=iphca6_styling_pos, color=iphca6_styling_color)
+iphca6.styling = iphca6_styling
+iphca6.component_id = "page-attendees"
+irn8qh = Text(
+    name="irn8qh",
+    content="Gatherdesk",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
+    component_id="irn8qh",
+    display_order=0,
+    custom_attributes={"id": "irn8qh"}
+)
+i6vovw = Link(
+    name="i6vovw",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i6vovw",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i6vovw"}
+)
+il1u5l = Link(
+    name="il1u5l",
+    description="Link element",
+    label="Events",
+    url="/events",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="il1u5l",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/events", "data-navigate-to": "events", "id": "il1u5l"}
+)
+i1ywdl = Link(
+    name="i1ywdl",
+    description="Link element",
+    label="Attendees",
+    url="/attendees",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
+    component_id="i1ywdl",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees", "id": "i1ywdl"}
+)
+idss3b = Link(
+    name="idss3b",
+    description="Link element",
+    label="Registrations",
+    url="/registrations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="idss3b",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations", "id": "idss3b"}
+)
+iwno32 = Link(
+    name="iwno32",
+    description="Link element",
+    label="Venues",
+    url="/venues",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="iwno32",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/venues", "data-navigate-to": "venues", "id": "iwno32"}
+)
+iz9mgf = Link(
+    name="iz9mgf",
+    description="Link element",
+    label="Organisations",
+    url="/organisations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="iz9mgf",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations", "id": "iz9mgf"}
+)
+ifkd0z = Link(
+    name="ifkd0z",
+    description="Link element",
+    label="Organiser",
+    url="/organiser",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ifkd0z",
+    tag_name="a",
+    display_order=6,
+    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser", "id": "ifkd0z"}
+)
+i9lsh7 = ViewContainer(
+    name="i9lsh7",
+    description=" component",
+    view_elements={i6vovw, il1u5l, i1ywdl, idss3b, iwno32, iz9mgf, ifkd0z},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="i9lsh7",
+    display_order=1,
+    custom_attributes={"id": "i9lsh7"}
+)
+i9lsh7_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+i9lsh7.layout = i9lsh7_layout
+i8874k = ViewContainer(
+    name="i8874k",
+    description="nav container",
+    view_elements={irn8qh, i9lsh7},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="i8874k",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "i8874k"}
+)
+i8874k_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+i8874k.layout = i8874k_layout
+h1_3 = Text(
+    name="h1_3",
+    content="Attendees",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p_3 = Text(
+    name="p_3",
+    content="Keep contact details and organisation names together. Select a row to make changes.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+a_9 = Link(
+    name="a_9",
+    description="Link element",
+    label="View registrations",
+    url="/registrations",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/registrations"}
+)
+a_10 = Link(
+    name="a_10",
+    description="Link element",
+    label="Organisation directory",
+    url="/organisations",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/organisations"}
+)
+component_14 = ViewContainer(
+    name="Component_14",
+    description=" component",
+    view_elements={a_9, a_10},
+    display_order=2,
+    css_classes=["app-links"]
+)
+section_6 = ViewContainer(
+    name="section_6",
+    description="section container",
+    view_elements={h1_3, p_3, component_14},
+    component_id="container_section_6",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-head"]
+)
+table_attendee_attendees_col_0 = FieldColumn(label="Name", field=Attendee_name)
+table_attendee_attendees_col_1 = FieldColumn(label="Email", field=Attendee_email)
+table_attendee_attendees_col_2 = FieldColumn(label="Organisation name", field=Attendee_organisationName)
+table_attendee_attendees_col_3 = FieldColumn(label="Created at", field=Attendee_createdAt)
+table_attendee_attendees = Table(
+    name="table_attendee_attendees",
+    title="Attendee directory",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_attendee_attendees_col_0, table_attendee_attendees_col_1, table_attendee_attendees_col_2, table_attendee_attendees_col_3],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-attendee-attendees",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Attendee directory", "data-source": "fd59c887-5ecb-4290-9c08-aef9b3d59b57", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"organisationName\", \"label\": \"Organisation name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-attendee-attendees", "data-method-buttons": ""}
+)
+table_attendee_attendees_binding = None
+try:
+    table_attendee_attendees_binding = build_data_binding(domain_model, "Attendee", name="AttendeeDataBinding")
+except NameError:
+    pass
+table_attendee_attendees.data_binding = table_attendee_attendees_binding
+component_16 = ViewContainer(
+    name="Component_16",
+    description=" component",
+    view_elements={table_attendee_attendees},
+    display_order=0,
+    css_classes=["ds-table-wrap"]
+)
+component_15 = ViewContainer(
+    name="Component_15",
+    description=" component",
+    view_elements={component_16},
+    display_order=0,
+    css_classes=["app-panel", "app-table"]
+)
+section_7 = ViewContainer(
+    name="section_7",
+    description="section container",
+    view_elements={component_15},
+    component_id="container_section_7",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-shell"]
+)
+iy95vz = ViewContainer(
+    name="iy95vz",
+    description="main container",
+    view_elements={section_6, section_7},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="iy95vz",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "iy95vz"}
+)
+iphca6.view_elements = {i8874k, iy95vz}
+
+
+# Screen: isjh3
+isjh3 = Screen(name="isjh3", description="Events", view_elements=set(), route_path="/events", screen_size="Medium")
+isjh3_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+isjh3_styling_pos = Position()
+isjh3_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
+isjh3_styling = Styling(size=isjh3_styling_size, position=isjh3_styling_pos, color=isjh3_styling_color)
+isjh3.styling = isjh3_styling
+isjh3.component_id = "page-events"
+i61ll = Text(
+    name="i61ll",
+    content="Gatherdesk",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
+    component_id="i61ll",
+    display_order=0,
+    custom_attributes={"id": "i61ll"}
+)
+i5i4q = Link(
+    name="i5i4q",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i5i4q",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i5i4q"}
+)
+ia60n = Link(
+    name="ia60n",
+    description="Link element",
+    label="Events",
+    url="/events",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
+    component_id="ia60n",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/events", "data-navigate-to": "events", "id": "ia60n"}
+)
+i4ppg = Link(
+    name="i4ppg",
+    description="Link element",
+    label="Attendees",
+    url="/attendees",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i4ppg",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees", "id": "i4ppg"}
+)
+ijsdq = Link(
+    name="ijsdq",
+    description="Link element",
+    label="Registrations",
+    url="/registrations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ijsdq",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations", "id": "ijsdq"}
+)
+iaqxz = Link(
+    name="iaqxz",
+    description="Link element",
+    label="Venues",
+    url="/venues",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="iaqxz",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/venues", "data-navigate-to": "venues", "id": "iaqxz"}
+)
+ipiwf = Link(
+    name="ipiwf",
+    description="Link element",
+    label="Organisations",
+    url="/organisations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ipiwf",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations", "id": "ipiwf"}
+)
+ifbgi = Link(
+    name="ifbgi",
+    description="Link element",
+    label="Organiser",
+    url="/organiser",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ifbgi",
+    tag_name="a",
+    display_order=6,
+    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser", "id": "ifbgi"}
+)
+ikb9i = ViewContainer(
+    name="ikb9i",
+    description=" component",
+    view_elements={i5i4q, ia60n, i4ppg, ijsdq, iaqxz, ipiwf, ifbgi},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="ikb9i",
+    display_order=1,
+    custom_attributes={"id": "ikb9i"}
+)
+ikb9i_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+ikb9i.layout = ikb9i_layout
+ioocf = ViewContainer(
+    name="ioocf",
+    description="nav container",
+    view_elements={i61ll, ikb9i},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="ioocf",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "ioocf"}
+)
+ioocf_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+ioocf.layout = ioocf_layout
+h1_2 = Text(
+    name="h1_2",
+    content="Events",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p_2 = Text(
+    name="p_2",
+    content="Manage schedules, capacity and venue instructions. Select a row in the table to edit or delete it.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+a_7 = Link(
+    name="a_7",
+    description="Link element",
+    label="Registration records",
+    url="/registrations",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/registrations"}
+)
+a_8 = Link(
+    name="a_8",
+    description="Link element",
+    label="Venue directory",
+    url="/venues",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/venues"}
+)
+component_11 = ViewContainer(
+    name="Component_11",
+    description=" component",
+    view_elements={a_7, a_8},
+    display_order=2,
+    css_classes=["app-links"]
+)
+section_4 = ViewContainer(
+    name="section_4",
+    description="section container",
+    view_elements={h1_2, p_2, component_11},
+    component_id="container_section_4",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-head"]
+)
+table_event_events_col_0 = FieldColumn(label="Title", field=Event_title)
+table_event_events_col_1 = FieldColumn(label="Date", field=Event_date)
+table_event_events_col_2 = FieldColumn(label="Capacity", field=Event_capacity)
+table_event_events_col_3 = FieldColumn(label="Venue note", field=Event_venueNote)
+table_event_events_col_4 = FieldColumn(label="Created at", field=Event_createdAt)
+table_event_events = Table(
+    name="table_event_events",
+    title="Event directory",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_event_events_col_0, table_event_events_col_1, table_event_events_col_2, table_event_events_col_3, table_event_events_col_4],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-event-events",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Event directory", "data-source": "835d346e-95c9-4667-9642-5d16ab9234ef", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"title\", \"label\": \"Title\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"capacity\", \"label\": \"Capacity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"venueNote\", \"label\": \"Venue note\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"createdAt\", \"label\": \"Created at\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-event-events", "data-method-buttons": ""}
+)
+table_event_events_binding = None
+try:
+    table_event_events_binding = build_data_binding(domain_model, "Event", name="EventDataBinding")
+except NameError:
+    pass
+table_event_events.data_binding = table_event_events_binding
+component_13 = ViewContainer(
+    name="Component_13",
+    description=" component",
+    view_elements={table_event_events},
+    display_order=0,
+    css_classes=["ds-table-wrap"]
+)
+component_12 = ViewContainer(
+    name="Component_12",
+    description=" component",
+    view_elements={component_13},
+    display_order=0,
+    css_classes=["app-panel", "app-table"]
+)
+section_5 = ViewContainer(
+    name="section_5",
+    description="section container",
+    view_elements={component_12},
+    component_id="container_section_5",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-shell"]
+)
+io26d = ViewContainer(
+    name="io26d",
+    description="main container",
+    view_elements={section_4, section_5},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="io26d",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "io26d"}
+)
+isjh3.view_elements = {ioocf, io26d}
+
+
+# Screen: iukto9
+iukto9 = Screen(name="iukto9", description="Venues", view_elements=set(), route_path="/venues", screen_size="Medium")
+iukto9_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+iukto9_styling_pos = Position()
+iukto9_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
+iukto9_styling = Styling(size=iukto9_styling_size, position=iukto9_styling_pos, color=iukto9_styling_color)
+iukto9.styling = iukto9_styling
+iukto9.component_id = "page-venues"
+img3al = Text(
+    name="img3al",
+    content="Gatherdesk",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
+    component_id="img3al",
+    display_order=0,
+    custom_attributes={"id": "img3al"}
+)
+izl3ef = Link(
+    name="izl3ef",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="izl3ef",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "izl3ef"}
+)
+ixherg = Link(
+    name="ixherg",
+    description="Link element",
+    label="Events",
+    url="/events",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ixherg",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/events", "data-navigate-to": "events", "id": "ixherg"}
+)
+i8ymx8 = Link(
+    name="i8ymx8",
+    description="Link element",
+    label="Attendees",
+    url="/attendees",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i8ymx8",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees", "id": "i8ymx8"}
+)
+idfhiv = Link(
+    name="idfhiv",
+    description="Link element",
+    label="Registrations",
+    url="/registrations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="idfhiv",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations", "id": "idfhiv"}
+)
+iwwtly = Link(
+    name="iwwtly",
+    description="Link element",
+    label="Venues",
+    url="/venues",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
+    component_id="iwwtly",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/venues", "data-navigate-to": "venues", "id": "iwwtly"}
+)
+in9q0g = Link(
+    name="in9q0g",
+    description="Link element",
+    label="Organisations",
+    url="/organisations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="in9q0g",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations", "id": "in9q0g"}
+)
+i3fqpq = Link(
+    name="i3fqpq",
+    description="Link element",
+    label="Organiser",
+    url="/organiser",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="i3fqpq",
+    tag_name="a",
+    display_order=6,
+    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser", "id": "i3fqpq"}
+)
+ikgn7h = ViewContainer(
+    name="ikgn7h",
+    description=" component",
+    view_elements={izl3ef, ixherg, i8ymx8, idfhiv, iwwtly, in9q0g, i3fqpq},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="ikgn7h",
+    display_order=1,
+    custom_attributes={"id": "ikgn7h"}
+)
+ikgn7h_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+ikgn7h.layout = ikgn7h_layout
+iv8fry = ViewContainer(
+    name="iv8fry",
+    description="nav container",
+    view_elements={img3al, ikgn7h},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="iv8fry",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "iv8fry"}
+)
+iv8fry_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+iv8fry.layout = iv8fry_layout
+h1_5 = Text(
+    name="h1_5",
+    content="Venues",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p_6 = Text(
+    name="p_6",
+    content="Maintain location details, contact numbers and room capacity for event planning.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+a_13 = Link(
+    name="a_13",
+    description="Link element",
+    label="Back to events",
+    url="/events",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/events"}
+)
+component_20 = ViewContainer(
+    name="Component_20",
+    description=" component",
+    view_elements={a_13},
+    display_order=2,
+    css_classes=["app-links"]
+)
+section_10 = ViewContainer(
+    name="section_10",
+    description="section container",
+    view_elements={h1_5, p_6, component_20},
+    component_id="container_section_10",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-head"]
+)
+table_venue_venues_col_0 = FieldColumn(label="Name", field=Venue_name)
+table_venue_venues_col_1 = FieldColumn(label="Address", field=Venue_address)
+table_venue_venues_col_2 = FieldColumn(label="Capacity", field=Venue_capacity)
+table_venue_venues_col_3 = FieldColumn(label="Contact phone", field=Venue_contactPhone)
+table_venue_venues_col_4 = FieldColumn(label="Notes", field=Venue_notes)
+table_venue_venues = Table(
+    name="table_venue_venues",
+    title="Venue directory",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_venue_venues_col_0, table_venue_venues_col_1, table_venue_venues_col_2, table_venue_venues_col_3, table_venue_venues_col_4],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-venue-venues",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Venue directory", "data-source": "29e78de8-4dd2-423e-81eb-afc78752d90e", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"address\", \"label\": \"Address\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"capacity\", \"label\": \"Capacity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"contactPhone\", \"label\": \"Contact phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"notes\", \"label\": \"Notes\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-venue-venues", "data-method-buttons": ""}
+)
+table_venue_venues_binding = None
+try:
+    table_venue_venues_binding = build_data_binding(domain_model, "Venue", name="VenueDataBinding")
+except NameError:
+    pass
+table_venue_venues.data_binding = table_venue_venues_binding
+component_22 = ViewContainer(
+    name="Component_22",
+    description=" component",
+    view_elements={table_venue_venues},
+    display_order=0,
+    css_classes=["ds-table-wrap"]
+)
+component_21 = ViewContainer(
+    name="Component_21",
+    description=" component",
+    view_elements={component_22},
+    display_order=0,
+    css_classes=["app-panel", "app-table"]
+)
+section_11 = ViewContainer(
+    name="section_11",
+    description="section container",
+    view_elements={component_21},
+    component_id="container_section_11",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-shell"]
+)
+i3d36w = ViewContainer(
+    name="i3d36w",
+    description="main container",
+    view_elements={section_10, section_11},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="i3d36w",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "i3d36w"}
+)
+iukto9.view_elements = {iv8fry, i3d36w}
+
+
+# Screen: iwvefo
+iwvefo = Screen(name="iwvefo", description="Organisations", view_elements=set(), route_path="/organisations", screen_size="Medium")
+iwvefo_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+iwvefo_styling_pos = Position()
+iwvefo_styling_color = Color(background_color="#f8fafc", text_color="#0f172a", color_palette="default")
+iwvefo_styling = Styling(size=iwvefo_styling_size, position=iwvefo_styling_pos, color=iwvefo_styling_color)
+iwvefo.styling = iwvefo_styling
+iwvefo.component_id = "page-organisations"
+i5n8yb = Text(
+    name="i5n8yb",
+    content="Gatherdesk",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#0f172a", color_palette="default")),
+    component_id="i5n8yb",
+    display_order=0,
+    custom_attributes={"id": "i5n8yb"}
+)
+ihna6o = Link(
+    name="ihna6o",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ihna6o",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "ihna6o"}
+)
+ikithk = Link(
+    name="ikithk",
+    description="Link element",
+    label="Events",
+    url="/events",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ikithk",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/events", "data-navigate-to": "events", "id": "ikithk"}
+)
+iss8bw = Link(
+    name="iss8bw",
+    description="Link element",
+    label="Attendees",
+    url="/attendees",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="iss8bw",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/attendees", "data-navigate-to": "attendees", "id": "iss8bw"}
+)
+ihpxaf = Link(
+    name="ihpxaf",
+    description="Link element",
+    label="Registrations",
+    url="/registrations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ihpxaf",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/registrations", "data-navigate-to": "registrations", "id": "ihpxaf"}
+)
+ieyay6 = Link(
+    name="ieyay6",
+    description="Link element",
+    label="Venues",
+    url="/venues",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="ieyay6",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/venues", "data-navigate-to": "venues", "id": "ieyay6"}
+)
+ixsvdo = Link(
+    name="ixsvdo",
+    description="Link element",
+    label="Organisations",
+    url="/organisations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(37, 99, 235, 0.1)", text_color="#2563eb", color_palette="default", border_radius="8px")),
+    component_id="ixsvdo",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/organisations", "data-navigate-to": "organisations", "id": "ixsvdo"}
+)
+isvi23 = Link(
+    name="isvi23",
+    description="Link element",
+    label="Organiser",
+    url="/organiser",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#64748b", color_palette="default", border_radius="8px")),
+    component_id="isvi23",
+    tag_name="a",
+    display_order=6,
+    custom_attributes={"href": "/organiser", "data-navigate-to": "organiser", "id": "isvi23"}
+)
+i26k3y = ViewContainer(
+    name="i26k3y",
+    description=" component",
+    view_elements={ihna6o, ikithk, iss8bw, ihpxaf, ieyay6, ixsvdo, isvi23},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="i26k3y",
+    display_order=1,
+    custom_attributes={"id": "i26k3y"}
+)
+i26k3y_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+i26k3y.layout = i26k3y_layout
+i6v6v8 = ViewContainer(
+    name="i6v6v8",
+    description="nav container",
+    view_elements={i5n8yb, i26k3y},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #e2e8f0", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="i6v6v8",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "i6v6v8"}
+)
+i6v6v8_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+i6v6v8.layout = i6v6v8_layout
+h1_6 = Text(
+    name="h1_6",
+    content="Organisations",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p_7 = Text(
+    name="p_7",
+    content="Keep organisation contact information close to the attendee directory.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+a_14 = Link(
+    name="a_14",
+    description="Link element",
+    label="View attendees",
+    url="/attendees",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/attendees"}
+)
+component_23 = ViewContainer(
+    name="Component_23",
+    description=" component",
+    view_elements={a_14},
+    display_order=2,
+    css_classes=["app-links"]
+)
+section_12 = ViewContainer(
+    name="section_12",
+    description="section container",
+    view_elements={h1_6, p_7, component_23},
+    component_id="container_section_12",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-head"]
+)
+table_organisation_organisations_col_0 = FieldColumn(label="Name", field=Organisation_name)
+table_organisation_organisations_col_1 = FieldColumn(label="Address", field=Organisation_address)
+table_organisation_organisations_col_2 = FieldColumn(label="Contact email", field=Organisation_contactEmail)
+table_organisation_organisations = Table(
+    name="table_organisation_organisations",
+    title="Organisation directory",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_organisation_organisations_col_0, table_organisation_organisations_col_1, table_organisation_organisations_col_2],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-organisation-organisations",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Organisation directory", "data-source": "1e05e0e7-fa3c-4700-a246-6d9f7265bd38", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"address\", \"label\": \"Address\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"contactEmail\", \"label\": \"Contact email\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-organisation-organisations", "data-method-buttons": ""}
+)
+table_organisation_organisations_binding = None
+try:
+    table_organisation_organisations_binding = build_data_binding(domain_model, "Organisation", name="OrganisationDataBinding")
+except NameError:
+    pass
+table_organisation_organisations.data_binding = table_organisation_organisations_binding
+component_25 = ViewContainer(
+    name="Component_25",
+    description=" component",
+    view_elements={table_organisation_organisations},
+    display_order=0,
+    css_classes=["ds-table-wrap"]
+)
+component_24 = ViewContainer(
+    name="Component_24",
+    description=" component",
+    view_elements={component_25},
+    display_order=0,
+    css_classes=["app-panel", "app-table"]
+)
+section_13 = ViewContainer(
+    name="section_13",
+    description="section container",
+    view_elements={component_24},
+    component_id="container_section_13",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-shell"]
+)
+ickqrt = ViewContainer(
+    name="ickqrt",
+    description="main container",
+    view_elements={section_12, section_13},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="ickqrt",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "ickqrt"}
+)
+iwvefo.view_elements = {i6v6v8, ickqrt}
 
 gui_module = Module(
     name="GUI_Module",
-    screens={wrapper, wrapper_2, wrapper_3, wrapper_4, wrapper_5, wrapper_6, wrapper_7}
+    screens={ihnov, ikpqxm, ild0wh, iphca6, isjh3, iukto9, iwvefo}
 )
 
 # GUI Model
