@@ -4932,25 +4932,64 @@
           "role": "assistant",
           "content": "Spec-Driven Agent finished updating your application. 1 check could not be confirmed.",
           "at": "2026-12-08T19:14:44.741Z"
+        },
+        {
+          "role": "user",
+          "content": "Change the app behaviour: refuse a registration when the event is already full (capacity reached). Add a check-in action that marks a registration as checked in, refused for an event that is not today.",
+          "at": "2026-12-08T19:21:07.414Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll update your existing app to make that change. It uses the free model by default \u2014 [set up your own API key](wme:add-key) for higher quality.\n\nDo you want to continue?",
+          "at": "2026-12-08T19:21:12.812Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 6461,
+            "outputTokens": 378,
+            "cachedTokens": 5483,
+            "costUsd": 0.000342
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T19:21:40.896Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applying your requested changes to your application\u2026",
+          "at": "2026-12-08T19:21:41.099Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Updated **6** files of your application. 1 check could not be confirmed. **85%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T19:40:47.044Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent finished updating your application. 1 check could not be confirmed.",
+          "at": "2026-12-08T19:40:47.063Z"
         }
       ],
-      "updatedAt": "2026-12-08T19:14:46.559Z"
+      "updatedAt": "2026-12-08T19:40:48.564Z"
     },
     "assistantUsage": {
       "23cc1084-2f8b-43c4-939f-d3f95cf49297": {
-        "turns": 6,
-        "inputTokens": 78214,
-        "outputTokens": 14403,
-        "cachedTokens": 27820,
-        "costUsd": 0.075033,
+        "turns": 7,
+        "inputTokens": 84675,
+        "outputTokens": 14781,
+        "cachedTokens": 33303,
+        "costUsd": 0.075375,
         "unpricedTurns": 0,
         "byModel": {
           "gpt-6-luna": {
-            "turns": 6,
-            "inputTokens": 58684,
-            "outputTokens": 3290,
-            "cachedTokens": 21932,
-            "costUsd": 0.005539,
+            "turns": 7,
+            "inputTokens": 65145,
+            "outputTokens": 3668,
+            "cachedTokens": 27415,
+            "costUsd": 0.005881,
             "unpricedTurns": 0,
             "provider": "openai"
           },
@@ -4973,7 +5012,7 @@
             "provider": "openai"
           }
         },
-        "updatedAt": "2026-12-08T18:54:02.134Z"
+        "updatedAt": "2026-12-08T19:21:12.804Z"
       }
     },
     "attribution": {
@@ -5155,7 +5194,7 @@
       }
     }
   },
-  "exportedAt": "2026-12-08T19:20:07.100Z",
+  "exportedAt": "2026-12-08T19:45:19.272Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",

@@ -8,6 +8,7 @@ import Registrations from "./pages/Registrations";
 import Venues from "./pages/Venues";
 import Organisations from "./pages/Organisations";
 import Organiser from "./pages/Organiser";
+import Attendees from "./pages/Attendees";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
             <Route path="/venues" element={<Venues />} />
             <Route path="/organisations" element={<Organisations />} />
             <Route path="/organiser" element={<Organiser />} />
+            <Route path="/attendees" element={<Attendees />} />
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>

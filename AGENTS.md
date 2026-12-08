@@ -8,6 +8,7 @@ Built with [BESSER](https://github.com/BESSER-PEARL/BESSER). BESSER rewrites thi
 
 ### Recent work
 
+- 2026-12-08: `Change the app behaviour: refuse a registration when the event is already full (capacity reached). Add a check-in action that marks a registration as checked in, refused for an event that is not today…`
 - 2026-12-08: `Update the generated app with these model changes.`
 - 2026-12-08: `Update the generated app with these model changes.`
 - 2026-12-08: `An event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links …`

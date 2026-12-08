@@ -1,9 +1,26 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TableBlock } from "../components/runtime/TableBlock";
+import { apiRequest } from "../api/generated/client";
+import { notifyDataChanged } from "../components/runtime/dataVersion";
 
 const Registrations: React.FC = () => {
   const navigate = useNavigate();
+  const [checkInMessage, setCheckInMessage] = useState<string | null>(null);
+  const [checkInError, setCheckInError] = useState<string | null>(null);
+
+  const handleCheckIn = async (row: any): Promise<void> => {
+    setCheckInMessage(null);
+    setCheckInError(null);
+    try {
+      await apiRequest("POST", `/registration/${row.attendeeEvent_id}/${row.attendees_id}/check-in/`, { body: {} });
+      setCheckInMessage("Registration checked in.");
+      notifyDataChanged();
+    } catch (err: any) {
+      setCheckInError(err?.message || "Check-in was refused.");
+    }
+  };
+
   return (
     <div id="page-registrations" style={{
                 "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
@@ -73,6 +90,8 @@ const Registrations: React.FC = () => {
       <section id="container_section_8" className="app-head">
         <h1 id="h1_4">{"Registrations"}</h1>
         <p id="p_4">{"Review registration dates, ticket types and check-in status. Select a row to edit its status or notes."}</p>
+        {checkInMessage && <p className="ds-notice" role="status">{checkInMessage}</p>}
+        {checkInError && <p className="ds-notice" role="alert">{checkInError}</p>}
         <div id="container_div_17" className="app-links">
           <a id="a_11" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/participants"); }} href="/participants">{"Participant directory"}</a>
           <a id="a_12" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/events"); }} href="/events">{"Event directory"}</a>
@@ -145,74 +164,11 @@ const Registrations: React.FC = () => {
                     "required": true
                   }
                 ],
-                "formColumns": [
+                "formColumns": [],
+                "rowActions": [
                   {
-                    "column_type": "field",
-                    "field": "registrationDate",
-                    "label": "registrationDate",
-                    "type": "datetime",
-                    "required": true,
-                    "defaultValue": null,
-                    "nullable": false
-                  },
-                  {
-                    "column_type": "field",
-                    "field": "checkedIn",
-                    "label": "checkedIn",
-                    "type": "enum",
-                    "required": true,
-                    "defaultValue": null,
-                    "options": [
-                      "YES",
-                      "NO"
-                    ],
-                    "nullable": false
-                  },
-                  {
-                    "column_type": "field",
-                    "field": "ticketType",
-                    "label": "ticketType",
-                    "type": "enum",
-                    "required": true,
-                    "defaultValue": null,
-                    "options": [
-                      "STANDARD",
-                      "STUDENT",
-                      "SPEAKER",
-                      "VIP"
-                    ],
-                    "nullable": false
-                  },
-                  {
-                    "column_type": "field",
-                    "field": "notes",
-                    "label": "notes",
-                    "type": "str",
-                    "required": false,
-                    "defaultValue": null,
-                    "nullable": true
-                  },
-                  {
-                    "column_type": "lookup",
-                    "path": "attendees",
-                    "field": "attendees",
-                    "lookup_field": "email",
-                    "target_field": "id",
-                    "target_type": "int",
-                    "entity": "Participant",
-                    "type": "str",
-                    "required": true
-                  },
-                  {
-                    "column_type": "lookup",
-                    "path": "attendeeEvent",
-                    "field": "attendeeEvent",
-                    "lookup_field": "title",
-                    "target_field": "id",
-                    "target_type": "int",
-                    "entity": "Event",
-                    "type": "str",
-                    "required": true
+                    "label": "Check in",
+                    "onClick": handleCheckIn
                   }
                 ]
               }} dataBinding={{"entity": "Registration", "endpoint": "/registration/", "row_key_fields": ["attendeeEvent_id", "attendees_id"]}} />

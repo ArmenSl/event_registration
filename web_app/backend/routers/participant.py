@@ -7,7 +7,17 @@ from sqlalchemy.orm import joinedload
 from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
+from routers.registration import enforce_event_capacity
 from bal_stdlib import *
+
+
+def _clean_organisation_text(value):
+    """Trim an organisation text field to None when empty."""
+    if value is None:
+        return None
+    cleaned = str(value).strip()
+    return cleaned or None
+
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -138,8 +148,22 @@ async def create_participant(participant_data: ParticipantCreate, database: Sess
             if missing:
                 raise HTTPException(status_code=422, detail="Registration requires " + ", ".join(missing))
 
+    if attendeeEvent_payload:
+        # Refuse when the inline registrations would exceed any target event's
+        # capacity (R18): one new Registration row per payload link.
+        links_per_event = {}
+        for link in attendeeEvent_payload:
+            target_id = link_target(link)
+            links_per_event[target_id] = links_per_event.get(target_id, 0) + 1
+        for target_id, extra in links_per_event.items():
+            enforce_event_capacity(database, target_id, extra_registrations=extra)
+
+    # The Participant's organisation is a plain optional text field per the
+    # specification, stored as given (not resolved to an Organisation record).
+    organisation_text = _clean_organisation_text(participant_data.organisation)
+
     db_participant = Participant(
-        email=participant_data.email,        name=participant_data.name,        organisation=participant_data.organisation        )
+        email=participant_data.email,        name=participant_data.name,        organisation=organisation_text        )
 
     database.add(db_participant)
     database.flush()
@@ -238,7 +262,7 @@ async def update_participant(participant_id: int, participant_data: ParticipantC
     setattr(db_participant, 'email', participant_data.email)
     setattr(db_participant, 'name', participant_data.name)
     # The organisation stays a plain optional text field per the specification.
-    setattr(db_participant, 'organisation', participant_data.organisation)
+    setattr(db_participant, 'organisation', _clean_organisation_text(participant_data.organisation))
     attendeeEvent_payload = getattr(participant_data, 'attendeeEvent', None)
     if attendeeEvent_payload is not None:
         existing_attendeeEvent_links = {getattr(link_row, 'attendeeEvent_id'): link_row for link_row in database.query(Registration).filter(
@@ -250,6 +274,15 @@ async def update_participant(participant_id: int, participant_data: ParticipantC
             if related_event is None:
                 raise HTTPException(status_code=404, detail=f"Event with ID {attendeeEvent_target} not found")
             incoming_attendeeEvent_links[attendeeEvent_target] = link
+
+        # Refuse when the payload would push any target event over its capacity
+        # (R18): only links this payload adds NEW count as extra registrations.
+        new_links_per_event = {}
+        for attendeeEvent_target in incoming_attendeeEvent_links:
+            if attendeeEvent_target not in existing_attendeeEvent_links:
+                new_links_per_event[attendeeEvent_target] = new_links_per_event.get(attendeeEvent_target, 0) + 1
+        for target_id, extra in new_links_per_event.items():
+            enforce_event_capacity(database, target_id, extra_registrations=extra)
 
         for attendeeEvent_target, link_row in existing_attendeeEvent_links.items():
             if attendeeEvent_target not in incoming_attendeeEvent_links:
@@ -333,6 +366,13 @@ async def add_attendeeEvent_to_participant(participant_id: int, event_id: int, l
 
     if existing:
         raise HTTPException(status_code=400, detail="Relationship already exists")
+
+    # Refuse when the event already reached capacity (R18)
+    capacity = related_event.capacity
+    if capacity is not None:
+        current = database.query(Registration).filter(Registration.attendeeEvent_id == event_id).count()
+        if current >= capacity:
+            raise HTTPException(status_code=409, detail="Event is full: capacity reached")
     missing = [name for name in ['registrationDate', 'checkedIn', 'ticketType'] if link_attrs(link, ['registrationDate', 'checkedIn', 'ticketType']).get(name) is None]
     if missing:
         raise HTTPException(status_code=422, detail="Registration requires " + ", ".join(missing))

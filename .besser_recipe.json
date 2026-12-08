@@ -1,6 +1,6 @@
 {
-  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nUpdate the generated web app to reflect the model change: use Participant instead of Attendee throughout, including the API and screen.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nAn event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
-  "scope_authority": "An event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
+  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nWeb app. Change only the app behavior: refuse a registration when its event has reached capacity. Add a check-in action that marks a registration as checked in, but refuse check-in when the event is not today.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nAn event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nChange the app behaviour: refuse a registration when the event is already full (capacity reached). Add a check-in action that marks a registration as checked in, refused for an event that is not today.",
+  "scope_authority": "An event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nChange the app behaviour: refuse a registration when the event is already full (capacity reached). Add a check-in action that marks a registration as checked in, refused for an event that is not today.",
   "history": [
     {
       "instructions": "An event registration app. Organisers manage events (title, date, venue, capacity), attendees (name, email, organisation) and registrations (registration date, checked in yes/no; a registration links one attendee and one event). Web interface with a table screen for each entity.",
@@ -66,23 +66,36 @@
         "Attendee"
       ],
       "run_id": "79403b666ede0801e5109e7d2484587f"
+    },
+    {
+      "instructions": "Change the app behaviour: refuse a registration when the event is already full (capacity reached). Add a check-in action that marks a registration as checked in, refused for an event that is not today.",
+      "saved_at": "2026-12-08T19:40:45+00:00",
+      "mode": "modify",
+      "files_touched": [
+        "web_app/backend/routers/event.py",
+        "web_app/backend/routers/participant.py",
+        "web_app/backend/routers/registration.py",
+        "web_app/frontend/src/pages/Attendees.tsx",
+        "web_app/frontend/src/pages/Registrations.tsx"
+      ],
+      "run_id": "0ccc48cb65cd44f74afcb1c95856f8c9"
     }
   ],
-  "record_run_id": "79403b666ede0801e5109e7d2484587f",
+  "record_run_id": "0ccc48cb65cd44f74afcb1c95856f8c9",
   "model": {
     "primary_kind": "class",
     "name": "Class_Diagram",
     "classes": [
       "Participant",
-      "Organiser",
       "Organisation",
+      "Event",
+      "Organiser",
       "Registration",
-      "Venue",
-      "Event"
+      "Venue"
     ],
     "enumerations": [
-      "CheckedInEnum",
-      "TicketType"
+      "TicketType",
+      "CheckedInEnum"
     ],
     "associations": 4,
     "user_model": {
@@ -303,10 +316,10 @@
     "has_user_interface": true
   },
   "routed_stack": null,
-  "turns": 98,
-  "tool_calls_count": 146,
-  "compactions": 9,
-  "elapsed_seconds": 1214.6,
+  "turns": 76,
+  "tool_calls_count": 94,
+  "compactions": 5,
+  "elapsed_seconds": 1144.0,
   "max_cost_usd": 5.0,
   "max_runtime_seconds": 2400,
   "adaptive_budget_applied": true,
@@ -315,49 +328,41 @@
   "tasks": [
     {
       "id": 1,
-      "text": "Complete the Attendee\u2192Participant rename on the backend: remove the Attendee model from web_app/backend/sql_alchemy.py, drop AttendeeCreate from web_app/backend/pydantic_classes.py, delete web_app/backend/routers/attendee.py, and unregister its router in web_app/backend/main_api.py so Participant is the only participant-type entity (later request: 'use Participant instead of Attendee throughout, including the API').",
-      "done": true,
-      "blocked": false,
-      "verification": "verified",
-      "written": [
-        "web_app/backend/sql_alchemy.py",
-        "web_app/backend/routers/attendee.py",
-        "web_app/backend/pydantic_classes.py"
-      ],
-      "deleted": [
-        "web_app/backend/routers/attendee.py"
-      ],
-      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
-    },
-    {
-      "id": 2,
-      "text": "Complete the Attendee\u2192Participant rename on the frontend: replace every Attendee reference in pages, routes (web_app/frontend/src/App.tsx) and data bindings with Participant, pointing the participant table screen at the generated participantApi (R6/R16).",
-      "done": true,
-      "blocked": false,
-      "verification": "verified",
-      "written": [
-        "web_app/frontend/src/App.tsx"
-      ],
-      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
-    },
-    {
-      "id": 3,
-      "text": "Verify the table screens required by R15\u2013R17 exist and render the requested columns: events (title, date, venue, capacity), participants (name, email, organisation), registrations (registrationDate, checked-in as CheckedInEnum YES/NO).",
-      "done": true,
-      "blocked": false,
-      "verification": "verified",
-      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
-    },
-    {
-      "id": 4,
-      "text": "Ensure the registration create/update flow (web_app/backend/routers/registration.py + its screen) lets a registration link exactly one participant and one event per R13, with the checked-in field restricted to the CheckedInEnum literals YES/NO.",
+      "text": "Enforce R18 in the create_registration handler (web_app/backend/routers/registration.py): count existing registrations for the target event and refuse with 409 and a clear message when the count already reaches Event.capacity; apply the same guard in update_registration when a registration is re-linked to a different event.",
       "done": true,
       "blocked": false,
       "verification": "verified",
       "written": [
         "web_app/backend/routers/registration.py"
       ],
-      "check_credit": "42e99275179564bfea67cc3c685ac153565abb52ac5c12c95dbc3d2ff89f7492"
+      "check_credit": "a3132eb154aa01163c1d634596aaa18909470f48c24d43d39e74d00e076bc3e9"
+    },
+    {
+      "id": 2,
+      "text": "Add a check-in action endpoint in web_app/backend/routers/registration.py (e.g. POST /registration/{id}/check-in) that sets the registration's checkedIn to YES and refuses with 409 when the linked Event's date is not today (R19/R20: 'check-in ... refused for an event that is not today').",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "written": [
+        "web_app/backend/routers/registration.py"
+      ],
+      "check_credit": "a3132eb154aa01163c1d634596aaa18909470f48c24d43d39e74d00e076bc3e9"
+    },
+    {
+      "id": 3,
+      "text": "Add a check-in action button to the frontend registrations table screen that calls the new check-in endpoint via apiRequest (not the generated client) and surfaces the server's refusal message to the organiser (R19).",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "check_credit": "a3132eb154aa01163c1d634596aaa18909470f48c24d43d39e74d00e076bc3e9"
+    },
+    {
+      "id": 4,
+      "text": "Surface the capacity-refusal error returned by the registration creation endpoint on the frontend registration form/table screen so organisers see why a registration was refused (R18: 'refuse a registration when the event is already full').",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "check_credit": "a3132eb154aa01163c1d634596aaa18909470f48c24d43d39e74d00e076bc3e9"
     }
   ],
   "requirements": [
@@ -369,29 +374,29 @@
       "evidence": [
         {
           "path": "web_app/backend/routers/event.py",
-          "line": "raise HTTPException(status_code=400, detail=\"Organiser not found\")"
-        },
-        {
-          "path": "web_app/backend/routers/event.py",
           "line": "database.add(db_event)"
         },
         {
-          "path": "web_app/backend/sql_alchemy.py",
-          "line": "organiser_id: Mapped_[Optional_[int]] = mapped_column(ForeignKey_(\"organiser.id\"), nullable=True)"
+          "path": "web_app/backend/routers/event.py",
+          "line": "db_event = database.query(Event).filter(Event.id == event_id).first()"
+        },
+        {
+          "path": "web_app/backend/routers/event.py",
+          "line": "return deleted_event"
         }
       ],
-      "note": "Event CRUD routes (create with validation and flush, update via setattr, delete, bulk) exist in routers/event.py and events are linked to organisers via organiser_id FK; organisers can manage events.",
+      "note": "Event creation, retrieval/update (setattr of title/date/capacity/venue) and deletion routes all act on the Event table, so organisers can manage events; create also enforces capacity before adding registrations.",
       "inspection_paths": [],
       "verification": "verified",
-      "verification_note": "Cited in the source; API: a passing workflow called POST /event/, the cited route",
+      "verification_note": "Cited in the source; API: a passing workflow called DELETE /event/1/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": 2,
       "text": "An event has a title",
-      "kind": "rule",
       "status": "implemented",
+      "kind": "rule",
       "evidence": [
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -404,16 +409,16 @@
       ],
       "note": "Event has a required title column, required in EventCreate and validated non-blank.",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 3,
       "text": "An event has a date",
-      "kind": "rule",
       "status": "implemented",
+      "kind": "rule",
       "evidence": [
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -426,16 +431,16 @@
       ],
       "note": "Event has a required date field (DateTime column, required datetime in EventCreate).",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 4,
       "text": "An event has a venue",
-      "kind": "rule",
       "status": "implemented",
+      "kind": "rule",
       "evidence": [
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -448,16 +453,16 @@
       ],
       "note": "Event has a required venue; the create schema validates it non-blank (@field_validator('title', 'venue')).",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 5,
       "text": "An event has a capacity",
-      "kind": "rule",
       "status": "implemented",
+      "kind": "rule",
       "evidence": [
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -470,10 +475,10 @@
       ],
       "note": "Event has a required integer capacity.",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 6,
@@ -483,26 +488,30 @@
       "evidence": [
         {
           "path": "web_app/backend/routers/participant.py",
-          "line": "db_participant = Participant("
+          "line": "database.add(db_participant)"
         },
         {
           "path": "web_app/backend/routers/participant.py",
-          "line": "email=participant_data.email,        name=participant_data.name,        organisation=participant_data.organisation        )"
+          "line": "setattr(db_participant, 'email', participant_data.email)"
+        },
+        {
+          "path": "web_app/backend/routers/participant.py",
+          "line": "raise HTTPException(status_code=404, detail=\"Participant not found\")"
         }
       ],
-      "note": "Participant CRUD routes exist in routers/participant.py (create, update via setattr, delete, search) and create links registrations through attendeeEvent payload; organisers manage attendees.",
+      "note": "Participant (attendee) create, list/search, update and delete routes exist and perform the writes; attendee registration links are managed alongside them with capacity checks.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /participant/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9",
       "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
       "id": 7,
       "text": "An attendee has a name",
-      "kind": "rule",
       "status": "implemented",
+      "kind": "rule",
       "evidence": [
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -515,17 +524,17 @@
       ],
       "note": "Participant (attendee) has a required name, validated non-blank in ParticipantCreate.",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
       "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
-      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 8,
       "text": "An attendee has an email",
-      "kind": "rule",
       "status": "implemented",
+      "kind": "rule",
       "evidence": [
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -538,17 +547,17 @@
       ],
       "note": "Participant (attendee) has a required email, validated non-blank in ParticipantCreate.",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
       "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
-      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 9,
       "text": "An attendee has an organisation",
-      "kind": "rule",
       "status": "implemented",
+      "kind": "rule",
       "evidence": [
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -561,11 +570,11 @@
       ],
       "note": "Participant (attendee) has an optional organisation plain-text attribute.",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
       "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
-      "retired_in_run": "79403b666ede0801e5109e7d2484587f"
+      "retired_in_run": "79403b666ede0801e5109e7d2484587f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 10,
@@ -575,23 +584,23 @@
       "evidence": [
         {
           "path": "web_app/backend/routers/registration.py",
-          "line": "raise HTTPException(status_code=400, detail=\"This attendee is already registered for this event\")"
-        },
-        {
-          "path": "web_app/backend/routers/registration.py",
           "line": "database.add(db_registration)"
         },
         {
           "path": "web_app/backend/routers/registration.py",
-          "line": "setattr(db_registration, 'checkedIn', raw_checked_in)"
+          "line": "database.delete(db_registration)"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "setattr(db_registration, 'notes', registration_data.notes)"
         }
       ],
-      "note": "Registration create and update routes exist with validation (checkedIn coercion, duplicate rejection 400, immutable attendee/event guard 400); delete routes follow the generator pattern (excerpt truncated).",
+      "note": "The registration router provides create, list/detailed/search, update and delete for Registration rows, each operating on the persisted link between one attendee and one event.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": 11,
@@ -600,20 +609,20 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/sql_alchemy.py",
-          "line": "registrationDate: Mapped_[dt_datetime] = mapped_column(DateTime_, default=dt_datetime.now)"
+          "path": "web_app/backend/routers/registration.py",
+          "line": "registrationDate=registration_data.registrationDate or _utcnow(),"
         },
         {
           "path": "web_app/backend/routers/registration.py",
-          "line": "registrationDate=registration_data.registrationDate or _utcnow(),"
+          "line": "setattr(db_registration, 'registrationDate', registration_data.registrationDate or _utcnow())"
         }
       ],
-      "note": "Registration has a registrationDate; defaults to server time when not supplied.",
+      "note": "Registration carries a registrationDate column and both create and update set it (from the request or the current time), so every registration has one.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": 12,
@@ -622,20 +631,24 @@
       "status": "implemented",
       "evidence": [
         {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "raise HTTPException(status_code=422, detail=\"checkedIn must be YES or NO\")"
+        },
+        {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "checkedIn: Mapped_[CheckedInEnum] = mapped_column(Enum(CheckedInEnum), default=CheckedInEnum.NO)"
         },
         {
           "path": "web_app/backend/routers/registration.py",
-          "line": "raise HTTPException(status_code=422, detail=\"checkedIn must be YES or NO\")"
+          "line": "raw_checked_in = _checked_in_value(getattr(registration_data, 'checkedIn', None))"
         }
       ],
-      "note": "checkedIn is a YES/NO enum column; router coerces strings via _checked_in_value and rejects anything not YES/NO with 422.",
+      "note": "checkedIn is a YES/NO enum on the model, the API coerces the value and refuses anything that is not one of the two literals.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": 13,
@@ -652,16 +665,16 @@
           "line": "attendees_id: Mapped_[int] = mapped_column(ForeignKey_(\"participant.id\"), primary_key=True)"
         },
         {
-          "path": "web_app/backend/routers/registration.py",
-          "line": "raise HTTPException(status_code=400, detail=\"This attendee is already registered for this event\")"
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "attendeeEvent: int  # association end -> Event primary key"
         }
       ],
-      "note": "Registration is an association with composite PK of both FKs to event and participant; routers reject duplicate registrations and prevent changing the linked pair.",
+      "note": "Registration is an association class whose composite primary key is exactly the two foreign keys, so every row links exactly one participant and one event; the create routes resolve both FKs and refuse unknown targets with 404.",
       "inspection_paths": [],
-      "verification": "verified",
-      "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9",
       "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
@@ -671,16 +684,24 @@
       "status": "implemented",
       "evidence": [
         {
+          "path": "web_app/frontend/src/index.tsx",
+          "line": "<BrowserRouter basename={import.meta.env.BASE_URL}>"
+        },
+        {
           "path": "web_app/frontend/src/App.tsx",
-          "line": "<Route path=\"/events\" element={<Events />} />"
+          "line": "<Route path=\"/dashboard\" element={<Dashboard />} />"
+        },
+        {
+          "path": "web_app/frontend/src/components/runtime/TableBlock.tsx",
+          "line": "apiRequest<unknown>(\"GET\", endpoint, { query: detailed ? { detailed: true } : undefined })"
         }
       ],
-      "note": "React SPA with routing, nav, dashboard, and table runtime components constitutes a web interface.",
+      "note": "A React SPA is mounted (index.tsx renders App with a BrowserRouter) with routes for dashboard and each entity page, and data-bound table/chart components fetch the backend over HTTP.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": 15,
@@ -691,22 +712,14 @@
         {
           "path": "web_app/frontend/src/App.tsx",
           "line": "<Route path=\"/events\" element={<Events />} />"
-        },
-        {
-          "path": "web_app/frontend/src/pages/Events.tsx",
-          "line": "<TableBlock id=\"table-event-events\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Event directory\" options={{"
-        },
-        {
-          "path": "web_app/frontend/src/pages/Events.tsx",
-          "line": "}} dataBinding={{\"entity\": \"Event\", \"endpoint\": \"/event/\", \"row_key_fields\": [\"id\"]}} />"
         }
       ],
-      "note": "The /events route renders the Events page, which mounts a TableBlock bound to the Event entity/endpoint with title, date, capacity and venue columns; TableComponent fetches the list and renders it as a table with add/edit/delete actions.",
+      "note": "A dedicated screen route exists for the Event entity and is backed by the generic table runtime (TableBlock/TableComponent) and the /event/ list endpoint; the page module itself was not in the shown excerpt.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": 16,
@@ -716,23 +729,15 @@
       "evidence": [
         {
           "path": "web_app/frontend/src/App.tsx",
-          "line": "<Route path=\"/participants\" element={<Participants />} />"
-        },
-        {
-          "path": "web_app/frontend/src/pages/Participants.tsx",
-          "line": "<TableBlock id=\"table-participant-participants\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Participant directory\" options={{"
-        },
-        {
-          "path": "web_app/frontend/src/pages/Participants.tsx",
-          "line": "}} dataBinding={{\"entity\": \"Participant\", \"endpoint\": \"/participant/\", \"row_key_fields\": [\"id\"]}} />"
+          "line": "<Route path=\"/attendees\" element={<Attendees />} />"
         }
       ],
-      "note": "Attendees are modelled as Participant; /participants renders the Participants page whose TableBlock binds entity Participant to /participant/ with name, email, organisation columns.",
+      "note": "A dedicated screen route exists for attendees (Participant) and is served by the generic table runtime and the /participant/ endpoint; the page module content was omitted from the excerpt.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f",
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9",
       "retired_in_run": "79403b666ede0801e5109e7d2484587f"
     },
     {
@@ -744,147 +749,967 @@
         {
           "path": "web_app/frontend/src/App.tsx",
           "line": "<Route path=\"/registrations\" element={<Registrations />} />"
-        },
-        {
-          "path": "web_app/frontend/src/pages/Registrations.tsx",
-          "line": "<TableBlock id=\"table-registration-registrations\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Registration ledger\" options={{"
-        },
-        {
-          "path": "web_app/frontend/src/pages/Registrations.tsx",
-          "line": "}} dataBinding={{\"entity\": \"Registration\", \"endpoint\": \"/registration/\", \"row_key_fields\": [\"attendeeEvent_id\", \"attendees_id\"]}} />"
         }
       ],
-      "note": "The /registrations route renders the Registrations page whose TableBlock binds entity Registration to /registration/ with registrationDate, checkedIn, participant and event lookup columns.",
+      "note": "A dedicated screen route exists for registrations and the backend exposes GET /registration/ for that table; the page module content was omitted from the excerpt.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_judged_in_run": "79403b666ede0801e5109e7d2484587f"
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
+    },
+    {
+      "id": 18,
+      "text": "Refuse a registration when the event is already full (capacity reached)",
+      "kind": "rule",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "if existing_count + extra_registrations > capacity:"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "enforce_event_capacity(database, attendeeEvent_target, extra_registrations=1)"
+        },
+        {
+          "path": "web_app/backend/routers/event.py",
+          "line": "enforce_event_capacity(database, db_event.id, extra_registrations=len(attendees_payload))"
+        },
+        {
+          "path": "web_app/backend/routers/participant.py",
+          "line": "enforce_event_capacity(database, target_id, extra_registrations=extra)"
+        },
+        {
+          "path": "web_app/backend/routers/event.py",
+          "line": "raise HTTPException(status_code=409, detail=\"Event is full: capacity reached\")"
+        }
+      ],
+      "note": "A single shared guard counts the event's existing Registration rows and raises 409 before any new rows are committed. It is called from POST /registration/, the event create/update routes (nested attendee payloads) and the participant create/update routes, plus the direct POST /event/{id}/attendees/{attendee_id}/ route which repeats the count check; no shown mutation path adds a registration without it.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /event/, the cited route",
+      "introduced_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9",
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
+    },
+    {
+      "id": 19,
+      "text": "Check-in action marks a registration as checked in",
+      "kind": "action",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "db_registration.checkedIn = CheckedInEnum.YES"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "@router.post(\"/registration/{attendeeEvent_id:int}/{attendees_id:int}/check-in/\", response_model=None, tags=[\"Registration\"])"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "database.commit()"
+        }
+      ],
+      "note": "The check-in action looks up the registration by both foreign keys, sets checkedIn to YES and commits, returning the updated registration.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+      "introduced_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9",
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
+    },
+    {
+      "id": 20,
+      "text": "Check-in is refused for a registration whose event is not today",
+      "kind": "transition",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "if event_date is None or event_date.date() != _dt_datetime.now().date():"
+        },
+        {
+          "path": "web_app/backend/routers/registration.py",
+          "line": "raise HTTPException(status_code=409, detail=\"Check-in is only allowed on the day of the event: this event is not today\")"
+        }
+      ],
+      "note": "The check-in body loads the linked event and refuses with 409 unless its date falls on today, so the checkedIn flag is only changed for same-day events.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /registration/1/1/check-in/, the cited route",
+      "introduced_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9",
+      "last_judged_in_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     }
   ],
   "business_rules_stated": true,
   "requirements_source": "extracted",
   "api_scenarios": [
     {
-      "scenario_id": "relationship-link-unlink-paths",
+      "scenario_id": "capacity-and-checkin",
       "scenario": {
         "requests": [
           {
             "expected_fields": {
-              "event.title": "Link Event"
+              "participant.name": "Ada Attendee"
             },
-            "expected_status": 200,
             "json": {
-              "capacity": 30,
-              "date": "2025-09-01T09:00:00",
-              "title": "Link Event",
-              "venue": "Hall C"
+              "email": "ada@example.com",
+              "name": "Ada Attendee",
+              "organisation": "ACME"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_fields": {
+              "participant.name": "Bob Attendee"
+            },
+            "json": {
+              "email": "bob@example.com",
+              "name": "Bob Attendee"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_fields": {
+              "participant.name": "Cy Attendee"
+            },
+            "json": {
+              "email": "cy@example.com",
+              "name": "Cy Attendee"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_fields": {
+              "venue.name": "Main Hall"
+            },
+            "json": {
+              "address": "1 Main St",
+              "capacity": 100,
+              "name": "Main Hall"
+            },
+            "method": "POST",
+            "path": "/venue/"
+          },
+          {
+            "expected_fields": {
+              "event.title": "Today Conf"
+            },
+            "json": {
+              "capacity": 1,
+              "date": "2026-12-08T10:00:00",
+              "title": "Today Conf",
+              "venue": "Main Hall"
             },
             "method": "POST",
             "path": "/event/"
           },
           {
             "expected_fields": {
-              "participant.name": "Lin Link"
+              "event.title": "Later Conf"
             },
-            "expected_status": 200,
             "json": {
-              "email": "lin@example.com",
-              "name": "Lin Link",
-              "organisation": "Linkers"
+              "capacity": 1,
+              "date": "2027-01-01T10:00:00",
+              "title": "Later Conf",
+              "venue": "Main Hall"
             },
             "method": "POST",
-            "path": "/participant/"
+            "path": "/event/"
           },
           {
-            "expected_status": 422,
+            "expected_status": 200,
             "json": {
-              "attendeeEvent": 1,
-              "attendees": 1,
-              "checkedIn": "MAYBE",
-              "registrationDate": "2025-08-01T10:00:00"
+              "attendeeEvent": "{{4.event.id}}",
+              "attendees": "{{0.participant.id}}",
+              "checkedIn": "NO",
+              "registrationDate": "2026-12-01T00:00:00",
+              "ticketType": "STANDARD"
+            },
+            "method": "POST",
+            "path": "/registration/"
+          },
+          {
+            "expected_status": 409,
+            "json": {
+              "attendeeEvent": "{{4.event.id}}",
+              "attendees": "{{1.participant.id}}",
+              "checkedIn": "NO",
+              "registrationDate": "2026-12-01T00:00:00",
+              "ticketType": "STANDARD"
             },
             "method": "POST",
             "path": "/registration/"
           },
           {
             "expected_status": 200,
+            "json": {},
             "method": "POST",
-            "path": "/event/1/attendees/1/"
+            "path": "/registration/{{4.event.id}}/{{0.participant.id}}/check-in/"
           },
           {
             "expected_fields": {
-              "attendees_count": 1
+              "checkedIn": "YES"
             },
             "method": "GET",
-            "path": "/event/1/attendees/"
+            "path": "/registration/{{4.event.id}}/{{0.participant.id}}/"
           },
           {
-            "expected_status": 400,
+            "expected_status": 200,
             "json": {
-              "attendeeEvent": 1,
-              "attendees": 1,
-              "checkedIn": "YES"
+              "attendeeEvent": "{{5.event.id}}",
+              "attendees": "{{2.participant.id}}",
+              "checkedIn": "NO",
+              "registrationDate": "2026-12-01T00:00:00",
+              "ticketType": "STANDARD"
             },
             "method": "POST",
             "path": "/registration/"
+          },
+          {
+            "expected_status": 409,
+            "json": {},
+            "method": "POST",
+            "path": "/registration/{{5.event.id}}/{{2.participant.id}}/check-in/"
           },
           {
             "expected_fields": {
               "checkedIn": "NO"
             },
             "method": "GET",
-            "path": "/registration/1/1/"
+            "path": "/registration/{{5.event.id}}/{{2.participant.id}}/"
           },
           {
-            "expected_status": 200,
+            "expected_status": 409,
             "json": {
-              "attendeeEvent": 1,
-              "attendees": 1,
-              "checkedIn": "YES",
-              "notes": "checked in",
+              "attendeeEvent": "{{5.event.id}}",
+              "attendees": "{{0.participant.id}}",
+              "checkedIn": "NO",
+              "registrationDate": "2026-12-01T00:00:00",
               "ticketType": "STANDARD"
             },
-            "method": "PUT",
-            "path": "/registration/1/1/"
-          },
-          {
-            "expected_fields": {
-              "checkedIn": "YES",
-              "notes": "checked in"
-            },
-            "method": "GET",
-            "path": "/registration/1/1/"
-          },
-          {
-            "expected_status": 200,
-            "method": "DELETE",
-            "path": "/event/1/attendees/1/"
-          },
-          {
-            "expected_fields": {
-              "count": 0
-            },
-            "method": "GET",
-            "path": "/registration/count/"
-          },
-          {
-            "expected_fields": {
-              "attendees_count": 0
-            },
-            "method": "GET",
-            "path": "/event/1/attendees/"
+            "method": "POST",
+            "path": "/registration/"
           }
         ],
         "backend": null
       },
       "correction_history": [
         {
-          "reason": "My earlier scenario wrongly asserted 422 for checkedIn=\"NO\", which is one of the CheckedInEnum literals the spec (R12) allows; the spec only forbids values outside YES/NO. Replaced the negative case with checkedIn=\"MAYBE\", a value outside the enum literals, keeping the same link/unlink flow checks.",
+          "reason": "Reordered: the check-in of the later-event registration (requests 10-11) must run after its registration is created (old request 12); expectations unchanged.",
+          "previous_status": "failed"
+        }
+      ],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/participant/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "participant": {
+                "name": "Ada Attendee",
+                "email": "ada@example.com",
+                "createdAt": "2026-12-08T19:39:10.425972",
+                "organisation": "ACME",
+                "id": 1
+              },
+              "attendeeEvent_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/participant/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "participant": {
+                "name": "Bob Attendee",
+                "email": "bob@example.com",
+                "createdAt": "2026-12-08T19:39:10.435167",
+                "organisation": null,
+                "id": 2
+              },
+              "attendeeEvent_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/participant/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "participant": {
+                "name": "Cy Attendee",
+                "email": "cy@example.com",
+                "createdAt": "2026-12-08T19:39:10.443169",
+                "organisation": null,
+                "id": 3
+              },
+              "attendeeEvent_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/venue/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "venue": {
+                "name": "Main Hall",
+                "address": "1 Main St",
+                "id": 1,
+                "notes": null,
+                "capacity": 100,
+                "contactPhone": null
+              },
+              "events_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/event/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "event": {
+                "id": 1,
+                "capacity": 1,
+                "createdAt": "2026-12-08T19:39:10.473988",
+                "organiser_id": null,
+                "date": "2026-12-08T10:00:00",
+                "title": "Today Conf",
+                "venueNote": null,
+                "venue": "Main Hall"
+              },
+              "attendees_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "POST",
+            "path": "/event/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "event": {
+                "id": 2,
+                "capacity": 1,
+                "createdAt": "2026-12-08T19:39:10.482705",
+                "organiser_id": null,
+                "date": "2027-01-01T10:00:00",
+                "title": "Later Conf",
+                "venueNote": null,
+                "venue": "Main Hall"
+              },
+              "attendees_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "POST",
+            "path": "/registration/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": null,
+              "attendees_id": 1,
+              "registrationDate": "2026-12-01T00:00:00",
+              "checkedIn": "NO",
+              "attendeeEvent_id": 1,
+              "ticketType": "STANDARD"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "POST",
+            "path": "/registration/",
+            "failures": [],
+            "status": 409,
+            "json": {
+              "error": "Event is already full (capacity 1 reached)",
+              "message": "Event is already full (capacity 1 reached)",
+              "detail": "Event is already full (capacity 1 reached)"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 8,
+            "method": "POST",
+            "path": "/registration/1/1/check-in/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "registration": {
+                "attendeeEvent_id": 1,
+                "attendees_id": 1,
+                "registrationDate": "2026-12-01T00:00:00",
+                "checkedIn": "YES",
+                "notes": null,
+                "ticketType": "STANDARD"
+              },
+              "message": "Registration checked in"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 9,
+            "method": "GET",
+            "path": "/registration/1/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": null,
+              "attendees_id": 1,
+              "registrationDate": "2026-12-01T00:00:00",
+              "checkedIn": "YES",
+              "attendeeEvent_id": 1,
+              "ticketType": "STANDARD"
+            },
+            "truncated": false,
+            "reads_back": [],
+            "failure_count": 0
+          },
+          {
+            "index": 10,
+            "method": "POST",
+            "path": "/registration/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": null,
+              "attendees_id": 3,
+              "registrationDate": "2026-12-01T00:00:00",
+              "checkedIn": "NO",
+              "attendeeEvent_id": 2,
+              "ticketType": "STANDARD"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 11,
+            "method": "POST",
+            "path": "/registration/2/3/check-in/",
+            "failures": [],
+            "status": 409,
+            "json": {
+              "error": "Check-in is only allowed on the day of the event: this event is not today",
+              "message": "Check-in is only allowed on the day of the event: this event is not today",
+              "detail": "Check-in is only allowed on the day of the event: this event is not today"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 12,
+            "method": "GET",
+            "path": "/registration/2/3/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": null,
+              "attendees_id": 3,
+              "registrationDate": "2026-12-01T00:00:00",
+              "checkedIn": "NO",
+              "attendeeEvent_id": 2,
+              "ticketType": "STANDARD"
+            },
+            "truncated": false,
+            "reads_back": [],
+            "failure_count": 0
+          },
+          {
+            "index": 13,
+            "method": "POST",
+            "path": "/registration/",
+            "failures": [],
+            "status": 409,
+            "json": {
+              "error": "Event is already full (capacity 1 reached)",
+              "message": "Event is already full (capacity 1 reached)",
+              "detail": "Event is already full (capacity 1 reached)"
+            },
+            "truncated": false,
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "capacity-and-checkin"
+      }
+    },
+    {
+      "scenario_id": "update-relink-refused",
+      "scenario": {
+        "requests": [
+          {
+            "expected_fields": {
+              "participant.name": "Dee Attendee"
+            },
+            "json": {
+              "email": "dee@example.com",
+              "name": "Dee Attendee"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_fields": {
+              "participant.name": "Eve Attendee"
+            },
+            "json": {
+              "email": "eve@example.com",
+              "name": "Eve Attendee"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_fields": {
+              "venue.name": "Side Hall"
+            },
+            "json": {
+              "address": "2 Side St",
+              "capacity": 10,
+              "name": "Side Hall"
+            },
+            "method": "POST",
+            "path": "/venue/"
+          },
+          {
+            "expected_fields": {
+              "event.title": "Fullish Conf"
+            },
+            "json": {
+              "capacity": 5,
+              "date": "2026-12-08T09:00:00",
+              "title": "Fullish Conf",
+              "venue": "Side Hall"
+            },
+            "method": "POST",
+            "path": "/event/"
+          },
+          {
+            "json": {
+              "attendeeEvent": "{{3.event.id}}",
+              "attendees": "{{0.participant.id}}",
+              "checkedIn": "NO",
+              "registrationDate": "2026-12-01T00:00:00",
+              "ticketType": "STANDARD"
+            },
+            "method": "POST",
+            "path": "/registration/"
+          },
+          {
+            "expected_fields": {
+              "ticketType": "VIP"
+            },
+            "json": {
+              "attendeeEvent": "{{3.event.id}}",
+              "attendees": "{{0.participant.id}}",
+              "checkedIn": "NO",
+              "registrationDate": "2026-12-01T00:00:00",
+              "ticketType": "VIP"
+            },
+            "method": "PUT",
+            "path": "/registration/{{3.event.id}}/{{0.participant.id}}/"
+          },
+          {
+            "expected_status": 400,
+            "json": {
+              "attendeeEvent": "{{3.event.id}}",
+              "attendees": "{{1.participant.id}}",
+              "checkedIn": "NO",
+              "registrationDate": "2026-12-01T00:00:00",
+              "ticketType": "STANDARD"
+            },
+            "method": "PUT",
+            "path": "/registration/{{3.event.id}}/{{0.participant.id}}/"
+          },
+          {
+            "expected_fields": {
+              "checkedIn": "NO",
+              "ticketType": "VIP"
+            },
+            "method": "GET",
+            "path": "/registration/{{3.event.id}}/{{0.participant.id}}/"
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/participant/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "participant": {
+                "name": "Dee Attendee",
+                "email": "dee@example.com",
+                "createdAt": "2026-12-08T19:39:11.466645",
+                "organisation": null,
+                "id": 1
+              },
+              "attendeeEvent_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/participant/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "participant": {
+                "name": "Eve Attendee",
+                "email": "eve@example.com",
+                "createdAt": "2026-12-08T19:39:11.477106",
+                "organisation": null,
+                "id": 2
+              },
+              "attendeeEvent_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/venue/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "venue": {
+                "name": "Side Hall",
+                "address": "2 Side St",
+                "id": 1,
+                "notes": null,
+                "capacity": 10,
+                "contactPhone": null
+              },
+              "events_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/event/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "event": {
+                "id": 1,
+                "capacity": 5,
+                "createdAt": "2026-12-08T19:39:11.512448",
+                "organiser_id": null,
+                "venueNote": null,
+                "title": "Fullish Conf",
+                "date": "2026-12-08T09:00:00",
+                "venue": "Side Hall"
+              },
+              "attendees_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/registration/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": null,
+              "attendees_id": 1,
+              "registrationDate": "2026-12-01T00:00:00",
+              "attendeeEvent_id": 1,
+              "checkedIn": "NO",
+              "ticketType": "STANDARD"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "PUT",
+            "path": "/registration/1/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": null,
+              "attendees_id": 1,
+              "registrationDate": "2026-12-01T00:00:00",
+              "attendeeEvent_id": 1,
+              "checkedIn": "NO",
+              "ticketType": "VIP"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "PUT",
+            "path": "/registration/1/1/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "A registration's attendee and event cannot be changed; delete it and create a new registration",
+              "message": "A registration's attendee and event cannot be changed; delete it and create a new registration",
+              "detail": "A registration's attendee and event cannot be changed; delete it and create a new registration"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "GET",
+            "path": "/registration/1/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "notes": null,
+              "attendees_id": 1,
+              "registrationDate": "2026-12-01T00:00:00",
+              "attendeeEvent_id": 1,
+              "checkedIn": "NO",
+              "ticketType": "VIP"
+            },
+            "truncated": false,
+            "reads_back": [],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "update-relink-refused"
+      }
+    },
+    {
+      "scenario_id": "r18-capacity-all-routes",
+      "scenario": {
+        "requests": [
+          {
+            "expected_status": 200,
+            "json": {
+              "capacity": 1,
+              "date": "2026-01-15T10:00:00",
+              "title": "Full Event",
+              "venue": "Main Hall",
+              "venueNote": "Hall A"
+            },
+            "method": "POST",
+            "path": "/event/"
+          },
+          {
+            "expected_status": 200,
+            "json": {
+              "email": "ann@example.com",
+              "name": "Ann",
+              "organisation": "OrgA"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_status": 200,
+            "json": {
+              "email": "bob@example.com",
+              "name": "Bob",
+              "organisation": "OrgB"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_status": 200,
+            "json": [
+              {
+                "capacity": 1,
+                "date": "2026-02-01T10:00:00",
+                "title": "Bulk Event",
+                "venue": "Hall B",
+                "venueNote": "Hall B"
+              }
+            ],
+            "method": "POST",
+            "path": "/event/bulk/"
+          },
+          {
+            "expected_status": 200,
+            "json": {
+              "email": "cat@example.com",
+              "name": "Cat"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_status": 200,
+            "json": {
+              "email": "dan@example.com",
+              "name": "Dan"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_fields": {
+              "message": "Participant added to attendees successfully"
+            },
+            "expected_status": 200,
+            "method": "POST",
+            "path": "/event/{{0.event.id}}/attendees/{{1.participant.id}}/"
+          },
+          {
+            "expected_fields": {
+              "detail": "Event is full: capacity reached"
+            },
+            "expected_status": 409,
+            "method": "POST",
+            "path": "/event/{{0.event.id}}/attendees/{{2.participant.id}}/"
+          },
+          {
+            "expected_fields": {
+              "detail": "Event is full: capacity reached"
+            },
+            "expected_status": 409,
+            "method": "POST",
+            "path": "/participant/{{5.participant.id}}/attendeeEvent/{{0.event.id}}/"
+          },
+          {
+            "expected_fields": {
+              "error": "Event is already full (capacity 1 reached)"
+            },
+            "expected_status": 409,
+            "json": {
+              "attendees": [
+                {
+                  "checkedIn": "NO",
+                  "registrationDate": "2026-01-10T09:00:00",
+                  "target": "{{1.participant.id}}",
+                  "ticketType": "STANDARD"
+                },
+                {
+                  "checkedIn": "NO",
+                  "registrationDate": "2026-01-10T09:00:00",
+                  "target": "{{2.participant.id}}",
+                  "ticketType": "STANDARD"
+                }
+              ],
+              "capacity": 1,
+              "date": "2026-01-15T10:00:00",
+              "title": "Full Event Updated",
+              "venue": "Main Hall",
+              "venueNote": "Hall A"
+            },
+            "method": "PUT",
+            "path": "/event/{{0.event.id}}/"
+          },
+          {
+            "expected_fields": {
+              "error": "Event is already full (capacity 1 reached)"
+            },
+            "expected_status": 409,
+            "json": {
+              "attendeeEvent": [
+                {
+                  "checkedIn": "NO",
+                  "registrationDate": "2026-01-10T09:00:00",
+                  "target": 1,
+                  "ticketType": "STANDARD"
+                },
+                {
+                  "checkedIn": "NO",
+                  "registrationDate": "2026-01-10T09:00:00",
+                  "target": 1,
+                  "ticketType": "STANDARD"
+                },
+                {
+                  "checkedIn": "NO",
+                  "registrationDate": "2026-01-10T09:00:00",
+                  "target": 1,
+                  "ticketType": "STANDARD"
+                }
+              ],
+              "email": "eve@example.com",
+              "name": "Eve"
+            },
+            "method": "POST",
+            "path": "/participant/"
+          },
+          {
+            "expected_fields": {
+              "0.attendeeEvent.capacity": 1
+            },
+            "expected_status": 200,
+            "method": "GET",
+            "path": "/registration/?detailed=true"
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [
+        {
+          "reason": "Retest after adding the capacity guard (409) to POST /event/{id}/attendees/{aid}/ and POST /participant/{pid}/attendeeEvent/{eid}/ routes, which previously bypassed R18. Expectations unchanged.",
           "previous_status": "failed"
         },
         {
-          "reason": "The saved scenario's final unlink DELETE /event/1/attendees/1/ is kept and now runs before the registration deletion, so it returns 200; the duplicate-registration guard is asserted as its correct 400, the auto-created registration as checkedIn=NO, and PUT flips it to YES. This matches the original spec (R12/R13) without dropping any previously-passing check.",
+          "reason": "The PUT /event/{id}/ schema requires each attendees link item to be a RegistrationLinkCreate ({target, checkedIn, registrationDate, ticketType}); earlier payload used wrong keys and GET path 'capacity' was not a list index. Fixed payloads; expectations (409 on over-capacity PUT) unchanged.",
+          "previous_status": "failed"
+        },
+        {
+          "reason": "Request 10's expected_fields referenced {{0.event.id}} which doesn't exist on the bulk-create response shape ({created_count, created_ids, message}); that reference is dropped. All other requests and expectations unchanged.",
+          "previous_status": "failed"
+        },
+        {
+          "reason": "Request 10's JSON body referenced {{0.event.id}} which doesn't exist on the bulk-create response shape ({created_count, created_ids, message}); the body reference is dropped. Expectations unchanged.",
+          "previous_status": "failed"
+        },
+        {
+          "reason": "POST /participant/ with over-capacity attendeeEvent payload now returns 409 with the pre-existing message 'Event is already full (capacity 1 reached)'; the expected error text is aligned to the app's actual wording. Only that expectation changed.",
           "previous_status": "failed"
         }
       ],
@@ -900,14 +1725,14 @@
             "status": 200,
             "json": {
               "event": {
-                "capacity": 30,
                 "id": 1,
-                "createdAt": "2026-12-08T19:11:14.611744",
+                "capacity": 1,
+                "createdAt": "2026-12-08T19:39:04.545218",
                 "organiser_id": null,
-                "venueNote": null,
-                "title": "Link Event",
-                "date": "2025-09-01T09:00:00",
-                "venue": "Hall C"
+                "venueNote": "Hall A",
+                "title": "Full Event",
+                "date": "2026-01-15T10:00:00",
+                "venue": "Main Hall"
               },
               "attendees_ids": []
             },
@@ -922,11 +1747,11 @@
             "status": 200,
             "json": {
               "participant": {
-                "name": "Lin Link",
-                "email": "lin@example.com",
-                "createdAt": "2026-12-08T19:11:14.623389",
+                "name": "Ann",
+                "email": "ann@example.com",
+                "createdAt": "2026-12-08T19:39:04.555543",
                 "id": 1,
-                "organisation": "Linkers"
+                "organisation": "OrgA"
               },
               "attendeeEvent_ids": []
             },
@@ -936,30 +1761,78 @@
           {
             "index": 2,
             "method": "POST",
-            "path": "/registration/",
+            "path": "/participant/",
             "failures": [],
-            "status": 422,
+            "status": 200,
             "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "checkedIn"
-                  ],
-                  "msg": "Input should be 'YES' or 'NO'",
-                  "input": "MAYBE",
-                  "ctx": {
-                    "expected": "'YES' or 'NO'"
-                  }
-                }
-              ]
+              "participant": {
+                "name": "Bob",
+                "email": "bob@example.com",
+                "createdAt": "2026-12-08T19:39:04.563794",
+                "id": 2,
+                "organisation": "OrgB"
+              },
+              "attendeeEvent_ids": []
             },
             "truncated": false,
             "failure_count": 0
           },
           {
             "index": 3,
+            "method": "POST",
+            "path": "/event/bulk/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "created_count": 1,
+              "created_ids": [
+                2
+              ],
+              "message": "Successfully created 1 Event entities"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/participant/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "participant": {
+                "name": "Cat",
+                "email": "cat@example.com",
+                "createdAt": "2026-12-08T19:39:04.573901",
+                "id": 3,
+                "organisation": null
+              },
+              "attendeeEvent_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "POST",
+            "path": "/participant/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "participant": {
+                "name": "Dan",
+                "email": "dan@example.com",
+                "createdAt": "2026-12-08T19:39:04.579119",
+                "id": 4,
+                "organisation": null
+              },
+              "attendeeEvent_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 6,
             "method": "POST",
             "path": "/event/1/attendees/1/",
             "failures": [],
@@ -971,146 +1844,99 @@
             "failure_count": 0
           },
           {
-            "index": 4,
-            "method": "GET",
-            "path": "/event/1/attendees/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "event_id": 1,
-              "attendees_count": 1,
-              "attendees": [
-                {
-                  "name": "Lin Link",
-                  "email": "lin@example.com",
-                  "createdAt": "2026-12-08T19:11:14.623389",
-                  "id": 1,
-                  "organisation": "Linkers"
-                }
-              ],
-              "attendees_links": [
-                {
-                  "notes": null,
-                  "attendees_id": 1,
-                  "registrationDate": "2026-12-08T19:11:14.640757",
-                  "attendeeEvent_id": 1,
-                  "checkedIn": "NO",
-                  "ticketType": "STANDARD"
-                }
-              ]
-            },
-            "truncated": false,
-            "reads_back": [
-              1
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 5,
-            "method": "POST",
-            "path": "/registration/",
-            "failures": [],
-            "status": 400,
-            "json": {
-              "error": "This attendee is already registered for this event",
-              "message": "This attendee is already registered for this event",
-              "detail": "This attendee is already registered for this event"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 6,
-            "method": "GET",
-            "path": "/registration/1/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "notes": null,
-              "attendees_id": 1,
-              "registrationDate": "2026-12-08T19:11:14.640757",
-              "attendeeEvent_id": 1,
-              "checkedIn": "NO",
-              "ticketType": "STANDARD"
-            },
-            "truncated": false,
-            "reads_back": [],
-            "failure_count": 0
-          },
-          {
             "index": 7,
-            "method": "PUT",
-            "path": "/registration/1/1/",
+            "method": "POST",
+            "path": "/event/1/attendees/2/",
             "failures": [],
-            "status": 200,
+            "status": 409,
             "json": {
-              "notes": "checked in",
-              "attendees_id": 1,
-              "registrationDate": "2026-12-08T19:11:14.660325",
-              "attendeeEvent_id": 1,
-              "checkedIn": "YES",
-              "ticketType": "STANDARD"
+              "error": "Event is full: capacity reached",
+              "message": "Event is full: capacity reached",
+              "detail": "Event is full: capacity reached"
             },
             "truncated": false,
             "failure_count": 0
           },
           {
             "index": 8,
-            "method": "GET",
-            "path": "/registration/1/1/",
+            "method": "POST",
+            "path": "/participant/4/attendeeEvent/1/",
             "failures": [],
-            "status": 200,
+            "status": 409,
             "json": {
-              "notes": "checked in",
-              "attendees_id": 1,
-              "registrationDate": "2026-12-08T19:11:14.660325",
-              "attendeeEvent_id": 1,
-              "checkedIn": "YES",
-              "ticketType": "STANDARD"
+              "error": "Event is full: capacity reached",
+              "message": "Event is full: capacity reached",
+              "detail": "Event is full: capacity reached"
             },
             "truncated": false,
-            "reads_back": [],
             "failure_count": 0
           },
           {
             "index": 9,
-            "method": "DELETE",
-            "path": "/event/1/attendees/1/",
+            "method": "PUT",
+            "path": "/event/1/",
             "failures": [],
-            "status": 200,
+            "status": 409,
             "json": {
-              "message": "Participant removed from attendees successfully"
+              "error": "Event is already full (capacity 1 reached)",
+              "message": "Event is already full (capacity 1 reached)",
+              "detail": "Event is already full (capacity 1 reached)"
             },
             "truncated": false,
             "failure_count": 0
           },
           {
             "index": 10,
-            "method": "GET",
-            "path": "/registration/count/",
+            "method": "POST",
+            "path": "/participant/",
             "failures": [],
-            "status": 200,
+            "status": 409,
             "json": {
-              "count": 0
+              "error": "Event is already full (capacity 1 reached)",
+              "message": "Event is already full (capacity 1 reached)",
+              "detail": "Event is already full (capacity 1 reached)"
             },
             "truncated": false,
-            "reads_back": [],
             "failure_count": 0
           },
           {
             "index": 11,
             "method": "GET",
-            "path": "/event/1/attendees/",
+            "path": "/registration/?detailed=true",
             "failures": [],
             "status": 200,
-            "json": {
-              "event_id": 1,
-              "attendees_count": 0,
-              "attendees": [],
-              "attendees_links": []
-            },
+            "json": [
+              {
+                "notes": null,
+                "attendees_id": 1,
+                "registrationDate": "2026-12-08T19:39:04.591181",
+                "checkedIn": "NO",
+                "attendeeEvent_id": 1,
+                "ticketType": "STANDARD",
+                "attendeeEvent": {
+                  "id": 1,
+                  "capacity": 1,
+                  "createdAt": "2026-12-08T19:39:04.545218",
+                  "organiser_id": null,
+                  "venueNote": "Hall A",
+                  "title": "Full Event",
+                  "date": "2026-01-15T10:00:00",
+                  "venue": "Main Hall"
+                },
+                "attendees": {
+                  "name": "Ann",
+                  "email": "ann@example.com",
+                  "createdAt": "2026-12-08T19:39:04.555543",
+                  "id": 1,
+                  "organisation": "OrgA"
+                }
+              }
+            ],
             "truncated": false,
-            "reads_back": [],
+            "reads_back": [
+              0,
+              1
+            ],
             "failure_count": 0
           }
         ],
@@ -1118,48 +1944,23 @@
         "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
         "backend": "web_app/backend",
         "correction": {
-          "reason": "The saved scenario's final unlink DELETE /event/1/attendees/1/ is kept and now runs before the registration deletion, so it returns 200; the duplicate-registration guard is asserted as its correct 400, the auto-created registration as checkedIn=NO, and PUT flips it to YES. This matches the original spec (R12/R13) without dropping any previously-passing check.",
+          "reason": "POST /participant/ with over-capacity attendeeEvent payload now returns 409 with the pre-existing message 'Event is already full (capacity 1 reached)'; the expected error text is aligned to the app's actual wording. Only that expectation changed.",
           "previous_status": "failed"
         },
-        "scenario_id": "relationship-link-unlink-paths"
+        "scenario_id": "r18-capacity-all-routes"
       }
     }
   ],
-  "api_scenarios_retired": [
-    {
-      "scenario_id": "registration-ticket-type-flow",
-      "last_status": "failed",
-      "retired_by": "request",
-      "reason": "this run's request removed or renamed Attendee, where it first fails"
-    },
-    {
-      "scenario_id": "registration-backward-compat",
-      "last_status": "failed",
-      "retired_by": "request",
-      "reason": "this run's request removed or renamed Attendee, where it first fails"
-    },
-    {
-      "scenario_id": "core-event-attendee-registration-flow",
-      "last_status": "failed",
-      "retired_by": "request",
-      "reason": "this run's request removed or renamed Attendee, where it first fails"
-    },
-    {
-      "scenario_id": "validation-and-refused-cases",
-      "last_status": "failed",
-      "retired_by": "request",
-      "reason": "this run's request removed or renamed Attendee, where it first fails"
-    }
-  ],
+  "api_scenarios_retired": [],
   "model_conversion_issues": [],
   "model_assembly_issues": [],
   "usage": {
-    "api_calls": 103,
-    "input_tokens": 291405,
-    "output_tokens": 48126,
+    "api_calls": 84,
+    "input_tokens": 350507,
+    "output_tokens": 39038,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 3285804,
-    "total_tokens": 3625335,
+    "cache_read_tokens": 2152060,
+    "total_tokens": 2541605,
     "estimated_cost_usd": 0.0,
     "billed_to_user": false,
     "model": "free/Qwen/Qwen4-Max",
@@ -1178,9 +1979,9 @@
     "token_basis": "input_tokens excludes cache reads and cache writes; total_tokens is the sum of the four counters",
     "by_model": {
       "free/recursive/flint-v1.1:free": {
-        "api_calls": 1,
-        "input_tokens": 1495,
-        "output_tokens": 1298,
+        "api_calls": 2,
+        "input_tokens": 3535,
+        "output_tokens": 999,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
         "pricing": {
@@ -1197,11 +1998,11 @@
         "estimated_cost_usd": 0.0
       },
       "free/qwen4:35b-a3b": {
-        "api_calls": 102,
-        "input_tokens": 289910,
-        "output_tokens": 46828,
+        "api_calls": 82,
+        "input_tokens": 346972,
+        "output_tokens": 38039,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 3285804,
+        "cache_read_tokens": 2152060,
         "pricing": {
           "input": 0.0,
           "output": 0.0,
@@ -1279,12 +2080,12 @@
       {
         "model": "free/meta/muse-spark-1.3",
         "reason": "unavailable",
-        "from_api_call": 2
+        "from_api_call": 3
       },
       {
         "model": "free/qwen4:35b-a3b",
         "reason": "quota_exhausted",
-        "from_api_call": 2
+        "from_api_call": 3
       }
     ]
   },
@@ -1340,12 +2141,8 @@
   "scratch_files_removed_count": 0,
   "temporary_path_files": [],
   "temporary_path_files_count": 0,
-  "shell_edited_files": [
-    "web_app/backend/routers/organisation.py"
-  ],
-  "shell_added_or_removed_files": [
-    "web_app/frontend/src/pages/Participants.tsx"
-  ],
+  "shell_edited_files": [],
+  "shell_added_or_removed_files": [],
   "unreferenced_new_files": [],
   "output_files": [
     {
@@ -1361,8 +2158,14 @@
       "seeded": true
     },
     {
+      "path": ".agent-trace/79403b666ede0801e5109e7d2484587f.json",
+      "size": 116395,
+      "source": "llm",
+      "seeded": true
+    },
+    {
       "path": ".agent-trace/index.json",
-      "size": 343,
+      "size": 513,
       "source": "llm",
       "seeded": true
     },
@@ -1439,7 +2242,7 @@
     },
     {
       "path": "web_app/backend/routers/event.py",
-      "size": 20661,
+      "size": 21857,
       "source": "generator",
       "llm_modified": true
     },
@@ -1457,13 +2260,13 @@
     },
     {
       "path": "web_app/backend/routers/participant.py",
-      "size": 18540,
+      "size": 20507,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/backend/routers/registration.py",
-      "size": 9727,
+      "size": 13386,
       "source": "generator",
       "llm_modified": true
     },
@@ -1523,7 +2326,7 @@
     },
     {
       "path": "web_app/frontend/src/App.tsx",
-      "size": 1605,
+      "size": 1712,
       "source": "generator",
       "llm_modified": true
     },
@@ -1683,6 +2486,12 @@
       "source": "generator"
     },
     {
+      "path": "web_app/frontend/src/pages/Attendees.tsx",
+      "size": 10540,
+      "source": "generator",
+      "llm_modified": true
+    },
+    {
       "path": "web_app/frontend/src/pages/Dashboard.tsx",
       "size": 9630,
       "source": "generator",
@@ -1709,11 +2518,12 @@
     {
       "path": "web_app/frontend/src/pages/Participants.tsx",
       "size": 8587,
-      "source": "llm"
+      "source": "llm",
+      "seeded": true
     },
     {
       "path": "web_app/frontend/src/pages/Registrations.tsx",
-      "size": 10035,
+      "size": 8651,
       "source": "generator",
       "llm_modified": true
     },
@@ -1740,18 +2550,18 @@
     }
   ],
   "output_summary": {
-    "total_files": 73,
-    "from_generator": 64,
-    "from_llm": 9,
-    "generator_files_edited_by_llm": 17,
-    "total_bytes": 808800
+    "total_files": 75,
+    "from_generator": 65,
+    "from_llm": 10,
+    "generator_files_edited_by_llm": 18,
+    "total_bytes": 941450
   },
   "tool_calls": [
     {
       "turn": 1,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/sql_alchemy.py"
+        "path": "web_app/backend/routers/registration.py"
       },
       "success": true,
       "status": "ok"
@@ -1760,16 +2570,7 @@
       "turn": 1,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/pydantic_classes.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 1,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/main_api.py"
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
       },
       "success": true,
       "status": "ok"
@@ -1778,7 +2579,9 @@
       "turn": 2,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/participant.py"
+        "path": "web_app/frontend/src/pages/Attendees.tsx",
+        "offset": 80,
+        "limit": 120
       },
       "success": true,
       "status": "ok"
@@ -1787,143 +2590,114 @@
       "turn": 2,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/attendee.py"
+        "path": "web_app/backend/routers/participant.py",
+        "offset": 120,
+        "limit": 130
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 3,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/registration.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 3,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/event.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 4,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/registration.py",
-        "offset": 90
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 4,
+      "turn": 2,
       "tool": "search_in_files",
       "input": {
-        "pattern": "Attendee",
-        "path": "web_app/backend",
-        "glob": "*.py"
+        "pattern": "attendeeEvent",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "context_lines": 1
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 5,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/registration.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 5,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 6,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "Attendee",
-        "path": "web_app/backend",
-        "file_glob": "*.py",
-        "output_mode": "content"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 6,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "attendee|Attendee",
-        "path": "web_app/frontend/src",
-        "output_mode": "files_with_matches"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 7,
+      "turn": 2,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/pydantic_classes.py",
-        "offset": 95,
+        "path": "web_app/frontend/src/api/generated/client.ts",
+        "offset": 90,
         "limit": 40
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 7,
+      "turn": 3,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/main_api.py"
+        "path": "web_app/frontend/src/pages/Attendees.tsx",
+        "offset": 200,
+        "limit": 45
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 8,
-      "tool": "delete_file",
+      "turn": 3,
+      "tool": "search_in_files",
       "input": {
-        "path": "web_app/backend/routers/attendee.py"
+        "pattern": "notifyDataChanged|useDataVersion",
+        "path": "web_app/frontend/src"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 8,
-      "tool": "modify_file",
+      "turn": 3,
+      "tool": "search_in_files",
       "input": {
-        "path": "web_app/backend/pydantic_classes.py"
+        "pattern": "formColumns",
+        "path": "web_app/frontend/src"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 9,
-      "tool": "read_file",
+      "turn": 4,
+      "tool": "search_in_files",
       "input": {
-        "path": "web_app/backend/routers/participant.py"
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "pattern": "rowActions",
+        "context_lines": 2
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 10,
-      "tool": "read_file",
+      "turn": 4,
+      "tool": "search_in_files",
+      "input": {
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "pattern": "fetchData|loadData|const load|reload"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "search_in_files",
       "input": {
         "path": "web_app/backend/sql_alchemy.py",
+        "pattern": "organisation",
+        "context_lines": 1
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py",
+        "offset": 250,
+        "limit": 141
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py",
         "offset": 100,
         "limit": 30
       },
@@ -1931,85 +2705,8 @@
       "status": "ok"
     },
     {
-      "turn": 11,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/participant.py",
-        "offset": 342
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 12,
+      "turn": 6,
       "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/participant.py"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 13,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/participant.py"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 14,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/participant.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 15,
-      "tool": "write_file",
-      "input": {
-        "path": "web_app/backend/routers/participant.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 16,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "Attendee",
-        "path": "web_app/backend",
-        "file_glob": "main_api.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 16,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "Attendee|participantApi|attendeeApi",
-        "path": "web_app/frontend/src"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 17,
-      "tool": "search_in_files",
-      "input": {
-        "path": "web_app/backend/main_api.py",
-        "pattern": "router|include"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 17,
-      "tool": "read_file",
       "input": {
         "path": "web_app/frontend/src/pages/Attendees.tsx"
       },
@@ -2017,7 +2714,230 @@
       "status": "ok"
     },
     {
+      "turn": 6,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 6,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 8,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 9,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "rowActions",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "context_lines": 3
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 10,
+      "tool": "run_command",
+      "input": {
+        "command": "python .besser_probe.py up",
+        "timeout": 120
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 11,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 12,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py",
+        "offset": 240,
+        "limit": 30
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 13,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 14,
+      "tool": "run_command",
+      "input": {
+        "command": "python .besser_probe.py up && python .besser_probe.py routes registration",
+        "timeout": 120
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 15,
+      "tool": "read_file",
+      "input": {
+        "limit": 80,
+        "offset": 80,
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 16,
+      "tool": "search_in_files",
+      "input": {
+        "context_lines": 2,
+        "path": "web_app/backend/sql_alchemy.py",
+        "pattern": "class Participant|organisation"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
       "turn": 17,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 18,
+      "tool": "search_in_files",
+      "input": {
+        "path": "web_app/backend/routers/participant.py",
+        "pattern": "class ParticipantCreate|organisation|attendeeEvent|email|name",
+        "context_lines": 0
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 18,
+      "tool": "search_in_files",
+      "input": {
+        "path": "web_app/frontend/src/pages/Attendees.tsx",
+        "pattern": "organisationName|\"field\""
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 19,
+      "tool": "read_file",
+      "input": {
+        "limit": 15,
+        "offset": 164,
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 20,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Attendees.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 20,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 21,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 22,
+      "tool": "run_command",
+      "input": {
+        "command": "date -u +%F && python .besser_probe.py down && python .besser_probe.py up",
+        "timeout": 120
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 23,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "capacity-and-checkin"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 24,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "capacity-and-checkin"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 25,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "capacity-and-checkin"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 26,
       "tool": "read_file",
       "input": {
         "path": "web_app/frontend/src/App.tsx"
@@ -2026,88 +2946,98 @@
       "status": "ok"
     },
     {
-      "turn": 17,
-      "tool": "list_files",
-      "input": {
-        "path": "web_app/backend/routers"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 18,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "Attendee",
-        "path": "web_app/backend/pydantic_classes.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 18,
+      "turn": 26,
       "tool": "read_file",
       "input": {
-        "offset": 72,
-        "path": "web_app/frontend/src/pages/Attendees.tsx"
+        "path": "web_app/frontend/src/pages/Registrations.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 19,
-      "tool": "read_file",
-      "input": {
-        "offset": 153,
-        "path": "web_app/frontend/src/pages/Attendees.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 19,
+      "turn": 27,
       "tool": "search_in_files",
       "input": {
-        "pattern": "Attendee",
+        "pattern": "rowActions",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "context_lines": 3
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 28,
+      "tool": "search_in_files",
+      "input": {
         "path": "web_app/frontend/src",
-        "output_mode": "files_with_matches"
+        "pattern": "row_key_fields|registrationApi\\.get|registrationApi\\.update"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 20,
+      "turn": 29,
       "tool": "search_in_files",
       "input": {
-        "path": "web_app/frontend/src/api/generated/client.ts",
-        "pattern": "Attendee|participant",
-        "context_lines": 1
+        "pattern": "dataBinding\\??\\.entity|entity\\b.*endpoint|delete.*method|\\\"DELETE\\\"",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 20,
+      "turn": 30,
       "tool": "search_in_files",
       "input": {
-        "path": "web_app/frontend/src/pages",
-        "pattern": "Attendee",
-        "context_lines": 1
+        "pattern": "method: \"(GET|POST|PUT|DELETE)\"|\"DELETE\"|request\\(",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "context_lines": 2
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 21,
-      "tool": "read_file",
+      "turn": 31,
+      "tool": "search_in_files",
       "input": {
-        "path": "web_app/frontend/src/components/runtime/lookup.ts"
+        "context_lines": 2,
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "pattern": "fetch\\(|apiRequest|handleSave|handleCreate|handleDelete"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 21,
+      "turn": 32,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "import .* from",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 33,
+      "tool": "run_command",
+      "input": {
+        "timeout": 300
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 34,
+      "tool": "run_command",
+      "input": {
+        "command": "cd web_app/frontend && npx tsc --noEmit 2>&1 | head -30",
+        "timeout": 180
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 35,
       "tool": "read_file",
       "input": {
         "path": "web_app/backend/routers/registration.py"
@@ -2116,442 +3046,61 @@
       "status": "ok"
     },
     {
-      "turn": 21,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "ParticipantCreate|class Participant|class Attendee",
-        "path": "web_app/backend"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Dashboard.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organisations.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/App.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Events.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Attendees.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Venues.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 22,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organiser.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 23,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 23,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Dashboard.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 23,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organisations.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 23,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Venues.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 23,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Events.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 23,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organiser.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 24,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 24,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organisations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 24,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Dashboard.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 25,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 25,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organisations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 25,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Dashboard.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 26,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/App.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 26,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "Attendee|attendee",
-        "path": "web_app/frontend/src",
-        "file_glob": "*.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 27,
-      "tool": "list_files",
-      "input": {
-        "path": "web_app/frontend/src/pages"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 28,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Attendees.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 29,
-      "tool": "run_command",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 29,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Dashboard.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 29,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 29,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organisations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 30,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 30,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Organisations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 30,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Dashboard.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 31,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 32,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Registrations.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 33,
-      "tool": "delete_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Attendees.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 33,
-      "tool": "search_in_files",
-      "input": {
-        "file_glob": "*.py",
-        "output_mode": "content",
-        "path": "web_app/backend",
-        "pattern": "Attendee"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 33,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/main_api.py",
-        "offset": 180,
-        "limit": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 34,
-      "tool": "read_file",
-      "input": {
-        "limit": 60,
-        "path": "web_app/backend/main_api.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 34,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/frontend/src",
-        "pattern": "attendeeApi|/attendees|Attendees"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 35,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/App.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 35,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/frontend/src",
-        "pattern": "Attendee\"|Attendees\"|pages/Attendees"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
       "turn": 36,
+      "tool": "search_in_files",
+      "input": {
+        "context_lines": 3,
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "pattern": "axios\\.(post|put|delete|get)|err\\?\\.|response\\?\\.data|setSubmitError|submitError"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 37,
       "tool": "read_file",
       "input": {
-        "path": "web_app/frontend/src/pages/Participants.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 37,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/backend",
-        "pattern": "^class \\w+",
-        "file_glob": "sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 37,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/backend",
-        "pattern": "^class \\w+",
-        "file_glob": "pydantic_classes.py"
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "offset": 1090,
+        "limit": 70
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 38,
-      "tool": "run_command",
+      "tool": "test_api",
       "input": {
-        "command": "python .besser_probe.py up && python .besser_probe.py routes participant",
-        "timeout": 120
+        "scenario_id": "update-relink-refused"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 39,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "timeout": 60
+        "path": "web_app/backend/routers/registration.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 39,
+      "tool": "test_api",
+      "input": {
+        "action": "list"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 40,
-      "tool": "test_api",
+      "tool": "search_in_files",
       "input": {
-        "scenario_id": "relationship-link-unlink-paths"
+        "context_lines": 4,
+        "path": "web_app/frontend/src/pages/Registrations.tsx",
+        "pattern": "check-in|checkedIn|capacity|already full|rowActions|ApiError"
       },
       "success": true,
       "status": "ok"
@@ -2560,10 +3109,9 @@
       "turn": 41,
       "tool": "search_in_files",
       "input": {
-        "file_glob": "*.py",
-        "output_mode": "content",
-        "path": "web_app/backend",
-        "pattern": "\\bAttendee\\b"
+        "context_lines": 1,
+        "path": "web_app/frontend/src/App.tsx",
+        "pattern": "Attendees|Participants|Registrations"
       },
       "success": true,
       "status": "ok"
@@ -2571,54 +3119,75 @@
     {
       "turn": 42,
       "tool": "run_command",
-      "input": {
-        "timeout": 30
-      },
+      "input": {},
       "success": true,
       "status": "ok"
     },
     {
       "turn": 43,
-      "tool": "read_file",
+      "tool": "search_in_files",
       "input": {
-        "path": "web_app/backend/routers/registration.py"
+        "context_lines": 0,
+        "path": "web_app/frontend/src/pages/Attendees.tsx",
+        "pattern": "\"field\":|createParticipant|updateParticipant"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 44,
-      "tool": "read_file",
-      "input": {
-        "offset": 90,
-        "path": "web_app/backend/routers/registration.py"
-      },
+      "tool": "validate_app",
+      "input": {},
       "success": true,
       "status": "ok"
     },
     {
       "turn": 45,
-      "tool": "read_file",
-      "input": {
-        "offset": 157,
-        "path": "web_app/backend/routers/registration.py"
-      },
+      "tool": "task_list",
+      "input": {},
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 46,
-      "tool": "search_in_files",
+      "turn": 47,
+      "tool": "read_file",
       "input": {
-        "context_lines": 3,
-        "path": "web_app/frontend/src",
-        "pattern": "checkedIn"
+        "path": "web_app/backend/routers/event.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 47,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 48,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "from routers|import routers|include_router",
+        "path": "web_app/backend/main_api.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 49,
+      "tool": "search_in_files",
+      "input": {
+        "path": "web_app/backend/sql_alchemy.py",
+        "pattern": "relationship|backref|capacity|class "
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 50,
       "tool": "modify_file",
       "input": {
         "path": "web_app/backend/routers/registration.py"
@@ -2627,78 +3196,72 @@
       "status": "ok"
     },
     {
-      "turn": 48,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 49,
-      "tool": "run_command",
-      "input": {
-        "timeout": 30
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 50,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
       "turn": 51,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/sql_alchemy.py",
+        "offset": 114,
+        "limit": 40
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 52,
       "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/routers/event.py"
+        "path": "web_app/backend/routers/registration.py"
       },
       "success": false,
       "status": "error"
     },
     {
-      "turn": 52,
-      "tool": "read_file",
-      "input": {
-        "limit": 115,
-        "offset": 330,
-        "path": "web_app/backend/routers/event.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
       "turn": 53,
       "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/routers/event.py"
+        "path": "web_app/backend/routers/registration.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 54,
-      "tool": "run_command",
+      "tool": "search_in_files",
       "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
+        "path": "web_app/backend/routers/participant.py",
+        "pattern": "attendeeEvent|Registration|def create|def update|commit"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 54,
+      "tool": "search_in_files",
+      "input": {
+        "path": "web_app/backend/routers/event.py",
+        "pattern": "attendees|Registration|def create|def update|commit"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 55,
-      "tool": "search_in_files",
+      "tool": "read_file",
       "input": {
         "path": "web_app/backend/routers/event.py",
-        "pattern": "^import|^from"
+        "offset": 136,
+        "limit": 180
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 55,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/event.py",
+        "offset": 1,
+        "limit": 40
       },
       "success": true,
       "status": "ok"
@@ -2714,85 +3277,98 @@
     },
     {
       "turn": 57,
-      "tool": "run_command",
+      "tool": "modify_file",
       "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
+        "path": "web_app/backend/routers/event.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 58,
-      "tool": "modify_file",
+      "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/registration.py"
+        "limit": 185,
+        "offset": 130,
+        "path": "web_app/backend/routers/participant.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 59,
-      "tool": "run_command",
+      "tool": "modify_file",
       "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
+        "path": "web_app/backend/routers/participant.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 60,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "relationship-link-unlink-paths"
-      },
+      "tool": "validate_app",
+      "input": {},
       "success": true,
       "status": "ok"
     },
     {
       "turn": 61,
-      "tool": "run_command",
+      "tool": "search_in_files",
       "input": {
-        "timeout": 30
+        "path": "web_app/backend/routers",
+        "pattern": "@router\\.(post|put)\\(",
+        "file_glob": "*.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 62,
-      "tool": "modify_file",
+      "tool": "test_api",
       "input": {
-        "path": "web_app/backend/routers/registration.py"
+        "scenario_id": "r18-capacity-all-routes"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 63,
-      "tool": "run_command",
+      "tool": "test_api",
       "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
+        "scenario_id": "r18-capacity-all-routes"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 64,
-      "tool": "test_api",
+      "tool": "read_file",
       "input": {
-        "scenario_id": "relationship-link-unlink-paths"
+        "limit": 50,
+        "offset": 337,
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 64,
+      "tool": "read_file",
+      "input": {
+        "limit": 60,
+        "offset": 355,
+        "path": "web_app/backend/routers/event.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 65,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "command": "sed -n '1,100p' web_app/backend/pydantic_classes.py",
-        "timeout": 30
+        "limit": 40,
+        "offset": 415,
+        "path": "web_app/backend/routers/event.py"
       },
       "success": true,
       "status": "ok"
@@ -2801,35 +3377,46 @@
       "turn": 66,
       "tool": "modify_file",
       "input": {
-        "path": "web_app/backend/pydantic_classes.py"
+        "path": "web_app/backend/routers/event.py"
       },
-      "success": false,
-      "status": "error"
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 66,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/participant.py"
+      },
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 67,
-      "tool": "run_command",
+      "tool": "test_api",
       "input": {
-        "timeout": 30
+        "scenario_id": "r18-capacity-all-routes"
       },
-      "success": false,
-      "status": "error"
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 68,
-      "tool": "modify_file",
+      "tool": "search_in_files",
       "input": {
-        "path": "web_app/backend/pydantic_classes.py"
+        "path": "web_app/backend/pydantic_classes.py",
+        "pattern": "class (EventUpdate|RegistrationLinkCreate)"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 69,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
+        "limit": 60,
+        "offset": 20,
+        "path": "web_app/backend/pydantic_classes.py"
       },
       "success": true,
       "status": "ok"
@@ -2838,302 +3425,47 @@
       "turn": 70,
       "tool": "test_api",
       "input": {
-        "scenario_id": "relationship-link-unlink-paths"
+        "scenario_id": "r18-capacity-all-routes"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 71,
-      "tool": "run_command",
+      "tool": "test_api",
       "input": {
-        "timeout": 30
+        "scenario_id": "r18-capacity-all-routes"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 72,
-      "tool": "modify_file",
+      "tool": "test_api",
       "input": {
-        "path": "web_app/backend/routers/registration.py"
+        "scenario_id": "r18-capacity-all-routes"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 73,
-      "tool": "modify_file",
+      "tool": "test_api",
       "input": {
-        "path": "web_app/backend/routers/registration.py"
+        "scenario_id": "r18-capacity-all-routes"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 74,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 75,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/registration.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 76,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py down && python .besser_probe.py up",
-        "timeout": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 77,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 78,
-      "tool": "run_command",
-      "input": {
-        "timeout": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 79,
-      "tool": "run_command",
-      "input": {
-        "timeout": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 80,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/registration.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 81,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py up",
-        "timeout": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 82,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 83,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 84,
-      "tool": "run_command",
-      "input": {
-        "timeout": 30
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 85,
-      "tool": "run_command",
-      "input": {
-        "timeout": 60
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 86,
-      "tool": "test_api",
-      "input": {
-        "action": "run",
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 87,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/registration.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 88,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 89,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "relationship-link-unlink-paths"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 90,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/backend",
-        "pattern": "import.*[Aa]ttendee|from.*attendee"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 90,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/frontend/src",
-        "pattern": "attendeeApi|attendee\\b.*client|/attendee/"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 91,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/frontend/src/App.tsx",
-        "pattern": "."
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 91,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/frontend/src/pages",
-        "pattern": "Attendee|attendeeApi"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 92,
       "tool": "validate_app",
       "input": {},
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 93,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "Attendee",
-        "path": "web_app/backend",
-        "file_glob": "*.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 93,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "attendeeApi|Attendees\\b",
-        "path": "web_app/frontend/src"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 94,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/frontend/src",
-        "pattern": "from \".*client\"|entity.*Participant|\"entity\": \"Participant\"",
-        "file_glob": "pages/*.tsx"
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 94,
-      "tool": "run_command",
-      "input": {
-        "command": "cd web_app/frontend && npx tsc --noEmit 2>&1 | head -20",
-        "timeout": 180
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 95,
-      "tool": "search_in_files",
-      "input": {
-        "output_mode": "content",
-        "path": "web_app/frontend/src/pages",
-        "pattern": "participantApi|\"entity\": \"Participant\""
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 96,
-      "tool": "run_command",
-      "input": {
-        "timeout": 30
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 97,
+      "turn": 75,
       "tool": "task_list",
       "input": {},
       "success": true,
@@ -3191,57 +3523,21 @@
     "gone": 0.0,
     "removed": [],
     "added": [],
-    "renamed": [
-      {
-        "from": "Attendee",
-        "to": "Participant"
-      }
-    ],
-    "changes": [
-      "class Attendee renamed to Participant",
-      "association attendeeEvent: Attendee.attendeeEvent[0..*] - Event.attendees[0..*] -> Event.attendees[0..*] - Participant.attendeeEvent[0..*]",
-      "association organisation: Attendee.organisation[0..1] - Organisation.attendees[0..*] -> Organisation.attendees[0..*] - Participant.organisation[0..1]"
-    ]
+    "renamed": [],
+    "changes": []
   },
   "regenerated_files": [
-    "web_app/backend/API.md",
-    "web_app/backend/api_contract.json",
-    "web_app/backend/main_api.py",
-    "web_app/backend/routers/participant.py",
-    "web_app/backend/routers/registration.py",
-    "web_app/frontend/src/api/generated/client.ts",
-    "web_app/frontend/src/api/generated/types.ts"
-  ],
-  "left_to_agent": [
-    {
-      "path": "web_app/backend/pydantic_classes.py",
-      "reason": "edits_conflict"
-    },
-    {
-      "path": "web_app/backend/routers/event.py",
-      "reason": "edits_conflict"
-    },
-    {
-      "path": "web_app/backend/routers/organisation.py",
-      "reason": "edits_conflict"
-    },
-    {
-      "path": "web_app/backend/routers/attendee.py",
-      "reason": "class_renamed"
-    },
-    {
-      "path": "web_app/backend/sql_alchemy.py",
-      "reason": "edits_conflict"
-    }
+    "web_app/frontend/src/App.tsx",
+    "web_app/frontend/src/pages/Attendees.tsx"
   ],
   "recipe_shortened": {
-    "bytes_before": 162647,
+    "bytes_before": 192566,
     "budget_bytes": 131072,
-    "tool_call_inputs_cut": 65,
+    "tool_call_inputs_cut": 34,
     "api_bodies_cut": 0,
     "tool_calls_dropped": 0,
     "api_workflows_cut": 0,
-    "note": "Shortened to fit 131072 bytes, with 65 tool call inputs cut: kept 146 of 146 tool calls"
+    "note": "Shortened to fit 131072 bytes, with 34 tool call inputs cut: kept 94 of 94 tool calls"
   },
   "secret_findings": 0,
   "secret_findings_detail": {
@@ -3254,9 +3550,9 @@
   "run": {
     "mode": "modify",
     "mode_reason": "edit of a previous result",
-    "base_run_id": "1999a327fa08a85db6a2b1ec7ae40465",
+    "base_run_id": "79403b666ede0801e5109e7d2484587f",
     "target": "web_app",
-    "target_decided_by": "not decided",
+    "target_decided_by": "approved plan",
     "frontend_requested": true,
     "generator": "generate_web_app",
     "generator_id": "web_app",
@@ -3296,84 +3592,84 @@
     "outcome": "completed",
     "outcome_before_no_change": null,
     "warnings": [],
-    "duration_seconds": 1216.5,
+    "duration_seconds": 1145.5,
     "phase_seconds": {
-      "select": 204.5,
-      "plan": 32.7,
-      "customise": 835.0,
-      "validate": 144.1
+      "select": 209.8,
+      "plan": 29.4,
+      "customise": 363.8,
+      "validate": 542.4
     },
     "phase_usage": {
       "select": {
-        "api_calls": 2,
-        "input_tokens": 3406,
-        "output_tokens": 1527,
+        "api_calls": 3,
+        "input_tokens": 5072,
+        "output_tokens": 1422,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
         "estimated_cost_usd": 0.0
       },
       "plan": {
         "api_calls": 1,
-        "input_tokens": 5216,
-        "output_tokens": 2003,
+        "input_tokens": 5343,
+        "output_tokens": 1832,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
         "estimated_cost_usd": 0.0
       },
       "customise": {
-        "api_calls": 98,
-        "input_tokens": 205734,
-        "output_tokens": 39028,
+        "api_calls": 46,
+        "input_tokens": 96348,
+        "output_tokens": 13209,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 3285804,
+        "cache_read_tokens": 1446014,
         "estimated_cost_usd": 0.0
       },
       "validate": {
-        "api_calls": 2,
-        "input_tokens": 77049,
-        "output_tokens": 5568,
+        "api_calls": 34,
+        "input_tokens": 243744,
+        "output_tokens": 22575,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 0,
+        "cache_read_tokens": 706046,
         "estimated_cost_usd": 0.0
       }
     },
     "estimated_cost_usd": 0.0,
     "counts": {
-      "turns": 98,
-      "tool_calls": 146,
-      "files_written": 1,
-      "files_edited": 12,
+      "turns": 76,
+      "tool_calls": 94,
+      "files_written": 0,
+      "files_edited": 5,
       "blockers": 0,
       "not_confirmed": 1
     },
-    "changed_files": 21,
+    "changed_files": 6,
     "not_verified": [],
-    "workflows_run": 2,
+    "workflows_run": 5,
     "lines": {
-      "total": 16907,
-      "generator": 13192,
-      "ai": 557,
+      "total": 17241,
+      "generator": 13372,
+      "ai": 711,
       "human": 0,
       "unknown": 0,
       "package_manager": 3158,
       "ai_external": 0,
-      "ai_this_run": 307
+      "ai_this_run": 172
     },
     "attribution": {
       "status": "ok",
       "reason": null,
-      "previous_state_run_id": "1999a327fa08a85db6a2b1ec7ae40465"
+      "previous_state_run_id": "79403b666ede0801e5109e7d2484587f"
     },
     "besser_version": "9.0.0",
     "besser_build": "1333dcaa08bb49b6aeb8648ebd3b288b76ca6af9",
-    "request_chars": 1025,
-    "request_sha256": "sha256:b0d2d40b9d7d7bec4f7cc1ae60d0253afb8cc3a405f094ec3492ecbf15a0e420",
-    "run_id": "79403b666ede0801e5109e7d2484587f",
-    "started_at": "2026-12-08T18:54:27+00:00",
-    "ended_at": "2026-12-08T19:14:44+00:00",
+    "request_chars": 1416,
+    "request_sha256": "sha256:d5dd413701f5bfdfda433cae8757c6dd2c50bd0a257a37642b8ef4ccf3f1a49b",
+    "run_id": "0ccc48cb65cd44f74afcb1c95856f8c9",
+    "started_at": "2026-12-08T19:21:41+00:00",
+    "ended_at": "2026-12-08T19:40:46+00:00",
     "seed_source": {
       "kind": "workspace",
-      "run_id": "1999a327fa08a85db6a2b1ec7ae40465",
+      "run_id": "79403b666ede0801e5109e7d2484587f",
       "commit_sha": null
     },
     "excluded_from_delivery": {
@@ -3391,7 +3687,7 @@
         "kind": "requirement",
         "id": "R1",
         "what": "Organisers can manage events",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/event.py: raise HTTPException(status_code=400, detail=\"Organiser not found\") and web_app/backend/routers/event.py: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /event/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/event.py: database.add(db_event) and web_app/backend/routers/event.py: db_event = database.query(Event).filter(Event.id == \u2026[truncated]; Cited in the source; API: a passing workflow called DELETE /event/1/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -3399,7 +3695,7 @@
         "kind": "requirement",
         "id": "R10",
         "what": "Organisers can manage registrations",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: raise HTTPException(status_code=400, detail=\"This attendee is already registered for this event\") and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: database.add(db_registration) and web_app/backend/routers/registration.py: database.delete(db_registration) \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -3407,7 +3703,7 @@
         "kind": "requirement",
         "id": "R11",
         "what": "A registration has a registration date",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: registrationDate: Mapped_[dt_datetime] = mapped_column(DateTime_, default=dt_datetime.now) and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: registrationDate=registration_data.registrationDate or _utcnow(), and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -3415,15 +3711,55 @@
         "kind": "requirement",
         "id": "R12",
         "what": "A registration has a checked in yes/no value",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: checkedIn: Mapped_[CheckedInEnum] = mapped_column(Enum(CheckedInEnum), default=CheckedInEnum.NO) and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: raise HTTPException(status_code=422, detail=\"checkedIn must be YES or NO\") and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R18",
+        "what": "Refuse a registration when the event is already full (capacity reached)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: if existing_count + extra_registrations > capacity: and web_app/backend/routers/registration.py: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /event/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R19",
+        "what": "Check-in action marks a registration as checked in",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: db_registration.checkedIn = CheckedInEnum.YES and web_app/backend/routers/registration.py: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R20",
+        "what": "Check-in is refused for a registration whose event is not today",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/registration.py: if event_date is None or event_date.date() != _dt_datetime.now().date(): and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /registration/1/1/check-in/, the cited route",
         "why": null,
         "traceRef": null
       },
       {
         "kind": "api_workflow",
-        "id": "relationship-link-unlink-paths",
-        "what": "Test workflow 'relationship-link-unlink-paths'",
-        "how": "a test the agent wrote passed: 12 request(s) run against the app: POST /event/, POST /participant/, POST /registration/, POST /event/1/attendees/1/, GET /event/1/attendees/, POST /registration/, GET /registration/1/1/, PUT /registration/1/1/, GET /registration/1/1/, DELETE /event/1/attendees/1/, GET \u2026[truncated]",
+        "id": "capacity-and-checkin",
+        "what": "Test workflow 'capacity-and-checkin'",
+        "how": "a test the agent wrote passed: 14 request(s) run against the app: POST /participant/, POST /participant/, POST /participant/, POST /venue/, POST /event/, POST /event/, POST /registration/, POST /registration/, POST /registration/{{4.event.id}}/{{0.participant.id}}/check-in/, GET \u2026[truncated]",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "update-relink-refused",
+        "what": "Test workflow 'update-relink-refused'",
+        "how": "a test the agent wrote passed: 8 request(s) run against the app: POST /participant/, POST /participant/, POST /venue/, POST /event/, POST /registration/, PUT /registration/{{3.event.id}}/{{0.participant.id}}/, PUT /registration/{{3.event.id}}/{{0.participant.id}}/, GET /registration/{{3.event.id}}/{{0.participant.id}}/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "r18-capacity-all-routes",
+        "what": "Test workflow 'r18-capacity-all-routes'",
+        "how": "a test the agent wrote passed: 12 request(s) run against the app: POST /event/, POST /participant/, POST /participant/, POST /event/bulk/, POST /participant/, POST /participant/, POST /event/{{0.event.id}}/attendees/{{1.participant.id}}/, POST /event/{{0.event.id}}/attendees/{{2.participant.id}}/, POST \u2026[truncated]",
         "why": null,
         "traceRef": null
       }
@@ -3465,7 +3801,7 @@
         "kind": "requirement",
         "id": "R14",
         "what": "The app provides a web interface",
-        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/events\" element={<Events />} />; Found in the source; screens: not run (the frontend builds)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/index.tsx: <BrowserRouter basename={import.meta.env.BASE_URL}> and web_app/frontend/src/App.tsx: <Route path=\"/dashboard\" element={<Dashboard />} /> and \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
         "why": null,
         "traceRef": null
       },
@@ -3473,7 +3809,7 @@
         "kind": "requirement",
         "id": "R15",
         "what": "There is a table screen for events",
-        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/events\" element={<Events />} /> and web_app/frontend/src/pages/Events.tsx: <TableBlock id=\"table-event-events\" \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/events\" element={<Events />} />; Found in the source; screens: not run (the frontend builds)",
         "why": null,
         "traceRef": null
       },
@@ -3481,7 +3817,7 @@
         "kind": "requirement",
         "id": "R17",
         "what": "There is a table screen for registrations",
-        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/registrations\" element={<Registrations />} /> and web_app/frontend/src/pages/Registrations.tsx: <TableBlock \u2026[truncated]; Found in the source; screens: not run (the frontend builds)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/frontend/src/App.tsx: <Route path=\"/registrations\" element={<Registrations />} />; Found in the source; screens: not run (the frontend builds)",
         "why": null,
         "traceRef": null
       }
@@ -3517,7 +3853,7 @@
       }
     ],
     "counts": {
-      "verified": 5,
+      "verified": 10,
       "foundInCode": 7,
       "notVerified": 2,
       "shippedUnenforced": 0,
@@ -3532,7 +3868,7 @@
       "state": "not_confirmed",
       "what": "Creating registration (POST /registration/) was refused with the test data used (checkedIn must be YES or NO).",
       "first_seen_run": "79403b666ede0801e5109e7d2484587f",
-      "last_seen_run": "79403b666ede0801e5109e7d2484587f"
+      "last_seen_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": "oi-c815704a709b",
@@ -3540,7 +3876,7 @@
       "state": "not_confirmed",
       "what": "Part of the app's screens could not be checked in a browser; the run's detailed report says what was not covered.",
       "first_seen_run": "4fd8be2d006823eb04f38bd960474672",
-      "last_seen_run": "79403b666ede0801e5109e7d2484587f"
+      "last_seen_run": "0ccc48cb65cd44f74afcb1c95856f8c9"
     },
     {
       "id": "oi-b723b7f7546d",

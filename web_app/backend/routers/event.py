@@ -8,6 +8,7 @@ from sqlalchemy.orm import joinedload
 from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
+from routers.registration import enforce_event_capacity
 from bal_stdlib import *
 
 logger = logging.getLogger(__name__)
@@ -160,6 +161,10 @@ async def create_event(event_data: EventCreate, database: Session = Depends(get_
     database.flush()
     database.refresh(db_event)
 
+    # Refuse when the inline registrations would exceed the event's capacity (R18).
+    if attendees_payload:
+        enforce_event_capacity(database, db_event.id, extra_registrations=len(attendees_payload))
+
 
 
     if attendees_payload:
@@ -278,6 +283,20 @@ async def update_event(event_id: int, event_data: EventCreate, database: Session
                 raise HTTPException(status_code=404, detail=f"Participant with ID {attendees_target} not found")
             incoming_attendees_links[attendees_target] = link
 
+        # Refuse when the payload would push the event over its capacity (R18).
+        # Compare the count of existing links for this event against the number
+        # of NEW attendees the payload adds (re-used links do not add).
+        new_links_count = sum(
+            1 for attendee_id in incoming_attendees_links
+            if attendee_id not in existing_attendees_links
+        )
+        if new_links_count > 0:
+            enforce_event_capacity(
+                database,
+                db_event.id,
+                extra_registrations=new_links_count,
+            )
+
         for attendees_target, link_row in existing_attendees_links.items():
             if attendees_target not in incoming_attendees_links:
                 database.delete(link_row)
@@ -365,6 +384,13 @@ async def add_attendees_to_event(event_id: int, attendee_id: int, link: dict = B
 
     if existing:
         raise HTTPException(status_code=400, detail="Relationship already exists")
+
+    # Refuse when the event already reached capacity (R18)
+    capacity = db_event.capacity
+    if capacity is not None:
+        current = database.query(Registration).filter(Registration.attendeeEvent_id == event_id).count()
+        if current >= capacity:
+            raise HTTPException(status_code=409, detail="Event is full: capacity reached")
     # An empty request body defaults the association-class attributes:
     # checkedIn NO, registrationDate now, ticketType STANDARD (R11-R13).
     if not link:

@@ -21,6 +21,7 @@ def _checked_in_value(value):
     return None
 
 from fastapi import APIRouter, Depends, HTTPException, Body
+from pydantic import BaseModel
 from sqlalchemy import inspect as sa_inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -32,6 +33,32 @@ from bal_stdlib import *
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+
+
+def enforce_event_capacity(database, event_id: int, extra_registrations: int = 0, exclude_attendees_id=None):
+    """Refuse when adding registrations would exceed the event's capacity (R18).
+
+    Called by every route that creates a Registration row, before the new rows
+    are committed. ``extra_registrations`` counts rows about to be added (or
+    removed, when negative) beyond what is already stored for the event;
+    ``exclude_attendees_id`` is the attendee of a re-used link (update) which
+    does not add to the count.
+    """
+    db_event = database.query(Event).filter(Event.id == event_id).first()
+    if db_event is None:
+        return
+    capacity = getattr(db_event, 'capacity', None)
+    if capacity is None:
+        return
+    count_query = database.query(Registration).filter(Registration.attendeeEvent_id == event_id)
+    if exclude_attendees_id is not None:
+        count_query = count_query.filter(Registration.attendees_id != exclude_attendees_id)
+    existing_count = count_query.count()
+    if existing_count + extra_registrations > capacity:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Event is already full (capacity {capacity} reached)",
+        )
 
 
 @router.get("/registration/", response_model=None, tags=["Registration"])
@@ -138,6 +165,9 @@ async def create_registration(registration_data: RegistrationCreate, database: S
     if raw_checked_in is None:
         raise HTTPException(status_code=422, detail="checkedIn must be YES or NO")
 
+    # Refuse a registration when the event is already full (capacity reached).
+    enforce_event_capacity(database, attendeeEvent_target, extra_registrations=1)
+
     db_registration = Registration(
         attendeeEvent_id=attendeeEvent_target,
         attendees_id=attendees_target,
@@ -181,6 +211,17 @@ async def update_registration(attendeeEvent_id: int, attendees_id: int, registra
     if raw_checked_in is None:
         raise HTTPException(status_code=422, detail="checkedIn must be YES or NO")
 
+    # Capacity guard: refuse to flip the registration to checked-in once the
+    # event is full (defensive - the pair cannot be re-linked on update).
+    if raw_checked_in == CheckedInEnum.YES:
+        db_event = database.query(Event).filter(Event.id == attendeeEvent_id).first()
+        capacity = getattr(db_event, 'capacity', None) if db_event is not None else None
+        existing_count = database.query(Registration).filter(
+            Registration.attendeeEvent_id == attendeeEvent_id
+        ).count()
+        if capacity is not None and existing_count >= capacity:
+            raise HTTPException(status_code=409, detail=f"Event is already full (capacity {capacity} reached)")
+
     setattr(db_registration, 'checkedIn', raw_checked_in)
     setattr(db_registration, 'notes', registration_data.notes)
     setattr(db_registration, 'registrationDate', registration_data.registrationDate or _utcnow())
@@ -210,6 +251,42 @@ async def delete_registration(attendeeEvent_id: int, attendees_id: int, database
     database.delete(db_registration)
     database.commit()
     return deleted_registration
+
+
+class CheckInResponse(BaseModel):
+    registration: dict
+    message: str
+
+
+def _registration_dict(registration) -> dict:
+    return {attr.key: getattr(registration, attr.key) for attr in registration.__mapper__.column_attrs}
+
+
+@router.post("/registration/{attendeeEvent_id:int}/{attendees_id:int}/check-in/", response_model=None, tags=["Registration"])
+async def check_in_registration(attendeeEvent_id: int, attendees_id: int, database: Session = Depends(get_db)):
+    """Check-in action (R19): mark the registration as checked in.
+
+    Refused with 409 when the linked event is not today (R20).
+    """
+    db_registration = database.query(Registration).filter(
+        (Registration.attendeeEvent_id == attendeeEvent_id) &
+        (Registration.attendees_id == attendees_id)
+    ).first()
+    if db_registration is None:
+        raise HTTPException(status_code=404, detail="Registration not found")
+
+    db_event = database.query(Event).filter(Event.id == attendeeEvent_id).first()
+    if db_event is None:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    event_date = getattr(db_event, 'date', None)
+    if event_date is None or event_date.date() != _dt_datetime.now().date():
+        raise HTTPException(status_code=409, detail="Check-in is only allowed on the day of the event: this event is not today")
+
+    db_registration.checkedIn = CheckedInEnum.YES
+    database.commit()
+    database.refresh(db_registration)
+    return CheckInResponse(registration=_registration_dict(db_registration), message="Registration checked in")
 
 
 
