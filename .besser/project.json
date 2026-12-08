@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "projectId": "23cc1084-2f8b-43c4-939f-d3f95cf49297",
+  "projectName": "event_registration",
+  "name_is_default": false,
+  "model": "buml/diagrams.json",
+  "diagrams": [],
+  "buml_sources_built": false,
+  "buml_export_error": "ValueError"
+}

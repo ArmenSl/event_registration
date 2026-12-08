@@ -1,0 +1,53 @@
+{
+  "project": {
+    "id": "23cc1084-2f8b-43c4-939f-d3f95cf49297",
+    "type": "Project",
+    "schemaVersion": 7,
+    "name": "event_registration",
+    "description": "",
+    "owner": "BESSER User",
+    "createdAt": "2026-12-08T17:18:01.792Z",
+    "currentDiagramType": "ClassDiagram",
+    "currentDiagramIndices": {
+      "ClassDiagram": 0,
+      "ObjectDiagram": 0,
+      "StateMachineDiagram": 0,
+      "AgentDiagram": 0,
+      "ComponentDiagram": 0,
+      "DeploymentDiagram": 0,
+      "UserDiagram": 0,
+      "GUINoCodeDiagram": 0,
+      "KnowledgeGraphDiagram": 0,
+      "QuantumCircuitDiagram": 0,
+      "NNDiagram": 0,
+      "BPMN": 0
+    },
+    "diagrams": {},
+    "settings": {
+      "defaultDiagramType": "ClassDiagram",
+      "autoSave": true,
+      "collaborationEnabled": false,
+      "perspectives": {
+        "ClassDiagram": true,
+        "ObjectDiagram": true,
+        "StateMachineDiagram": true,
+        "AgentDiagram": true,
+        "UserDiagram": true,
+        "GUINoCodeDiagram": true,
+        "QuantumCircuitDiagram": true,
+        "NNDiagram": true,
+        "BPMN": true,
+        "ComponentDiagram": true,
+        "DeploymentDiagram": true,
+        "KnowledgeGraphDiagram": true
+      },
+      "preferredInterface": "agent",
+      "traceabilityEnabled": false
+    }
+  },
+  "exportedAt": "2026-12-08T17:18:04.545Z",
+  "version": "2.0.0",
+  "editorVersion": "9.0.0",
+  "besserVersion": "9.0.0",
+  "besserBuild": "92a3175cd34d2124f63635b63706136736099eb7"
+}
